@@ -24,6 +24,10 @@ export async function POST(request: NextRequest) {
     const paymentContext = new PaymentContext(new PayPalStrategy());
     const plan = PLAN_PRICES[planId];
     
+    if (!user._id) {
+      return NextResponse.json({ error: 'Falta el ID del usuario' }, { status: 400 });
+    }
+
     const order = await paymentContext.createOrder(
       user._id,
       planId,

@@ -18,6 +18,10 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const { orderId, planId } = body;
 
+    if (!user._id) {
+      return NextResponse.json({ error: 'Falta el ID del usuario' }, { status: 400 });
+    }
+
     if (!orderId || !planId) {
       return NextResponse.json({ error: 'Falta orderId o planId' }, { status: 400 });
     }

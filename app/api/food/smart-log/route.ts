@@ -52,7 +52,7 @@ export async function POST(req: NextRequest) {
       throw new Error('Invalid AI response structure');
     }
 
-    const results = [];
+    const results: any[] = [];
     const logDate = date ? new Date(date).toISOString().split('T')[0] : new Date().toISOString().split('T')[0];
 
     // Use transaction for consistency
