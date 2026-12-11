@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es" data-dir="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NutriFlow — Mockups de rediseño</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Archivo:wdth,wght@100..125,400..800&family=Fraunces:opsz,wght@9..144,400..600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Dirección A — claro premium (Westmark light) */
+[data-dir=a]{--bg:#FBFBFD;--surface:#fff;--sunk:#F5F5F7;--ink:#1D1D1F;--muted:#6E6E73;--line:#E3E3E8;--accent:#1F7A4D;--accent-soft:#E7F2EC;--accent-ink:#fff;--warn:#B4541A;--display:"Geist",system-ui,sans-serif;--body:"Geist",system-ui,sans-serif;--display-w:600;--track:-0.03em;--r:14px}
+/* Dirección B — oscuro editorial (Westmark dark) */
+[data-dir=b]{--bg:#0A0A0A;--surface:#141414;--sunk:#1B1B1B;--ink:#F4F4F2;--muted:#9A9A96;--line:#262626;--accent:#7BD8A4;--accent-soft:#16261D;--accent-ink:#0A0A0A;--warn:#F0A46C;--display:"Archivo","Arial Narrow",sans-serif;--body:"Hanken Grotesk",system-ui,sans-serif;--display-w:700;--track:-0.02em;--r:10px}
+/* Dirección C — cálido orgánico */
+[data-dir=c]{--bg:#F6F1E9;--surface:#FFFCF7;--sunk:#EDE6DA;--ink:#24211C;--muted:#716A5E;--line:#E2D9CA;--accent:#5E6B2E;--accent-soft:#E9EBD8;--accent-ink:#fff;--warn:#B4541A;--display:"Fraunces",Georgia,serif;--body:"Hanken Grotesk",system-ui,sans-serif;--display-w:500;--track:-0.02em;--r:18px}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--body);-webkit-font-smoothing:antialiased;transition:background .3s cubic-bezier(.22,1,.36,1),color .3s}
+.bar{position:sticky;top:0;z-index:9;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 20px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);font-size:13px}
+.seg{display:inline-flex;background:var(--sunk);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;color:var(--muted);font:inherit;padding:6px 14px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.12)}
+.label{max-width:1120px;margin:56px auto 14px;padding:0 20px;color:var(--muted);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.frame{max-width:1120px;margin:0 auto;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg)}
+h1,h2,h3{font-family:var(--display);font-weight:var(--display-w);letter-spacing:var(--track);line-height:1.05}
+[data-dir=b] h1{font-stretch:112%;text-transform:none}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;border:1px solid transparent;font:500 15px var(--body);cursor:pointer;text-decoration:none;transition:transform .16s cubic-bezier(.22,1,.36,1),background .2s}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--ink);color:var(--bg)}
+[data-dir=b] .btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{border-color:var(--line);color:var(--ink);background:transparent}
+.muted{color:var(--muted)}
+/* Landing */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:18px 32px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:600;letter-spacing:-.01em}
+.logo i{width:22px;height:22px;border-radius:7px;background:var(--accent);display:block}
+.nav ul{display:flex;gap:28px;list-style:none;padding:0;font-size:14px;color:var(--muted)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:72px 32px 80px}
+.hero h1{font-size:clamp(40px,5.4vw,68px)}
+.hero p{font-size:18px;color:var(--muted);max-width:34ch;margin:20px 0 32px}
+.hero .ctas{display:flex;gap:10px;flex-wrap:wrap}
+.hero small{display:block;margin-top:16px;color:var(--muted);font-size:13px}
+.preview{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 30px 60px -30px rgb(0 0 0/.18)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.features div{padding:32px;border-right:1px solid var(--line)}
+.features div:last-child{border:0}
+.features h3{font-size:18px;margin-bottom:8px}
+.features p{color:var(--muted);font-size:14px}
+.kicker{font-size:13px;color:var(--accent);font-weight:500;margin-bottom:10px;display:block}
+/* App shell */
+.app{display:grid;grid-template-columns:232px 1fr;min-height:640px}
+.side{border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:2px;background:var(--bg)}
+.side a{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:14px}
+.side a.on{background:var(--sunk);color:var(--ink);font-weight:500}
+.side .logo{padding:4px 12px 18px}
+.side .plan{margin-top:auto;padding:14px;border:1px solid var(--line);border-radius:12px;font-size:13px}
+.meter{height:6px;background:var(--sunk);border-radius:99px;overflow:hidden;margin:8px 0}
+.meter b{display:block;height:100%;background:var(--accent);border-radius:99px}
+.main{padding:32px 40px;background:var(--bg)}
+.head{display:flex;justify-content:space-between;align-items:end;margin-bottom:28px;gap:16px;flex-wrap:wrap}
+.head h2{font-size:30px}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.card h3{font-size:15px;font-family:var(--body);font-weight:600;letter-spacing:0;margin-bottom:16px;display:flex;justify-content:space-between}
+.big{font:var(--display-w) 52px/1 var(--display);letter-spacing:var(--track);font-variant-numeric:tabular-nums}
+.ring{display:flex;gap:28px;align-items:center}
+.macros{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.macros span{font-size:13px;color:var(--muted)}
+.macros strong{display:block;font-variant-numeric:tabular-nums}
+.meals li{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line);list-style:none;font-size:14px}
+.meals{padding:0}
+.meals li:first-child{border:0}
+.chip{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+[data-dir=b] .chip{color:var(--accent)}
+/* Coach */
+.chat{display:flex;flex-direction:column;gap:14px;max-width:680px}
+.msg{padding:14px 16px;border-radius:16px;font-size:15px;max-width:85%}
+.msg.me{align-self:flex-end;background:var(--ink);color:var(--bg);border-bottom-right-radius:4px}
+.msg.ai{background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.ai ul{margin:8px 0 0 18px}
+.composer{display:flex;gap:8px;margin-top:20px;max-width:680px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px 8px 8px 16px;align-items:center}
+.composer input{flex:1;border:0;background:none;font:inherit;color:var(--ink);outline:none}
+.quota{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+/* Plans */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plans .card.feat{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+[data-dir=b] .plans .card.feat{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.price{font:var(--display-w) 40px/1 var(--display);letter-spacing:var(--track);margin:14px 0 4px}
+.plans ul{padding:0;margin:18px 0 22px;list-style:none;font-size:14px;display:grid;gap:8px}
+.plans li::before{content:"✓  ";color:var(--accent)}
+.notes{max-width:1120px;margin:56px auto 80px;padding:0 20px;color:var(--muted);font-size:14px;display:grid;gap:6px}
+@media (max-width:820px){
+ .hero,.grid,.plans,.features{grid-template-columns:1fr}
+ .features div{border-right:0;border-bottom:1px solid var(--line)}
+ .nav ul{display:none}
+ .app{grid-template-columns:1fr}
+ .side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px}
+ .side .logo,.side .plan{display:none}
+ .main{padding:24px 18px}
+ .hero{padding:40px 20px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <strong>NutriFlow · mockups de rediseño</strong>
+  <div class="seg" role="group" aria-label="Dirección visual">
+    <button aria-pressed="true" data-set="a">A · Claro premium</button>
+    <button aria-pressed="false" data-set="b">B · Oscuro editorial</button>
+  </div>
+</div>
+
+<p class="label">01 · Landing</p>
+<section class="frame">
+  <nav class="nav"><span class="logo"><i></i>NutriFlow</span>
+    <ul><li>Cómo funciona</li><li>Coach IA</li><li>Planes</li></ul>
+    <a class="btn ghost" href="#">Iniciar sesión</a></nav>
+  <div class="hero">
+    <div>
+      <span class="kicker">Nutrición + ejercicio, con un coach de IA</span>
+      <h1>Come mejor sin contar cada caloría a mano.</h1>
+      <p>Registra lo que comes, ve tus macros del día y pregúntale a tu coach qué ajustar mañana.</p>
+      <div class="ctas"><a class="btn primary" href="#">Empezar gratis</a><a class="btn ghost" href="#">Ver planes</a></div>
+      <small>Plan gratuito: 15 mensajes con el coach cada 5 horas. Sin tarjeta.</small>
+    </div>
+    <div class="preview">
+      <h3 style="font:600 14px var(--body);display:flex;justify-content:space-between">Hoy <span class="muted" style="font-weight:400">martes</span></h3>
+      <div class="big" style="margin:14px 0 4px">1,420 <span class="muted" style="font-size:18px">/ 2,100 kcal</span></div>
+      <div class="meter"><b style="width:68%"></b></div>
+      <div class="macros"><div><span>Proteína</span><strong>96 g</strong></div><div><span>Carbos</span><strong>142 g</strong></div><div><span>Grasa</span><strong>48 g</strong></div></div>
+      <div class="msg ai" style="margin-top:20px;max-width:100%">Vas corto de proteína. En la cena, 150 g de pollo o lentejas te dejan en la meta.</div>
+    </div>
+  </div>
+  <div class="features">
+    <div><h3>Registro rápido</h3><p>Busca en la base de alimentos (incluye comida mexicana) y suma a tu día en dos toques.</p></div>
+    <div><h3>Coach con contexto</h3><p>El coach ve tu día y tus metas, no responde genérico.</p></div>
+    <div><h3>Progreso real</h3><p>Historial de peso, calorías y ejercicio, semana a semana.</p></div>
+  </div>
+</section>
+
+<p class="label">02 · Dashboard</p>
+<section class="frame app">
+  <aside class="side">
+    <span class="logo"><i></i>NutriFlow</span>
+    <a class="on" href="#">Resumen</a><a href="#">Registro de comidas</a><a href="#">Ejercicio</a><a href="#">Coach IA</a><a href="#">Historial</a><a href="#">Artículos</a><a href="#">Ajustes</a>
+    <div class="plan"><strong>Plan Gratis</strong><div class="meter"><b style="width:60%"></b></div><span class="muted">9 de 15 mensajes · se renueva en 3 h</span><br><a href="#" style="color:var(--accent);padding:6px 0 0;display:inline">Mejorar plan →</a></div>
+  </aside>
+  <div class="main">
+    <div class="head"><div><span class="muted">Martes, 8 de diciembre</span><h2>Buenas tardes, Ángel</h2></div><a class="btn primary" href="#">+ Registrar comida</a></div>
+    <div class="grid">
+      <div class="card"><h3>Calorías <span class="muted" style="font-weight:400">meta 2,100</span></h3>
+        <div class="big">1,420</div><div class="meter" style="margin-top:14px"><b style="width:68%"></b></div><span class="muted" style="font-size:13px">Te quedan 680 kcal · 310 quemadas con ejercicio</span>
+        <div class="macros"><div><span>Proteína</span><strong>96 / 140 g</strong><div class="meter"><b style="width:69%"></b></div></div><div><span>Carbos</span><strong>142 / 230 g</strong><div class="meter"><b style="width:62%"></b></div></div><div><span>Grasa</span><strong>48 / 70 g</strong><div class="meter"><b style="width:69%"></b></div></div></div>
+      </div>
+      <div class="card"><h3>Agua <span class="muted" style="font-weight:400">1.5 / 2.5 L</span></h3><div class="meter"><b style="width:60%"></b></div>
+        <h3 style="margin-top:24px">Comidas de hoy</h3>
+        <ul class="meals"><li>Desayuno · avena con plátano <span>420</span></li><li>Comida · tacos de pollo <span>780</span></li><li>Snack · yogur griego <span>220</span></li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<p class="label">03 · Coach IA</p>
+<section class="frame app">
+  <aside class="side"><span class="logo"><i></i>NutriFlow</span><a href="#">Resumen</a><a href="#">Registro de comidas</a><a href="#">Ejercicio</a><a class="on" href="#">Coach IA</a><a href="#">Historial</a></aside>
+  <div class="main">
+    <div class="head"><h2>Coach</h2><span class="quota"><span class="chip">Gratis</span> 9 de 15 mensajes · se renueva en 3 h</span></div>
+    <div class="chat">
+      <div class="msg me">¿Qué ceno para llegar a mi proteína?</div>
+      <div class="msg ai">Te faltan 44 g de proteína y te quedan 680 kcal. Tres opciones:<ul><li>Pechuga a la plancha (150 g) con ensalada: 46 g, 330 kcal</li><li>Tacos de lentejas (2): 24 g, 410 kcal</li><li>Omelette de 3 claras + 1 huevo con queso panela: 30 g, 280 kcal</li></ul></div>
+    </div>
+    <div class="composer"><input placeholder="Pregunta sobre tu día, tus metas o una receta…" aria-label="Mensaje al coach"><button class="btn primary" style="height:38px">Enviar</button></div>
+  </div>
+</section>
+
+<p class="label">04 · Planes</p>
+<section class="frame" style="padding:40px 32px">
+  <h2 style="font-size:34px;margin-bottom:8px">Elige cómo quieres avanzar</h2><p class="muted" style="margin-bottom:28px">Cambia o cancela cuando quieras.</p>
+  <div class="plans">
+    <div class="card"><h3>Gratis</h3><div class="price">$0</div><span class="muted">siempre</span><ul><li>Registro de comidas y agua</li><li>15 mensajes al coach cada 5 h</li><li>Historial de 7 días</li></ul><a class="btn ghost" href="#">Plan actual</a></div>
+    <div class="card feat"><h3>Premium <span class="chip">Más elegido</span></h3><div class="price">$—</div><span class="muted">al mes</span><ul><li>Coach ilimitado</li><li>Historial completo</li><li>Sin anuncios</li></ul><a class="btn primary" href="#">Mejorar a Premium</a></div>
+    <div class="card"><h3>Pro</h3><div class="price">$—</div><span class="muted">al mes</span><ul><li>Todo lo de Premium</li><li>Plan de ejercicio con IA</li><li>Soporte prioritario</li></ul><a class="btn ghost" href="#">Mejorar a Pro</a></div>
+  </div>
+</section>
+
+<div class="notes">
+  <strong style="color:var(--ink)">Notas</strong>
+  <span>· Precios y beneficios por plan se toman del código real al implementar; aquí van como marcador.</span>
+  <span>· Se quitan las cifras inventadas de la landing actual (50K+ usuarios, 4.9★).</span>
+  <span>· Reduce el ancho de la ventana para ver la versión móvil.</span>
+</div>
+<script>
+document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{document.documentElement.dataset.dir=b.dataset.set;document.querySelectorAll('[data-set]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+</script>
+</body>
+</html>

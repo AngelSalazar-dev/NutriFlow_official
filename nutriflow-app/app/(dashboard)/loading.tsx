@@ -1,8 +1,8 @@
 export default function DashboardLoading() {
   return (
-    <div className="flex min-h-screen bg-slate-50 dark:bg-slate-950">
+    <div className="flex min-h-screen bg-canvas">
       {/* Sidebar skeleton */}
-      <div className="hidden md:flex w-72 flex-col gap-4 p-6 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+      <div className="hidden md:flex w-72 flex-col gap-4 p-6 border-r border-line bg-surface">
         <div className="h-10 w-32 bg-slate-200 dark:bg-slate-800 rounded-lg animate-pulse" />
         <div className="space-y-3 mt-8">
           {[...Array(6)].map((_, i) => (
@@ -27,12 +27,12 @@ export default function DashboardLoading() {
           {[...Array(4)].map((_, i) => (
             <div
               key={i}
-              className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 h-40 animate-pulse"
+              className="rounded-[var(--radius-panel)] border border-line bg-surface p-6 h-40 animate-pulse"
               style={{ animationDelay: `${(i + 2) * 100}ms` }}
             >
               <div className="flex justify-between mb-4">
                 <div className="h-4 w-20 bg-slate-200 dark:bg-slate-800 rounded" />
-                <div className="h-10 w-10 bg-slate-200 dark:bg-slate-800 rounded-2xl" />
+                <div className="h-10 w-10 bg-slate-200 dark:bg-slate-800 rounded-[var(--radius-card)]" />
               </div>
               <div className="h-10 w-24 bg-slate-200 dark:bg-slate-800 rounded mb-2" />
               <div className="h-3 w-full bg-slate-200 dark:bg-slate-800 rounded-full mt-4" />
@@ -42,11 +42,11 @@ export default function DashboardLoading() {
 
         {/* Chart skeleton */}
         <div className="grid gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 h-96 animate-pulse" style={{ animationDelay: '600ms' }}>
+          <div className="lg:col-span-2 rounded-[var(--radius-panel)] border border-line bg-surface p-8 h-96 animate-pulse" style={{ animationDelay: '600ms' }}>
             <div className="h-6 w-48 bg-slate-200 dark:bg-slate-800 rounded mb-8" />
-            <div className="h-full w-full bg-slate-100 dark:bg-slate-800 rounded-2xl" />
+            <div className="h-full w-full bg-sunk rounded-[var(--radius-card)]" />
           </div>
-          <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 h-96 animate-pulse" style={{ animationDelay: '700ms' }}>
+          <div className="rounded-[var(--radius-panel)] border border-line bg-surface p-8 h-96 animate-pulse" style={{ animationDelay: '700ms' }}>
             <div className="h-6 w-32 bg-slate-200 dark:bg-slate-800 rounded mb-8" />
             <div className="space-y-4">
               {[...Array(3)].map((_, i) => (

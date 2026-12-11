@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { T } from '@/components/ui/T';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import { useLang } from '@/context/LangContext';
@@ -91,11 +92,11 @@ export default function FoodLogPage() {
   ];
 
   const BEVERAGE_TYPES = [
-    { id: 'water', label: tr('dash_water'), icon: Droplets, color: 'text-blue-500', bg: 'bg-blue-50/50' },
+    { id: 'water', label: tr('dash_water'), icon: Droplets, color: 'text-data', bg: 'bg-sunk' },
     { id: 'coffee', label: tr('food_bev_coffee'), icon: Coffee, color: 'text-amber-700', bg: 'bg-amber-50/50' },
     { id: 'tea', label: tr('food_bev_tea'), icon: Moon, color: 'text-emerald-600', bg: 'bg-emerald-50/50' },
     { id: 'juice', label: tr('food_bev_juice'), icon: CupSoda, color: 'text-orange-500', bg: 'bg-orange-50/50' },
-    { id: 'milk', label: tr('food_bev_milk'), icon: Milk, color: 'text-blue-400', bg: 'bg-blue-50/50' },
+    { id: 'milk', label: tr('food_bev_milk'), icon: Milk, color: 'text-data', bg: 'bg-sunk' },
   ];
 
   const WATER_AMOUNTS = [
@@ -453,92 +454,54 @@ export default function FoodLogPage() {
     return (
               <div className="flex flex-col items-center justify-center min-h-[60vh] space-y-6">
           <Loader2 className="h-12 w-12 animate-spin text-emerald-600" />
-          <p className="text-slate-500 dark:text-slate-400 font-bold uppercase tracking-widest animate-pulse">{tr('common_loading')}</p>
+          <p className="text-subtle font-bold animate-pulse">{tr('common_loading')}</p>
         </div>
     );
   }
 
   return (
     <>
-          <div className="max-w-6xl mx-auto space-y-10 pb-32">
-        {/* Header Hero Section */}
-        <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-slate-900 to-slate-800 p-8 md:p-12 text-white shadow-2xl">
-          <div className="absolute top-0 right-0 p-12 opacity-10 rotate-12">
-            <Utensils className="h-64 w-64" />
-          </div>
-          <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
-            <div className="space-y-4">
-              <Badge className="bg-emerald-500/20 text-emerald-400 border-emerald-500/30 px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest">
-                {tr('dash_today')} • {selectedDate.toLocaleDateString(lang === 'en' ? 'en-US' : 'es-ES', { weekday: 'long', day: 'numeric', month: 'long' })}
-              </Badge>
-              <h1 className="text-4xl md:text-6xl font-black tracking-tighter leading-none">
-                {tr('food_log_title')}
-              </h1>
-              <p className="text-slate-400 text-lg max-w-md font-medium">
-                {tr('food_log_subtitle')}
-              </p>
-              
-              <div className="flex items-center gap-4 pt-4">
-                <Button 
-                  variant="outline" 
-                  size="sm" 
-                  onClick={() => setSelectedDate(d => { const n = new Date(d); n.setDate(n.getDate() - 1); return n; })}
-                  className="bg-white/5 border-white/10 hover:bg-white/10 text-white rounded-xl"
-                >
-                  <ChevronLeft className="h-4 w-4 mr-2" /> {tr('food_yesterday')}
-                </Button>
-                <Button 
-                  variant="outline" 
-                  size="sm" 
-                  onClick={() => setSelectedDate(d => { const n = new Date(d); n.setDate(n.getDate() + 1); return n; })}
-                  disabled={selectedDate.toDateString() === new Date().toDateString()}
-                  className="bg-white/5 border-white/10 hover:bg-white/10 text-white rounded-xl"
-                >
-                  {tr('food_tomorrow')} <ChevronRight className="h-4 w-4 ml-2" />
-                </Button>
-              </div>
-            </div>
-
-            <div className="flex flex-col items-end gap-2">
-              <div className="text-6xl md:text-8xl font-black tracking-tighter text-emerald-500 leading-none">
-                {dailyTotals.calories}
-              </div>
-              <div className="text-right">
-                <p className="text-slate-400 font-black uppercase tracking-widest text-xs">
-                  {tr('food_kcal')} {lang === 'es' ? 'Consumidas' : 'Consumed'}
-                </p>
-                <p className="text-slate-500 text-sm">
-                  {lang === 'es' ? 'Meta' : 'Goal'}: {calorieGoal} kcal
-                </p>
-              </div>
-              <div className="w-full md:w-64 h-3 bg-white/5 rounded-full mt-4 overflow-hidden">
-                <motion.div 
-                  initial={{ width: 0 }}
-                  animate={{ width: `${Math.min((dailyTotals.calories / calorieGoal) * 100, 100)}%` }}
-                  transition={{ duration: 1 }}
-                  className="h-full bg-emerald-500 shadow-[0_0_20px_rgba(16,185,129,0.5)]" 
-                />
-              </div>
+          <div className="space-y-8">
+        <header className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h1 className="text-3xl font-semibold tracking-tight">{tr('nav_food')}</h1>
+            <div className="mt-2 flex items-center gap-1">
+              <Button variant="ghost" size="icon" aria-label={tr('food_yesterday')}
+                onClick={() => setSelectedDate(d => { const n = new Date(d); n.setDate(n.getDate() - 1); return n; })}>
+                <ChevronLeft className="h-4 w-4" />
+              </Button>
+              <span className="min-w-40 text-center text-subtle first-letter:">
+                {selectedDate.toLocaleDateString(lang === 'en' ? 'en-US' : 'es-ES', { weekday: 'long', day: 'numeric', month: 'long' })}
+              </span>
+              <Button variant="ghost" size="icon" aria-label={tr('food_tomorrow')}
+                onClick={() => setSelectedDate(d => { const n = new Date(d); n.setDate(n.getDate() + 1); return n; })}
+                disabled={selectedDate.toDateString() === new Date().toDateString()}>
+                <ChevronRight className="h-4 w-4" />
+              </Button>
             </div>
           </div>
-        </div>
+          <div className="w-full sm:w-72">
+            <p className="tabular"><span className="text-3xl font-semibold">{Math.round(dailyTotals.calories).toLocaleString()}</span> <span className="text-sm text-subtle">/ {calorieGoal.toLocaleString()} kcal</span></p>
+            <Progress value={Math.min((dailyTotals.calories / calorieGoal) * 100, 100)} className="mt-2" />
+          </div>
+        </header>
 
         {/* AI SMART LOG & SEARCH */}
         <div className="grid lg:grid-cols-5 gap-8">
           <div className="lg:col-span-3 space-y-8">
             {/* Smart Log AI Card */}
-            <Card className="rounded-[2rem] border-purple-500/20 dark:border-purple-500/30 bg-gradient-to-br from-white to-purple-50/30 dark:from-slate-900 dark:to-purple-950/10 shadow-xl overflow-hidden relative group">
+            <Card className="rounded-[var(--radius-panel)] border-purple-500/20 dark:border-purple-500/30 shadow-sm overflow-hidden relative group bg-sunk">
               <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
                 <Sparkles className="h-32 w-32 text-purple-600" />
               </div>
               <CardHeader className="pb-4">
                 <div className="flex items-center gap-3">
-                  <div className="p-3 rounded-2xl bg-purple-600 text-white shadow-lg shadow-purple-500/20">
+                  <div className="p-3 rounded-[var(--radius-card)] bg-purple-600 text-white shadow-sm">
                     <Sparkles className="h-6 w-6" />
                   </div>
                   <div>
-                    <CardTitle className="text-2xl font-black tracking-tight">{lang === 'es' ? 'Registro Inteligente' : 'Smart Log'}</CardTitle>
-                    <CardDescription className="text-purple-600/70 dark:text-purple-400 font-bold uppercase tracking-widest text-[10px]">Powered by NutriFlow AI</CardDescription>
+                    <CardTitle className="text-2xl font-semibold tracking-tight">{lang === 'es' ? 'Registro Inteligente' : 'Smart Log'}</CardTitle>
+                    <CardDescription className="text-purple-600/70 dark:text-purple-400 font-bold text-xs">Powered by NutriFlow AI</CardDescription>
                   </div>
                 </div>
               </CardHeader>
@@ -548,13 +511,13 @@ export default function FoodLogPage() {
                     value={smartText}
                     onChange={(e) => setSmartText(e.target.value)}
                     placeholder={lang === 'es' ? 'Escribe lo que comiste (ej: "Desayuné 2 huevos revueltos con aguacate y un café")' : 'Describe what you ate (e.g., "I had 2 scrambled eggs with avocado and a coffee")'}
-                    className="w-full h-32 p-6 rounded-3xl bg-white dark:bg-slate-800 border-2 border-purple-100 dark:border-purple-900/50 focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all resize-none font-medium text-slate-700 dark:text-slate-200"
+                    className="w-full h-32 p-6 rounded-[var(--radius-panel)] bg-white dark:bg-slate-800 border-2 border-purple-100 dark:border-purple-900/50 focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all resize-none font-medium text-ink-2"
                   />
                   <div className="absolute bottom-4 right-4 flex items-center gap-2">
                     <Button 
                       onClick={handleSmartLog}
                       disabled={isSmartLoading || !smartText.trim()}
-                      className="rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-black uppercase tracking-widest text-xs px-6 py-6 shadow-xl shadow-purple-500/30 group/btn"
+                      className="rounded-[var(--radius-card)] bg-purple-600 hover:bg-purple-700 text-white font-semibold text-xs px-6 py-6 shadow-sm group/btn"
                     >
                       {isSmartLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : (
                         <>
@@ -567,20 +530,20 @@ export default function FoodLogPage() {
                 </div>
                 <div className="flex items-center gap-2 px-2">
                    <ShieldCheck className="h-3 w-3 text-emerald-500" />
-                   <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">IA de grado profesional para análisis nutricional preciso</span>
+                   <span className="text-xs font-bold text-subtle"><T es="IA de grado profesional para análisis nutricional preciso" en="Estimates come from the AI; check them against labels when you can." /></span>
                 </div>
               </CardContent>
             </Card>
 
             {/* Manual Search Card */}
-            <Card className="rounded-[2rem] border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl overflow-hidden">
+            <Card className="rounded-[var(--radius-panel)] border-line bg-surface shadow-sm overflow-hidden">
                <CardHeader className="pb-4">
                 <div className="flex items-center gap-3">
-                  <div className="p-3 rounded-2xl bg-emerald-600 text-white shadow-lg shadow-emerald-500/20">
+                  <div className="p-3 rounded-[var(--radius-card)] bg-emerald-600 text-white shadow-sm">
                     <Search className="h-6 w-6" />
                   </div>
                   <div>
-                    <CardTitle className="text-2xl font-black tracking-tight">{tr('common_search')}</CardTitle>
+                    <CardTitle className="text-2xl font-semibold tracking-tight">{tr('common_search')}</CardTitle>
                     <CardDescription>{tr('food_log_subtitle')}</CardDescription>
                   </div>
                 </div>
@@ -592,7 +555,7 @@ export default function FoodLogPage() {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder={tr('food_search_placeholder')}
-                    className="pl-14 h-16 rounded-[1.5rem] bg-slate-50 dark:bg-slate-800 border-none text-lg font-medium dark:text-slate-100 focus-visible:ring-emerald-500/20"
+                    className="pl-14 h-16 rounded-[var(--radius-panel)] bg-sunk border-none text-lg font-medium dark:text-slate-100 focus-visible:ring-emerald-500/20"
                   />
                 </div>
 
@@ -614,21 +577,21 @@ export default function FoodLogPage() {
                         <button
                           key={`${food.id}-${index}`}
                           onClick={() => selectFood(food)}
-                          className="flex items-center justify-between p-4 rounded-2xl border border-slate-100 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-500 hover:bg-emerald-50/50 dark:hover:bg-emerald-950/20 transition-all text-left group"
+                          className="flex items-center justify-between p-4 rounded-[var(--radius-card)] border border-line hover:border-emerald-500 dark:hover:border-emerald-500 hover:bg-emerald-50/50 dark:hover:bg-emerald-950/20 transition-all text-left group"
                         >
                           <div className="flex items-center gap-4">
-                            <div className="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 group-hover:bg-emerald-100 group-hover:text-emerald-600 transition-colors">
+                            <div className="p-3 rounded-xl bg-sunk text-slate-500 group-hover:bg-emerald-100 group-hover:text-emerald-600 transition-colors">
                               <Apple className="h-5 w-5" />
                             </div>
                             <div>
-                              <div className="font-bold text-slate-900 dark:text-slate-100 tracking-tight">
+                              <div className="font-bold text-ink tracking-tight">
                                 {getFoodName(food.name, lang)}
-                                {food.isVerified && <CheckCircle className="h-3 w-3 text-blue-500 inline ml-1.5" />}
+                                {food.isVerified && <CheckCircle className="h-3 w-3 text-data inline ml-1.5" />}
                               </div>
-                              <div className="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-widest">{food.brand || tr('food_verified')}</div>
+                              <div className="text-xs text-subtle font-bold">{food.brand || tr('food_verified')}</div>
                             </div>
                           </div>
-                          <div className="text-right font-black text-slate-900 dark:text-slate-100">{food.calories} kcal</div>
+                          <div className="text-right font-semibold text-ink">{food.calories} kcal</div>
                         </button>
                       ))}
                     </motion.div>
@@ -639,12 +602,12 @@ export default function FoodLogPage() {
                   <motion.div 
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    className="p-8 rounded-[2rem] bg-emerald-50 dark:bg-emerald-950/20 border-2 border-emerald-100 dark:border-emerald-900/50 space-y-8"
+                    className="p-8 rounded-[var(--radius-panel)] bg-emerald-50 dark:bg-emerald-950/20 border-2 border-emerald-100 dark:border-emerald-900/50 space-y-8"
                   >
                     <div className="flex justify-between items-start">
                       <div>
-                        <h3 className="text-3xl font-black text-emerald-950 dark:text-emerald-50 tracking-tight">{getFoodName(selectedFood.name, lang)}</h3>
-                        <p className="text-emerald-600/70 dark:text-emerald-400 font-black uppercase tracking-widest text-[10px] mt-1">{selectedFood.brand || tr('food_verified')}</p>
+                        <h3 className="text-3xl font-semibold text-emerald-950 dark:text-emerald-50 tracking-tight">{getFoodName(selectedFood.name, lang)}</h3>
+                        <p className="text-emerald-600/70 dark:text-emerald-400 font-semibold text-xs mt-1">{selectedFood.brand || tr('food_verified')}</p>
                       </div>
                       <Button variant="ghost" size="icon" onClick={() => setSelectedFood(null)} className="rounded-full hover:bg-emerald-100 dark:hover:bg-emerald-900/50 text-emerald-600">
                         <X className="h-6 w-6" />
@@ -654,7 +617,7 @@ export default function FoodLogPage() {
                     <div className="grid grid-cols-2 gap-8">
                        <div className="space-y-4">
                          <div className="flex items-center justify-between">
-                            <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-400">
+                            <Label className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
                               {isGrams ? tr('food_serving_grams') : (lang === 'es' ? 'Piezas' : 'Pieces')}
                             </Label>
                             <div className="flex bg-slate-200 dark:bg-slate-800 rounded-lg p-0.5">
@@ -674,29 +637,29 @@ export default function FoodLogPage() {
                          </div>
                          
                          {isGrams ? (
-                           <div className="flex items-center gap-3 bg-slate-100 dark:bg-slate-800 rounded-2xl border-2 border-emerald-100 dark:border-emerald-900/50 p-2 shadow-sm transition-colors focus-within:border-emerald-500">
+                           <div className="flex items-center gap-3 bg-sunk rounded-[var(--radius-card)] border-2 border-emerald-100 dark:border-emerald-900/50 p-2 shadow-sm transition-colors focus-within:border-emerald-500">
                              <Input
                                type="number"
                                value={servingSize}
                                onChange={(e) => handleServingSizeChange(Number(e.target.value))}
-                               className="text-2xl font-black border-none text-center focus-visible:ring-0 text-slate-900 dark:text-white bg-transparent"
+                               className="text-2xl font-semibold border-none text-center focus-visible:ring-0 text-ink bg-transparent"
                              />
-                             <span className="pr-4 font-black text-emerald-900 dark:text-emerald-400">g</span>
+                             <span className="pr-4 font-semibold text-emerald-900 dark:text-emerald-400">g</span>
                            </div>
                          ) : (
-                           <div className="flex items-center gap-3 bg-slate-100 dark:bg-slate-800 rounded-2xl border-2 border-emerald-100 dark:border-emerald-900/50 p-2 shadow-sm transition-colors focus-within:border-emerald-500">
+                           <div className="flex items-center gap-3 bg-sunk rounded-[var(--radius-card)] border-2 border-emerald-100 dark:border-emerald-900/50 p-2 shadow-sm transition-colors focus-within:border-emerald-500">
                              <Input
                                type="number"
                                value={servingCount}
                                onChange={(e) => handleServingCountChange(Number(e.target.value))}
-                               className="text-2xl font-black border-none text-center focus-visible:ring-0 text-slate-900 dark:text-white bg-transparent"
+                               className="text-2xl font-semibold border-none text-center focus-visible:ring-0 text-ink bg-transparent"
                              />
-                             <span className="pr-4 font-black text-emerald-900 dark:text-emerald-400">{lang === 'es' ? 'Uds' : 'Qty'}</span>
+                             <span className="pr-4 font-semibold text-emerald-900 dark:text-emerald-400">{lang === 'es' ? 'Uds' : 'Qty'}</span>
                            </div>
                          )}
                        </div>
                        <div className="space-y-3">
-                         <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-400">{lang === 'es' ? 'Tipo de comida' : 'Meal Type'}</Label>
+                         <Label className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">{lang === 'es' ? 'Tipo de comida' : 'Meal Type'}</Label>
                          <div className="grid grid-cols-2 gap-2">
                            {MEAL_TYPES.map((m) => (
                              <button
@@ -715,7 +678,7 @@ export default function FoodLogPage() {
                        </div>
                     </div>
 
-                    <div className="grid grid-cols-4 gap-4 p-6 bg-white/50 dark:bg-slate-900/50 rounded-2xl border border-emerald-100 dark:border-emerald-900/30">
+                    <div className="grid grid-cols-4 gap-4 p-6 bg-surface rounded-[var(--radius-card)] border border-emerald-100 dark:border-emerald-900/30">
                        {[
                          { label: 'Kcal', value: calculateNutrition(selectedFood, servingSize).calories, color: 'text-orange-500' },
                          { label: 'Prot', value: calculateNutrition(selectedFood, servingSize).protein, color: 'text-rose-500' },
@@ -724,7 +687,7 @@ export default function FoodLogPage() {
                        ].map((n, i) => (
                          <div key={i} className="text-center">
                            <div className={`text-xl font-black ${n.color}`}>{n.value}{n.label !== 'Kcal' ? 'g' : ''}</div>
-                           <div className="text-[9px] font-black uppercase text-slate-400 tracking-widest">{n.label}</div>
+                           <div className="text-xs font-semibold text-slate-400">{n.label}</div>
                          </div>
                        ))}
                     </div>
@@ -732,7 +695,7 @@ export default function FoodLogPage() {
                     <Button 
                       onClick={saveFoodLog} 
                       disabled={isSaving} 
-                      className="w-full h-16 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black uppercase tracking-widest shadow-xl shadow-emerald-500/30"
+                      className="w-full h-16 rounded-[var(--radius-card)] bg-emerald-600 hover:bg-emerald-700 text-white font-semibold shadow-sm"
                     >
                       {isSaving ? <Loader2 className="h-6 w-6 animate-spin" /> : (
                         <>
@@ -749,42 +712,42 @@ export default function FoodLogPage() {
 
           {/* Hydration Sidebar */}
           <div className="lg:col-span-2 space-y-8">
-            <Card className="rounded-[2rem] border-blue-500/20 dark:border-blue-500/30 bg-white dark:bg-slate-900 shadow-xl overflow-hidden relative group">
-               <div className="absolute inset-0 bg-gradient-to-br from-blue-50/50 to-transparent dark:from-blue-950/10 pointer-events-none" />
+            <Card className="rounded-[var(--radius-panel)] border-line dark:border-line bg-surface shadow-sm overflow-hidden relative group">
+               <div className="absolute inset-0 pointer-events-none bg-sunk" />
                
                {/* Wave background */}
                <div 
-                 className="absolute bottom-0 left-0 right-0 bg-blue-500/10 dark:bg-blue-500/5 transition-all duration-1000"
+                 className="absolute bottom-0 left-0 right-0 bg-data/10 transition-all duration-1000"
                  style={{ height: `${waterPercentage}%` }}
                />
 
                <CardHeader className="relative z-10">
                  <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="p-3 rounded-2xl bg-blue-600 text-white shadow-lg shadow-blue-500/20">
+                      <div className="p-3 rounded-[var(--radius-card)] bg-data text-white shadow-sm">
                         <Droplets className="h-6 w-6" />
                       </div>
                       <div>
-                        <CardTitle className="text-2xl font-black tracking-tight">{tr('food_water_title')}</CardTitle>
-                        <CardDescription className="text-blue-600 font-bold">{waterTotal}ml / {waterGoal}ml</CardDescription>
+                        <CardTitle className="text-2xl font-semibold tracking-tight">{tr('food_water_title')}</CardTitle>
+                        <CardDescription className="text-data font-bold">{waterTotal}ml / {waterGoal}ml</CardDescription>
                       </div>
                     </div>
-                    <div className="text-3xl font-black text-blue-600">{Math.round(waterPercentage)}%</div>
+                    <div className="text-3xl font-semibold text-data">{Math.round(waterPercentage)}%</div>
                  </div>
                </CardHeader>
                
                <CardContent className="relative z-10 space-y-6">
                  {/* Progress bar */}
-                 <div className="h-4 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden p-1 shadow-inner">
+                 <div className="h-4 bg-sunk rounded-full overflow-hidden p-1 shadow-inner">
                     <motion.div 
                       initial={{ width: 0 }}
                       animate={{ width: `${waterPercentage}%` }}
-                      className="h-full bg-gradient-to-r from-blue-400 to-blue-600 rounded-full shadow-[0_0_15px_rgba(59,130,246,0.5)]"
+                      className="h-full rounded-full shadow-[0_0_15px_rgba(59,130,246,0.5)] bg-sunk"
                     />
                  </div>
 
                  {/* Beverage selector */}
-                 <div className="flex justify-between gap-2 p-1 bg-slate-100 dark:bg-slate-800 rounded-2xl">
+                 <div className="flex justify-between gap-2 p-1 bg-sunk rounded-[var(--radius-card)]">
                     {BEVERAGE_TYPES.map(bev => (
                       <button
                         key={bev.id}
@@ -796,7 +759,7 @@ export default function FoodLogPage() {
                         }`}
                       >
                         <bev.icon className={`h-5 w-5 ${bev.color}`} />
-                        <span className="text-[8px] font-black uppercase tracking-tighter text-slate-500">{bev.label}</span>
+                        <span className="text-[8px] font-semibold tracking-tight text-slate-500">{bev.label}</span>
                       </button>
                     ))}
                  </div>
@@ -806,20 +769,20 @@ export default function FoodLogPage() {
                       <button
                         key={w.ml}
                         onClick={() => addWater(w.ml)}
-                        className="p-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 hover:border-blue-500 transition-all flex flex-col items-center gap-1 group"
+                        className="p-3 rounded-[var(--radius-card)] bg-white dark:bg-slate-800 border border-line hover:border-data transition-all flex flex-col items-center gap-1 group"
                       >
-                        <span className="text-xl group-hover:scale-125 transition-transform">{w.icon}</span>
-                        <span className="text-[10px] font-black text-blue-600">{w.ml}ml</span>
+                        <span className="text-xl transition-transform">{w.icon}</span>
+                        <span className="text-xs font-semibold text-data">{w.ml}ml</span>
                       </button>
                     ))}
                  </div>
 
                  {/* History Toggle */}
-                 <div className="pt-4 border-t border-slate-100 dark:border-slate-800">
+                 <div className="pt-4 border-t border-line">
                     <Button 
                       variant="ghost" 
                       onClick={() => setShowWaterHistory(!showWaterHistory)}
-                      className="w-full flex justify-between items-center text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 hover:text-blue-500 transition-all"
+                      className="w-full flex justify-between items-center text-xs font-semibold text-slate-400 hover:text-data transition-all"
                     >
                       {lang === 'es' ? 'Ver Historial' : 'View History'}
                       {showWaterHistory ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
@@ -834,14 +797,14 @@ export default function FoodLogPage() {
                           className="overflow-hidden mt-4 space-y-2"
                         >
                           {waterLogs.length === 0 ? (
-                            <p className="text-center text-[10px] font-bold text-slate-400 py-4 uppercase tracking-widest">{lang === 'es' ? 'Sin registros' : 'No logs'}</p>
+                            <p className="text-center text-xs font-bold text-slate-400 py-4">{lang === 'es' ? 'Sin registros' : 'No logs'}</p>
                           ) : (
                             waterLogs.map((log) => {
                               const bev = BEVERAGE_TYPES.find(b => b.id === log.beverageType) || BEVERAGE_TYPES[0];
                               const isEditing = editingWaterId === log.id;
 
                               return (
-                                <div key={log.id} className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 group/item transition-all">
+                                <div key={log.id} className="flex items-center justify-between p-3 rounded-xl bg-sunk group/item transition-all">
                                    <div className="flex items-center gap-3 flex-1">
                                       <bev.icon className={`h-4 w-4 ${bev.color}`} />
                                       {isEditing ? (
@@ -850,13 +813,13 @@ export default function FoodLogPage() {
                                              type="number" 
                                              value={editWaterAmount} 
                                              onChange={(e) => setEditWaterAmount(e.target.value)}
-                                             className="h-8 w-20 text-xs font-black dark:bg-slate-900 border-blue-500/30"
+                                             className="h-8 w-20 text-xs font-semibold dark:bg-slate-900 border-line"
                                              autoFocus
                                            />
-                                           <span className="text-[10px] font-black text-slate-400">ML</span>
+                                           <span className="text-xs font-semibold text-slate-400">ML</span>
                                         </div>
                                       ) : (
-                                        <div className="text-[11px] font-black text-slate-700 dark:text-slate-200">{log.amountMl}ml <span className="opacity-50 text-[9px] uppercase ml-1 font-bold">{bev.label}</span></div>
+                                        <div className="text-xs font-semibold text-ink-2">{log.amountMl}ml <span className="opacity-50 text-xs ml-1 font-bold">{bev.label}</span></div>
                                       )}
                                    </div>
                                    <div className="flex items-center gap-1">
@@ -885,7 +848,7 @@ export default function FoodLogPage() {
                                             variant="ghost" 
                                             size="icon" 
                                             onClick={() => { setEditingWaterId(log.id); setEditWaterAmount(log.amountMl.toString()); }}
-                                            className="h-7 w-7 rounded-lg text-slate-400 hover:text-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/20"
+                                            className="h-7 w-7 rounded-lg text-slate-400 hover:text-data hover:bg-sunk"
                                           >
                                             <Edit2 className="h-3 w-3" />
                                           </Button>
@@ -912,8 +875,8 @@ export default function FoodLogPage() {
             </Card>
 
             {/* Quick Stats Summary */}
-            <Card className="rounded-[2rem] border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl p-8 space-y-6">
-               <h3 className="text-xl font-black tracking-tight">{lang === 'es' ? 'Resumen Nutricional' : 'Nutritional Summary'}</h3>
+            <Card className="rounded-[var(--radius-panel)] border-line bg-surface shadow-sm p-8 space-y-6">
+               <h3 className="text-xl font-semibold tracking-tight">{lang === 'es' ? 'Resumen Nutricional' : 'Nutritional Summary'}</h3>
                <div className="space-y-6">
                   {[
                     { label: tr('dash_protein'), value: dailyTotals.protein, target: Math.round((calorieGoal * 0.3) / 4), color: 'bg-rose-500' },
@@ -923,11 +886,11 @@ export default function FoodLogPage() {
                     const percentage = Math.min((m.value / m.target) * 100, 100);
                     return (
                       <div key={i} className="space-y-2">
-                        <div className="flex justify-between text-xs font-bold uppercase tracking-widest text-slate-500">
+                        <div className="flex justify-between text-xs font-bold text-slate-500">
                           <span>{m.label}</span>
-                          <span className="text-slate-900 dark:text-slate-100">{Math.round(m.value)}g / {m.target}g</span>
+                          <span className="text-ink">{Math.round(m.value)}g / {m.target}g</span>
                         </div>
-                        <div className="h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div className="h-2.5 bg-sunk rounded-full overflow-hidden">
                            <motion.div 
                              initial={{ width: 0 }}
                              animate={{ width: `${percentage}%` }}
@@ -945,9 +908,7 @@ export default function FoodLogPage() {
         {/* DAILY LOG GROUPED BY MEAL */}
         <div className="space-y-8">
            <div className="flex items-center gap-4">
-              <div className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
-              <h2 className="text-2xl font-black tracking-tighter uppercase text-slate-400 dark:text-slate-600">{tr('food_daily_consumption')}</h2>
-              <div className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
+              <h2 className="text-xl font-semibold">{tr('food_daily_consumption')}</h2>
            </div>
 
            <div className="grid gap-8">
@@ -958,9 +919,6 @@ export default function FoodLogPage() {
                 return (
                   <motion.div 
                     key={meal.value}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
                     className="space-y-4"
                   >
                     <div className="flex items-center justify-between px-2">
@@ -969,41 +927,41 @@ export default function FoodLogPage() {
                              <meal.icon className="h-5 w-5" />
                           </div>
                           <div>
-                            <h3 className="text-2xl font-black tracking-tight">{meal.label}</h3>
-                            <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">{logs.length} {lang === 'es' ? 'alimentos registrados' : 'items logged'}</p>
+                            <h3 className="font-semibold">{meal.label}</h3>
+                            <p className="text-xs font-semibold text-slate-400">{logs.length} {lang === 'es' ? 'alimentos registrados' : 'items logged'}</p>
                           </div>
                        </div>
                        <div className="text-right">
                           <div className={`text-2xl font-black ${meal.color}`}>{mealCalories} <span className="text-xs opacity-50">kcal</span></div>
-                          <div className="text-[10px] font-black uppercase tracking-widest text-slate-400">Total del {meal.label.toLowerCase()}</div>
+                          <div className="text-xs font-semibold text-slate-400">Total del {meal.label.toLowerCase()}</div>
                        </div>
                     </div>
 
                     <div className="grid gap-3">
                        {logs.length === 0 ? (
-                         <div className="p-8 rounded-[2rem] border-2 border-dashed border-slate-200 dark:border-slate-800 text-center text-slate-400 font-medium italic text-sm">
+                         <div className="p-8 rounded-[var(--radius-panel)] border-2 border-dashed border-line text-center text-slate-400 font-medium italic text-sm">
                             {lang === 'es' ? 'No hay registros para esta comida' : 'No logs for this meal yet'}
                          </div>
                        ) : (
                          logs.map((log) => (
-                           <div key={log.id} className="group flex items-center justify-between p-6 bg-white dark:bg-slate-900 rounded-[1.5rem] border border-slate-100 dark:border-slate-800 hover:shadow-xl hover:shadow-slate-200/50 dark:hover:shadow-none transition-all">
+                           <div key={log.id} className="group flex items-center justify-between p-6 bg-surface rounded-[var(--radius-panel)] border border-line hover:shadow-sm hover: dark:hover:shadow-none transition-all">
                               <div className="flex items-center gap-5">
-                                 <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 text-slate-400 group-hover:scale-110 group-hover:bg-emerald-50 dark:group-hover:bg-emerald-950/20 group-hover:text-emerald-500 transition-all duration-300">
+                                 <div className="p-4 rounded-[var(--radius-card)] bg-sunk text-slate-400 group-hover:bg-emerald-50 dark:group-hover:bg-emerald-950/20 group-hover:text-emerald-500 transition-all duration-300">
                                     <Utensils className="h-5 w-5" />
                                  </div>
                                  <div>
-                                    <div className="text-lg font-black tracking-tight text-slate-900 dark:text-slate-100 leading-tight">
+                                    <div className="text-lg font-semibold tracking-tight text-ink leading-tight">
                                       {getFoodName(log.foodName, lang)}
                                     </div>
-                                    <div className="text-xs font-bold text-slate-400 uppercase tracking-widest mt-0.5">
+                                    <div className="text-xs font-bold text-slate-400 mt-0.5">
                                       {log.servingName} • {log.servingSize}g
                                     </div>
                                  </div>
                               </div>
                               <div className="flex items-center gap-8">
                                  <div className="text-right">
-                                    <div className="text-xl font-black text-slate-900 dark:text-slate-100">{log.calories} <span className="text-[10px] opacity-50">kcal</span></div>
-                                    <div className="text-[9px] font-black uppercase tracking-tighter text-slate-400">P:{log.protein} C:{log.carbs} G:{log.fat}</div>
+                                    <div className="text-xl font-semibold text-ink">{log.calories} <span className="text-xs opacity-50">kcal</span></div>
+                                    <div className="text-xs font-semibold tracking-tight text-slate-400">P:{log.protein} C:{log.carbs} G:{log.fat}</div>
                                  </div>
                                  <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                                     <Button 
@@ -1037,9 +995,9 @@ export default function FoodLogPage() {
 
       {/* Edit Dialog */}
       <Dialog open={!!editingLog} onOpenChange={(open) => !open && setEditingLog(null)}>
-        <DialogContent className="sm:max-w-md rounded-[2.5rem] p-8">
+        <DialogContent className="sm:max-w-md rounded-[var(--radius-panel)] p-8">
           <DialogHeader>
-            <DialogTitle className="text-2xl font-black tracking-tight flex items-center gap-3">
+            <DialogTitle className="text-2xl font-semibold tracking-tight flex items-center gap-3">
               <div className="p-2 rounded-xl bg-emerald-100 text-emerald-600">
                 <Edit2 className="h-5 w-5" />
               </div>
@@ -1053,23 +1011,23 @@ export default function FoodLogPage() {
           <div className="py-8 space-y-6">
             <div className="space-y-4">
                <div className="flex items-center justify-between">
-                  <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">{tr('food_serving_grams')}</Label>
+                  <Label className="text-xs font-semibold text-slate-400">{tr('food_serving_grams')}</Label>
                </div>
-               <div className="flex items-center bg-slate-100 dark:bg-slate-800 rounded-2xl border-2 border-slate-100 dark:border-slate-700 p-3 shadow-inner">
+               <div className="flex items-center bg-sunk rounded-[var(--radius-card)] border-2 border-line p-3 shadow-inner">
                  <Input
                    type="number"
                    value={editServingSize}
                    onChange={(e) => setEditServingSize(Number(e.target.value))}
-                   className="text-3xl font-black border-none text-center bg-transparent focus-visible:ring-0 text-slate-900 dark:text-white"
+                   className="text-3xl font-semibold border-none text-center bg-transparent focus-visible:ring-0 text-ink"
                  />
-                 <span className="pr-4 font-black text-slate-400">g</span>
+                 <span className="pr-4 font-semibold text-slate-400">g</span>
                </div>
             </div>
 
             {editingLog && (
-              <div className="p-6 bg-emerald-50 dark:bg-emerald-950/20 rounded-2xl border border-emerald-100 dark:border-emerald-800/50 flex justify-between items-center">
-                 <span className="text-[10px] font-black uppercase tracking-widest text-emerald-700 dark:text-emerald-400">{lang === 'es' ? 'Nuevas Calorías' : 'New Calories'}</span>
-                 <span className="text-2xl font-black text-emerald-600">
+              <div className="p-6 bg-emerald-50 dark:bg-emerald-950/20 rounded-[var(--radius-card)] border border-emerald-100 dark:border-emerald-800/50 flex justify-between items-center">
+                 <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">{lang === 'es' ? 'Nuevas Calorías' : 'New Calories'}</span>
+                 <span className="text-2xl font-semibold text-emerald-600">
                    {Math.round(editingLog.calories * (editServingSize / (editingLog.servingSize || 100)))} <span className="text-xs opacity-50">kcal</span>
                  </span>
               </div>

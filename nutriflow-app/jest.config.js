@@ -1,5 +1,8 @@
+const nextJest = require('next/jest');
+const createJestConfig = nextJest({ dir: './' });
+
 /** @type {import('jest').Config} */
-module.exports = {
+const config = {
   testEnvironment: 'jsdom',
   setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
   moduleNameMapper: {
@@ -9,7 +12,7 @@ module.exports = {
     '^@types/(.*)$': '<rootDir>/types/$1',
     '\\.(css|less|scss|sass)$': 'identity-obj-proxy',
   },
-  testPathIgnorePatterns: ['<rootDir>/node_modules/', '<rootDir>/.next/'],
+  testPathIgnorePatterns: ['<rootDir>/node_modules/', '<rootDir>/.next/', '<rootDir>/playwright/'],
   transformIgnorePatterns: [
     'node_modules/(?!(next|react|@testing-library)/)',
   ],
@@ -29,3 +32,5 @@ module.exports = {
     },
   },
 };
+
+module.exports = createJestConfig(config);

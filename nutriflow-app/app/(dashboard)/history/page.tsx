@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { T } from '@/components/ui/T';
 import { useAuth } from '@/context/AuthContext';
 import { useLang } from '@/context/LangContext';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -113,9 +114,9 @@ export default function HistoryPage() {
   };
 
   const TrendIcon = ({ type, label }: { type: 'up' | 'down' | 'stable', label: string }) => {
-    if (type === 'up') return <span className="flex items-center gap-1.5 text-orange-500 dark:text-orange-400 text-[10px] font-black uppercase tracking-tighter"><TrendingUp className="h-3 w-3" />{label}</span>;
-    if (type === 'down') return <span className="flex items-center gap-1.5 text-emerald-500 dark:text-emerald-400 text-[10px] font-black uppercase tracking-tighter"><TrendingDown className="h-3 w-3" />{label}</span>;
-    return <span className="flex items-center gap-1.5 text-slate-400 dark:text-slate-500 text-[10px] font-black uppercase tracking-tighter"><Minus className="h-3 w-3" />{label}</span>;
+    if (type === 'up') return <span className="flex items-center gap-1.5 text-orange-500 dark:text-orange-400 text-xs font-semibold tracking-tight"><TrendingUp className="h-3 w-3" />{label}</span>;
+    if (type === 'down') return <span className="flex items-center gap-1.5 text-emerald-500 dark:text-emerald-400 text-xs font-semibold tracking-tight"><TrendingDown className="h-3 w-3" />{label}</span>;
+    return <span className="flex items-center gap-1.5 text-subtle text-xs font-semibold tracking-tight"><Minus className="h-3 w-3" />{label}</span>;
   };
 
   const chartData = stats
@@ -140,21 +141,21 @@ export default function HistoryPage() {
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-heading font-extrabold tracking-tighter text-slate-900 dark:text-slate-100">{tr('nav_history')}</h1>
-            <p className="text-lg text-slate-500 dark:text-slate-400 font-medium">{tr('profile_activity')}</p>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-ink">{tr('nav_history')}</h1>
+            <p className="text-lg text-subtle font-medium">{tr('profile_activity')}</p>
           </div>
           <div className="flex items-center gap-2">
             <Button
               variant="outline"
               size="sm"
               onClick={exportToCSV}
-              className="gap-2 text-xs font-bold border-slate-200 dark:border-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 hover:text-emerald-700 dark:hover:text-emerald-400 hover:border-emerald-300 dark:text-slate-300"
+              className="gap-2 text-xs font-bold border-line hover:bg-emerald-50 dark:hover:bg-emerald-900/20 hover:text-emerald-700 dark:hover:text-emerald-400 hover:border-emerald-300 dark:text-slate-300"
               disabled={stats.filter(s => s.caloriesConsumed > 0 || s.exerciseCount > 0).length === 0}
             >
               <Download className="h-3.5 w-3.5" />
               {tr('dash_no_weekly_data')} CSV
             </Button>
-            <div className="flex items-center gap-1 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-1 shadow-sm">
+            <div className="flex items-center gap-1 bg-surface rounded-xl border border-line p-1 shadow-sm">
               {DAY_OPTIONS.map(opt => (
                 <Button
                   key={opt.value}
@@ -172,56 +173,56 @@ export default function HistoryPage() {
 
         {/* Summary Cards */}
         <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-          <Card className="border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+          <Card className="border-line bg-surface shadow-sm">
             <CardHeader className="pb-1 pt-4 px-4">
-              <CardDescription className="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-widest">{tr('food_kcal')}</CardDescription>
+              <CardDescription className="text-xs font-semibold text-subtle">{tr('food_kcal')}</CardDescription>
             </CardHeader>
             <CardContent className="px-4 pb-4">
-              <div className="text-3xl font-black text-slate-900 dark:text-slate-100 tracking-tighter">{getAverage('caloriesConsumed')}</div>
+              <div className="text-3xl font-semibold text-ink tracking-tight">{getAverage('caloriesConsumed')}</div>
               <div className="mt-1">
                 <TrendIcon type={getTrend('caloriesConsumed')} label={tr('dash_avg') || 'PROMEDIO'} />
               </div>
             </CardContent>
           </Card>
-          <Card className="border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+          <Card className="border-line bg-surface shadow-sm">
             <CardHeader className="pb-1 pt-4 px-4">
-              <CardDescription className="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-widest">{tr('food_nutrient_density')}</CardDescription>
+              <CardDescription className="text-xs font-semibold text-subtle">{tr('food_nutrient_density')}</CardDescription>
             </CardHeader>
             <CardContent className="px-4 pb-4">
-              <div className="text-3xl font-black text-slate-900 dark:text-slate-100 tracking-tighter">{getAverage('protein')}g</div>
+              <div className="text-3xl font-semibold text-ink tracking-tight">{getAverage('protein')}g</div>
               <div className="mt-1">
                 <TrendIcon type={getTrend('protein')} label={tr('dash_avg') || 'PROMEDIO'} />
               </div>
             </CardContent>
           </Card>
-          <Card className="border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+          <Card className="border-line bg-surface shadow-sm">
             <CardHeader className="pb-1 pt-4 px-4">
-              <CardDescription className="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-widest">{tr('dash_carbs')}</CardDescription>
+              <CardDescription className="text-xs font-semibold text-subtle">{tr('dash_carbs')}</CardDescription>
             </CardHeader>
             <CardContent className="px-4 pb-4">
-              <div className="text-3xl font-black text-slate-900 dark:text-slate-100 tracking-tighter">{getAverage('carbs')}g</div>
+              <div className="text-3xl font-semibold text-ink tracking-tight">{getAverage('carbs')}g</div>
               <div className="mt-1">
                 <TrendIcon type={getTrend('carbs')} label={tr('dash_avg') || 'PROMEDIO'} />
               </div>
             </CardContent>
           </Card>
-          <Card className="border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+          <Card className="border-line bg-surface shadow-sm">
             <CardHeader className="pb-1 pt-4 px-4">
-              <CardDescription className="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-widest">{tr('dash_fat')}</CardDescription>
+              <CardDescription className="text-xs font-semibold text-subtle">{tr('dash_fat')}</CardDescription>
             </CardHeader>
             <CardContent className="px-4 pb-4">
-              <div className="text-3xl font-black text-slate-900 dark:text-slate-100 tracking-tighter">{getAverage('fat')}g</div>
+              <div className="text-3xl font-semibold text-ink tracking-tight">{getAverage('fat')}g</div>
               <div className="mt-1">
                 <TrendIcon type={getTrend('fat')} label={tr('dash_avg') || 'PROMEDIO'} />
               </div>
             </CardContent>
           </Card>
-          <Card className="border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm col-span-2 md:col-span-1">
+          <Card className="border-line bg-surface shadow-sm col-span-2 md:col-span-1">
             <CardHeader className="pb-1 pt-4 px-4">
-              <CardDescription className="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-widest">{tr('dash_water')}</CardDescription>
+              <CardDescription className="text-xs font-semibold text-subtle">{tr('dash_water')}</CardDescription>
             </CardHeader>
             <CardContent className="px-4 pb-4">
-              <div className="text-3xl font-black text-slate-900 dark:text-slate-100 tracking-tighter">{getAverage('waterMl')}ml</div>
+              <div className="text-3xl font-semibold text-ink tracking-tight">{getAverage('waterMl')}ml</div>
               <div className="mt-1">
                 <TrendIcon type={getTrend('waterMl')} label={tr('dash_avg') || 'PROMEDIO'} />
               </div>
@@ -230,14 +231,14 @@ export default function HistoryPage() {
         </div>
 
         {/* Calorie Chart */}
-        <Card className="card-nutriflow shadow-lg border-slate-200 dark:border-slate-800 dark:bg-slate-900">
+        <Card className="card-nutriflow shadow-sm border-line dark:bg-slate-900">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 dark:text-slate-100">
               <Flame className="h-5 w-5 text-orange-500" />
               {tr('dash_no_weekly_data')}
             </CardTitle>
             <CardDescription className="dark:text-slate-400">
-              {tr('landing_hero_subtitle')} • {tr('common_confirm')}: {calorieGoal} kcal/{tr('common_back')}
+              <T es="Meta" en="Goal" />: {calorieGoal} kcal/{tr('common_back')}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -271,11 +272,11 @@ export default function HistoryPage() {
 
         {/* Water + Exercise Mini Charts */}
         <div className="grid md:grid-cols-2 gap-6">
-          <Card className="card-nutriflow shadow-lg border-slate-200 dark:border-slate-800 dark:bg-slate-900">
+          <Card className="card-nutriflow shadow-sm border-line dark:bg-slate-900">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 dark:text-slate-100">
                 <Droplets className="h-5 w-5 text-blue-500" />
-                {tr('common_confirm')}
+                <T es="Hidratación" en="Hydration" />
               </CardTitle>
               <CardDescription className="dark:text-slate-400">{tr('dash_no_weekly_data')} (ml)</CardDescription>
             </CardHeader>
@@ -304,7 +305,7 @@ export default function HistoryPage() {
             </CardContent>
           </Card>
 
-          <Card className="card-nutriflow shadow-lg border-slate-200 dark:border-slate-800 dark:bg-slate-900">
+          <Card className="card-nutriflow shadow-sm border-line dark:bg-slate-900">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 dark:text-slate-100">
                 <Dumbbell className="h-5 w-5 text-purple-500" />
@@ -333,7 +334,7 @@ export default function HistoryPage() {
         </div>
 
         {/* Daily Breakdown Table */}
-        <Card className="card-nutriflow shadow-lg border-slate-200 dark:border-slate-800 dark:bg-slate-900">
+        <Card className="card-nutriflow shadow-sm border-line dark:bg-slate-900">
           <CardHeader className="flex flex-row items-center justify-between">
             <div>
               <CardTitle className="flex items-center gap-2 dark:text-slate-100">
@@ -354,20 +355,20 @@ export default function HistoryPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
-                      <th className="text-left py-4 px-4 font-black text-slate-500 dark:text-slate-400 text-[10px] uppercase tracking-widest">{tr('common_date') || 'Fecha'}</th>
-                      <th className="text-right py-4 px-4 font-black text-slate-500 dark:text-slate-400 text-[10px] uppercase tracking-widest">{tr('food_kcal') || 'Calorías'}</th>
-                      <th className="text-right py-4 px-4 font-black text-slate-500 dark:text-slate-400 text-[10px] uppercase tracking-widest">{tr('food_nutrient_density') || 'Proteína'}</th>
-                      <th className="text-right py-4 px-4 font-black text-slate-500 dark:text-slate-400 text-[10px] uppercase tracking-widest">{tr('dash_carbs') || 'Carbs'}</th>
-                      <th className="text-right py-4 px-4 font-black text-slate-500 dark:text-slate-400 text-[10px] uppercase tracking-widest">{tr('dash_fat') || 'Grasas'}</th>
-                      <th className="text-right py-4 px-4 font-black text-slate-500 dark:text-slate-400 text-[10px] uppercase tracking-widest">{tr('dash_water') || 'Agua'}</th>
-                      <th className="text-right py-4 px-4 font-black text-slate-500 dark:text-slate-400 text-[10px] uppercase tracking-widest">{tr('nav_exercise') || 'Ejercicios'}</th>
+                    <tr className="border-b border-line bg-slate-50/50 dark:bg-slate-900/50">
+                      <th className="text-left py-4 px-4 font-semibold text-subtle text-xs">{tr('common_date') || 'Fecha'}</th>
+                      <th className="text-right py-4 px-4 font-semibold text-subtle text-xs">{tr('food_kcal') || 'Calorías'}</th>
+                      <th className="text-right py-4 px-4 font-semibold text-subtle text-xs">{tr('food_nutrient_density') || 'Proteína'}</th>
+                      <th className="text-right py-4 px-4 font-semibold text-subtle text-xs">{tr('dash_carbs') || 'Carbs'}</th>
+                      <th className="text-right py-4 px-4 font-semibold text-subtle text-xs">{tr('dash_fat') || 'Grasas'}</th>
+                      <th className="text-right py-4 px-4 font-semibold text-subtle text-xs">{tr('dash_water') || 'Agua'}</th>
+                      <th className="text-right py-4 px-4 font-semibold text-subtle text-xs">{tr('nav_exercise') || 'Ejercicios'}</th>
                     </tr>
                   </thead>
                   <tbody>
                     {stats.filter(s => s.caloriesConsumed > 0 || s.exerciseCount > 0).map((day, index) => (
                       <tr key={index} className="border-b border-slate-50 dark:border-slate-800/50 hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors">
-                        <td className="py-3 px-3 font-medium text-slate-700 dark:text-slate-300">
+                        <td className="py-3 px-3 font-medium text-ink-2">
                           {new Date(day.date).toLocaleDateString(lang === 'en' ? 'en-US' : 'es-ES', { weekday: 'short', day: 'numeric', month: 'short' })}
                         </td>
                         <td className="text-right py-3 px-3">
@@ -384,11 +385,11 @@ export default function HistoryPage() {
                         <td className="text-right py-3 px-3">
                           {day.exerciseCount > 0 ? (
                             <div className="flex flex-col items-end gap-1">
-                              <Badge variant="secondary" className="bg-purple-50 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 text-[10px]">
+                              <Badge variant="secondary" className="bg-purple-50 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 text-xs">
                                 {day.exerciseCount} {tr('nav_exercise')}
                               </Badge>
                               {day.exerciseNames && (
-                                <span className="text-[9px] text-slate-400 dark:text-slate-500 max-w-[150px] truncate" title={day.exerciseNames}>
+                                <span className="text-xs text-subtle max-w-[150px] truncate" title={day.exerciseNames}>
                                   {day.exerciseNames}
                                 </span>
                               )}

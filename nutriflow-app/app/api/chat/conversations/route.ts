@@ -39,11 +39,11 @@ export async function GET(request: NextRequest) {
       const convsResult = await query(`
         SELECT
           cm.conversation_id as id,
-          DATE_FORMAT(MAX(cm.created_at), '%Y-%m-%dT%H:%i:%sZ') as updatedAt,
-          DATE_FORMAT(MIN(cm.created_at), '%Y-%m-%dT%H:%i:%sZ') as createdAt,
+          to_char((MAX(cm.created_at)) AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') as updatedAt,
+          to_char((MIN(cm.created_at)) AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') as createdAt,
           COUNT(*) as messageCount,
           SUBSTRING(MAX(CASE WHEN cm.role = 'user' THEN cm.content END), 1, 80) as lastMessage,
-          JSON_UNQUOTE(JSON_EXTRACT(MAX(COALESCE(cm.context_snapshot, '{}')), '$.title')) as title
+          MAX(cm.context_snapshot->>'title') as title
         FROM chat_messages cm
         WHERE cm.user_id = ? AND cm.conversation_id IS NOT NULL
         GROUP BY cm.conversation_id
@@ -78,7 +78,7 @@ export async function GET(request: NextRequest) {
       }
 
       const msgsResult = await query(`
-        SELECT id, role, content, DATE_FORMAT(created_at, '%Y-%m-%dT%H:%i:%sZ') as created_at
+        SELECT id, role, content, to_char((created_at) AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') as created_at
         FROM chat_messages
         WHERE user_id = ? AND conversation_id = ?
         ORDER BY created_at ASC
@@ -144,10 +144,7 @@ export async function PUT(request: NextRequest) {
     // Update context_snapshot on all messages in this conversation
     await query(`
       UPDATE chat_messages
-      SET context_snapshot = JSON_SET(
-        COALESCE(context_snapshot, '{}'),
-        '$.title', ?
-      )
+      SET context_snapshot = jsonb_set(COALESCE(context_snapshot, '{}'::jsonb), '{title}', to_jsonb(?::text))
       WHERE user_id = ? AND conversation_id = ?
     `, [title, user._id, conversationId]);
 

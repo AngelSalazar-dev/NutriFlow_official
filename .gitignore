@@ -56,3 +56,7 @@ nutriflow_flutter/.flutter-plugins-dependencies
 # Expo/RN
 nutriflow-mobile/node_modules/
 nutriflow-mobile/.expo/
+
+# local build outputs
+*.apk
+build-android.log

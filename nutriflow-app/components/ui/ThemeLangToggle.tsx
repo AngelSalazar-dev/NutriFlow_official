@@ -1,124 +1,81 @@
 'use client';
 
 import * as React from 'react';
-import { Sun, Moon, Globe, Check, ChevronDown } from 'lucide-react';
+import { Sun, Moon, Check, ChevronDown } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 import { useLang } from '@/context/LangContext';
 import { cn } from '@/lib/cn';
 
-export function ThemeLangToggle({ collapsed = false }: { collapsed?: boolean }) {
+// The product ships in English with Spanish as the alternative.
+const OFFERED = ['en', 'es'];
+
+export function ThemeLangToggle({ collapsed = false, tone = 'default' }: { collapsed?: boolean; tone?: 'default' | 'onDark' }) {
   const { theme, toggleTheme } = useTheme();
   const { lang, setLang, languages } = useLang();
-  const [langOpen, setLangOpen] = React.useState(false);
-  const dropdownRef = React.useRef<HTMLDivElement>(null);
-  
-  // Solucionado el problema de SSR/Hydration para el ícono inicial
+  const [open, setOpen] = React.useState(false);
+  const ref = React.useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = React.useState(false);
   React.useEffect(() => setMounted(true), []);
 
   React.useEffect(() => {
-    const handler = (e: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
-        setLangOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handler);
-    return () => document.removeEventListener('mousedown', handler);
+    const onDown = (e: MouseEvent) => { if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => { document.removeEventListener('mousedown', onDown); document.removeEventListener('keydown', onKey); };
   }, []);
 
-  const currentLang = languages.find(l => l.code === lang);
+  const shown = languages.filter(l => OFFERED.includes(l.code));
+  const btn = tone === 'onDark'
+    ? 'border-white/35 bg-white/10 text-white hover:bg-white/20'
+    : 'border-line bg-surface text-ink-2 hover:bg-sunk hover:text-ink';
 
-  if (!mounted) return <div className="h-9 w-[120px] bg-slate-100 dark:bg-slate-800 animate-pulse rounded-xl" />;
+  if (!mounted) return <div className="h-9 w-[96px]" aria-hidden />;
 
   return (
-    <div className={cn('flex items-center gap-1.5', collapsed ? 'flex-col' : 'flex-row')}>
-      {/* Theme Toggle */}
+    <div className={cn('flex items-center gap-1.5', collapsed && 'flex-col')}>
       <button
+        type="button"
         onClick={toggleTheme}
-        title={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
-        className={cn(
-          'relative flex items-center justify-center rounded-xl transition-all duration-300 border',
-          'bg-slate-50 border-slate-200 text-slate-500 hover:bg-slate-100 hover:text-slate-700',
-          'dark:bg-slate-800 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-slate-200',
-          collapsed ? 'h-10 w-10' : 'h-10 w-10 shrink-0'
-        )}
+        aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+        className={cn('grid h-9 w-9 place-items-center rounded-full border transition-colors duration-150', btn)}
       >
-        <Sun
-          className={cn(
-            'absolute h-4 w-4 transition-all duration-500 text-amber-500',
-            theme === 'dark' ? 'scale-0 opacity-0 rotate-90' : 'scale-100 opacity-100 rotate-0'
-          )}
-        />
-        <Moon
-          className={cn(
-            'absolute h-4 w-4 transition-all duration-500 text-indigo-400',
-            theme === 'dark' ? 'scale-100 opacity-100 rotate-0' : 'scale-0 opacity-0 -rotate-90'
-          )}
-        />
+        {theme === 'dark' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
       </button>
 
-      {/* Language Selector */}
-      <div className="relative" ref={dropdownRef}>
+      <div className="relative" ref={ref}>
         <button
-          onClick={() => setLangOpen(p => !p)}
-          title="Cambiar idioma"
-          className={cn(
-            'flex items-center justify-between gap-2 rounded-xl px-3 h-10 border transition-all duration-200',
-             'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-800',
-             'dark:bg-slate-800 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-slate-100',
-            collapsed ? 'w-10 px-0 justify-center' : 'w-full min-w-[85px]'
-          )}
+          type="button"
+          onClick={() => setOpen(o => !o)}
+          aria-haspopup="listbox"
+          aria-expanded={open}
+          aria-label="Language"
+          className={cn('flex h-9 items-center gap-1 rounded-full border px-3 text-xs font-semibold uppercase tracking-wide transition-colors duration-150', btn)}
         >
-          <div className="flex items-center gap-1.5 font-bold tracking-wider text-xs">
-            <span className={cn("text-slate-400 dark:text-slate-500", !collapsed && "mr-0.5")}>
-              <Globe className="h-3 w-3" />
-            </span>
-            <span>{currentLang?.flag}</span>
-          </div>
-          
-          {!collapsed && (
-            <ChevronDown
-              className={cn(
-                'h-3 w-3 opacity-60 transition-transform duration-200',
-                langOpen ? 'rotate-180' : 'rotate-0'
-              )}
-            />
-          )}
+          {lang}
+          {!collapsed && <ChevronDown className={cn('h-3 w-3 opacity-70 transition-transform duration-150', open && 'rotate-180')} />}
         </button>
 
-        {langOpen && (
-          <div className={cn(
-            'absolute z-[200] mt-2 w-48 rounded-2xl border shadow-2xl overflow-hidden',
-            'bg-white border-slate-200 dark:bg-slate-900 dark:border-slate-700/60',
-            'top-full mt-2 left-0', // Abriendo hacia abajo
-            'animate-scale-in origin-top-left'
-          )}>
-            <div className="p-1.5 max-h-64 overflow-y-auto custom-scrollbar">
-              {languages.map(l => {
-                const isSelected = lang === l.code;
-                return (
+        {open && (
+          <ul role="listbox" aria-label="Language" className="absolute right-0 top-full z-[200] mt-2 w-40 overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface p-1 text-ink shadow-[var(--shadow-lg)]">
+            {shown.map(l => {
+              const selected = lang === l.code;
+              return (
+                <li key={l.code}>
                   <button
-                    key={l.code}
-                    onClick={() => { setLang(l.code); setLangOpen(false); }}
-                    className={cn(
-                      'w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm transition-colors duration-150',
-                      isSelected
-                        ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-400 font-semibold'
-                        : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800'
-                    )}
+                    type="button"
+                    role="option"
+                    aria-selected={selected}
+                    onClick={() => { setLang(l.code); setOpen(false); }}
+                    className={cn('flex w-full items-center justify-between rounded-lg px-3 py-2 text-sm transition-colors', selected ? 'font-medium text-brand' : 'text-ink-2 hover:bg-sunk')}
                   >
-                    <div className="flex items-center gap-2">
-                       <span className={cn("text-[10px] uppercase font-bold px-1.5 rounded", isSelected ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300" : "bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-500")}>
-                        {l.flag}
-                       </span>
-                       <span className="text-sm">{l.label}</span>
-                    </div>
-                    {isSelected && <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />}
+                    {l.label}
+                    {selected && <Check className="h-3.5 w-3.5" />}
                   </button>
-                );
-              })}
-            </div>
-          </div>
+                </li>
+              );
+            })}
+          </ul>
         )}
       </div>
     </div>

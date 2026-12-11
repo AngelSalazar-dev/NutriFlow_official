@@ -269,11 +269,11 @@ export class RevenueTracker {
       `INSERT INTO revenue_config (id, owner_percentage, reinvestment_percentage, 
                                     ai_operator_percentage, minimum_payout, updated_at)
        VALUES (1, ?, ?, ?, ?, NOW())
-       ON DUPLICATE KEY UPDATE
-         owner_percentage = VALUES(owner_percentage),
-         reinvestment_percentage = VALUES(reinvestment_percentage),
-         ai_operator_percentage = VALUES(ai_operator_percentage),
-         minimum_payout = VALUES(minimum_payout),
+       ON CONFLICT (id) DO UPDATE SET
+         owner_percentage = EXCLUDED.owner_percentage,
+         reinvestment_percentage = EXCLUDED.reinvestment_percentage,
+         ai_operator_percentage = EXCLUDED.ai_operator_percentage,
+         minimum_payout = EXCLUDED.minimum_payout,
          updated_at = NOW()`,
       [
         this.config.ownerPercentage,

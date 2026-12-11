@@ -79,7 +79,7 @@ export function BannerAd({ position = 'bottom', className = '', slot }: BannerAd
       <div className="container-nutriflow flex items-center justify-between gap-4">
         {/* Ad Label */}
         <div className="flex items-center gap-3 flex-1 justify-center">
-          <span className="text-xs font-medium text-stone-400 uppercase tracking-wider bg-stone-200 px-2 py-1 rounded">
+          <span className="text-xs font-medium text-subtle bg-stone-200 px-2 py-1 rounded">
             Publicidad
           </span>
 
@@ -99,7 +99,7 @@ export function BannerAd({ position = 'bottom', className = '', slot }: BannerAd
         {/* Close Button */}
         <button
           onClick={handleClose}
-          className="text-stone-400 hover:text-stone-600 transition-colors p-1 shrink-0"
+          className="text-subtle hover:text-subtle transition-colors p-1 shrink-0"
           aria-label="Close ad"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -137,9 +137,9 @@ export function ArticleAd({ slot }: { slot?: string }) {
   }, []);
 
   return (
-    <div className="my-8 p-6 bg-gradient-to-br from-stone-50 to-stone-100 rounded-2xl border-2 border-dashed border-stone-200">
+    <div className="my-8 p-6 rounded-[var(--radius-card)] border-2 border-dashed border-line bg-sunk">
       <div className="text-center space-y-4">
-        <span className="text-xs font-medium text-stone-400 uppercase tracking-wider">
+        <span className="text-xs font-medium text-subtle">
           Publicidad
         </span>
 
@@ -156,8 +156,8 @@ export function ArticleAd({ slot }: { slot?: string }) {
         </div>
 
         {/* Upgrade Prompt */}
-        <div className="pt-4 border-t border-stone-200">
-          <p className="text-sm text-stone-600 mb-3">
+        <div className="pt-4 border-t border-line">
+          <p className="text-sm text-subtle mb-3">
             ¿Cansado de los anuncios?
           </p>
           <Link href="/subscription">
@@ -181,7 +181,7 @@ export function ArticleAd({ slot }: { slot?: string }) {
  */
 export function SponsoredCard() {
   return (
-    <div className="card-nutriflow overflow-hidden border-amber-200 bg-gradient-to-br from-amber-50 to-white">
+    <div className="card-nutriflow overflow-hidden border-amber-200 bg-sunk">
       <div className="p-4">
         <div className="flex items-center gap-2 mb-3">
           <span className="text-xs font-medium text-amber-700 bg-amber-200 px-2 py-1 rounded">
@@ -189,21 +189,21 @@ export function SponsoredCard() {
           </span>
         </div>
 
-        <h3 className="text-lg font-semibold text-stone-900 mb-2">
+        <h3 className="text-lg font-semibold text-ink mb-2">
           Tu marca aquí
         </h3>
 
-        <p className="text-sm text-stone-600 mb-4">
+        <p className="text-sm text-subtle mb-4">
           Anuncia tu producto o servicio a miles de usuarios comprometidos con su salud.
         </p>
 
-        <div className="w-full h-[200px] bg-stone-200 rounded-lg flex items-center justify-center border-2 border-dashed border-stone-300">
-          <span className="text-stone-400 text-sm">
+        <div className="w-full h-[200px] bg-stone-200 rounded-lg flex items-center justify-center border-2 border-dashed border-line">
+          <span className="text-subtle text-sm">
             Espacio Publicitario
           </span>
         </div>
 
-        <div className="mt-4 text-center text-xs text-stone-500">
+        <div className="mt-4 text-center text-xs text-subtle">
           Google AdSense - Sponsored Content
         </div>
       </div>

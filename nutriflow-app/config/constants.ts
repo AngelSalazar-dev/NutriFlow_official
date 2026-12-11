@@ -12,9 +12,9 @@ export const CHAT_LIMITS = {
 
 // Planes de suscripción
 export const SUBSCRIPTION_PLANS = {
-  FREE: { id: 'free', name: 'Gratuito', price: 0 },
-  PREMIUM: { id: 'premium', name: 'Premium', price: 9.99 },
-  PRO: { id: 'pro', name: 'Pro', price: 19.99 },
+  FREE: { id: 'free', name: 'Basic', price: 0 },
+  PREMIUM: { id: 'premium', name: 'Pro', price: 9.99 },
+  PRO: { id: 'pro', name: 'Max', price: 19.99 },
 } as const;
 
 // Tipos de comida

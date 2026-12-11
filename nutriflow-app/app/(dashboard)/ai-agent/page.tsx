@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { T } from '@/components/ui/T';
 import { useAuth } from '@/context/AuthContext';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -73,7 +74,7 @@ export default function AIAgentDashboard() {
               <div className="flex items-center justify-center min-h-screen">
           <div className="text-center">
             <RefreshCw className="h-8 w-8 animate-spin text-emerald-600 mx-auto mb-2" />
-            <p className="text-stone-600">Cargando dashboard...</p>
+            <p className="text-subtle">Cargando dashboard...</p>
           </div>
         </div>
     );
@@ -85,7 +86,7 @@ export default function AIAgentDashboard() {
         <div className="flex justify-between items-center">
           <div>
             <h1 className="text-3xl font-bold">AI Agent Dashboard</h1>
-            <p className="text-stone-500">Revenue sharing y transparencia en tiempo real</p>
+            <p className="text-subtle">Revenue sharing y transparencia en tiempo real</p>
           </div>
           <div className="flex gap-2">
             <Button
@@ -111,12 +112,12 @@ export default function AIAgentDashboard() {
 
         {/* Revenue Split Configuration */}
         {config && (
-          <Card className="bg-gradient-to-br from-emerald-50 to-teal-50 border-emerald-200">
+          <Card className="border-emerald-200 bg-sunk">
             <CardHeader>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <Bot className="h-6 w-6 text-emerald-600" />
-                  <CardTitle>Configuración de Revenue Share</CardTitle>
+                  <CardTitle><T es="Configuración de Revenue Share" en="Revenue share settings" /></CardTitle>
                 </div>
                 <Badge variant="secondary" className="bg-emerald-100 text-emerald-800">
                   Activo
@@ -131,7 +132,7 @@ export default function AIAgentDashboard() {
                 <div className="text-center p-4 rounded-lg bg-white border border-emerald-200">
                   <div className="flex items-center justify-center gap-2 mb-2">
                     <Wallet className="h-5 w-5 text-emerald-600" />
-                    <span className="text-sm font-medium text-stone-600">Tú (Owner)</span>
+                    <span className="text-sm font-medium text-subtle"><T es="Tú (Owner)" en="You (owner)" /></span>
                   </div>
                   <div className="text-3xl font-bold text-emerald-700">
                     {(config.ownerPercentage * 100).toFixed(0)}%
@@ -140,18 +141,18 @@ export default function AIAgentDashboard() {
                 <div className="text-center p-4 rounded-lg bg-white border border-blue-200">
                   <div className="flex items-center justify-center gap-2 mb-2">
                     <PiggyBank className="h-5 w-5 text-blue-600" />
-                    <span className="text-sm font-medium text-stone-600">Reinversión</span>
+                    <span className="text-sm font-medium text-subtle"><T es="Reinversión" en="Reinvestment" /></span>
                   </div>
                   <div className="text-3xl font-bold text-blue-700">
                     {(config.reinvestmentPercentage * 100).toFixed(0)}%
                   </div>
                 </div>
-                <div className="text-center p-4 rounded-lg bg-white border border-purple-200">
+                <div className="text-center p-4 rounded-lg bg-white border border-line">
                   <div className="flex items-center justify-center gap-2 mb-2">
-                    <Bot className="h-5 w-5 text-purple-600" />
-                    <span className="text-sm font-medium text-stone-600">AI Operator</span>
+                    <Bot className="h-5 w-5 text-brand" />
+                    <span className="text-sm font-medium text-subtle">AI Operator</span>
                   </div>
-                  <div className="text-3xl font-bold text-purple-700">
+                  <div className="text-3xl font-bold text-brand">
                     {(config.aiOperatorPercentage * 100).toFixed(0)}%
                   </div>
                 </div>
@@ -165,7 +166,7 @@ export default function AIAgentDashboard() {
           <Card>
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
-                <CardTitle className="text-sm font-medium text-stone-500">
+                <CardTitle className="text-sm font-medium text-subtle">
                   Ingreso Total
                 </CardTitle>
                 <DollarSign className="h-4 w-4 text-emerald-600" />
@@ -181,7 +182,7 @@ export default function AIAgentDashboard() {
           <Card>
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
-                <CardTitle className="text-sm font-medium text-stone-500">
+                <CardTitle className="text-sm font-medium text-subtle">
                   Tu Share (70%)
                 </CardTitle>
                 <Wallet className="h-4 w-4 text-emerald-600" />
@@ -197,14 +198,14 @@ export default function AIAgentDashboard() {
           <Card>
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
-                <CardTitle className="text-sm font-medium text-stone-500">
+                <CardTitle className="text-sm font-medium text-subtle">
                   AI Operator (10%)
                 </CardTitle>
-                <Bot className="h-4 w-4 text-purple-600" />
+                <Bot className="h-4 w-4 text-brand" />
               </div>
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-purple-700">
+              <div className="text-3xl font-bold text-brand">
                 ${analytics?.aiOperatorTotal.toFixed(2) || '0.00'}
               </div>
             </CardContent>
@@ -213,7 +214,7 @@ export default function AIAgentDashboard() {
           <Card>
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
-                <CardTitle className="text-sm font-medium text-stone-500">
+                <CardTitle className="text-sm font-medium text-subtle">
                   Reinversión (20%)
                 </CardTitle>
                 <TrendingUp className="h-4 w-4 text-blue-600" />
@@ -235,17 +236,17 @@ export default function AIAgentDashboard() {
           <CardContent>
             <div className="grid md:grid-cols-5 gap-4">
               {Object.entries(analytics?.bySource || {}).map(([source, amount]) => (
-                <div key={source} className="text-center p-4 rounded-lg bg-stone-50 border border-stone-200">
-                  <div className="text-sm font-medium text-stone-600 capitalize mb-1">
+                <div key={source} className="text-center p-4 rounded-lg bg-sunk border border-line">
+                  <div className="text-sm font-medium text-subtle capitalize mb-1">
                     {source}
                   </div>
-                  <div className="text-2xl font-bold text-stone-900">
+                  <div className="text-2xl font-bold text-ink">
                     ${amount.toFixed(2)}
                   </div>
                 </div>
               ))}
               {(!analytics?.bySource || Object.keys(analytics.bySource).length === 0) && (
-                <div className="col-span-5 text-center py-8 text-stone-500">
+                <div className="col-span-5 text-center py-8 text-subtle">
                   No hay ingresos registrados aún
                 </div>
               )}
@@ -265,10 +266,10 @@ export default function AIAgentDashboard() {
                   ¿Cómo funciona el AI Agent?
                 </h3>
                 <ul className="text-sm text-blue-800 space-y-1">
-                  <li>• La IA genera contenido y gestiona marketing automáticamente</li>
+                  <li><T es="• La IA genera contenido y gestiona marketing automáticamente" en="• The AI creates content and runs marketing" /></li>
                   <li>• Los ingresos se registran y distribuyen en tiempo real</li>
-                  <li>• Tú recibes 70%, la IA recibe 10%, 20% se reinvierte</li>
-                  <li>• Los pagos se procesan automáticamente cuando superan el mínimo</li>
+                  <li><T es="• Tú recibes 70%, la IA recibe 10%, 20% se reinvierte" en="• You get 70%, the AI 10%, and 20% is reinvested" /></li>
+                  <li><T es="• Los pagos se procesan automáticamente cuando superan el mínimo" en="• Payouts run automatically once they pass the minimum" /></li>
                 </ul>
               </div>
             </div>

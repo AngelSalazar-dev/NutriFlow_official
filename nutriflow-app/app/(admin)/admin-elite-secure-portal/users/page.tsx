@@ -51,7 +51,7 @@ export default function AdminUsers() {
     <div className="space-y-8">
       <header className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <h2 className="text-4xl font-black tracking-tighter text-white">User Management</h2>
+          <h2 className="text-4xl font-semibold tracking-tight text-white">User Management</h2>
           <p className="text-slate-400 font-medium">Control accounts, roles, and subscriptions.</p>
         </div>
         <div className="relative">
@@ -60,7 +60,7 @@ export default function AdminUsers() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by name or email..." 
-            className="pl-11 rounded-2xl bg-slate-900 border-slate-800 w-full md:w-80 h-12" 
+            className="pl-11 rounded-[var(--radius-card)] bg-slate-900 border-slate-800 w-full md:w-80 h-12" 
           />
         </div>
       </header>
@@ -70,10 +70,10 @@ export default function AdminUsers() {
           <Loader2 className="h-10 w-10 text-indigo-500 animate-spin" />
         </div>
       ) : (
-        <div className="bg-slate-900/50 border border-slate-800 rounded-[2.5rem] overflow-hidden">
+        <div className="bg-slate-900/50 border border-slate-800 rounded-[var(--radius-panel)] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm text-slate-400">
-              <thead className="bg-slate-950/50 border-b border-slate-800 text-xs uppercase tracking-widest font-black text-slate-500">
+              <thead className="bg-slate-950/50 border-b border-slate-800 text-xs font-semibold text-slate-500">
                 <tr>
                   <th className="px-6 py-5">User</th>
                   <th className="px-6 py-5">Role</th>

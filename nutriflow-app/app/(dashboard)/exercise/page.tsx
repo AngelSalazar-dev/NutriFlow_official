@@ -409,27 +409,27 @@ export default function ExercisePage() {
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-heading font-extrabold tracking-tighter text-slate-900 dark:text-slate-100">{tr('nav_exercise')}</h1>
-            <p className="text-lg text-slate-500 dark:text-slate-400 font-medium">{tr('food_log_subtitle')}</p>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-ink">{tr('nav_exercise')}</h1>
+            <p className="text-lg text-subtle font-medium">{tr('food_log_subtitle')}</p>
           </div>
           <div className="text-right">
-            <div className="text-3xl md:text-4xl font-heading font-extrabold tracking-tight text-orange-600 dark:text-orange-500">
+            <div className="text-3xl md:text-4xl font-semibold tracking-tight text-orange-600 dark:text-orange-500">
               {totalCalories} <span className="text-xl md:text-2xl text-orange-600/50 dark:text-orange-500/50 font-bold">{tr('food_kcal')}</span>
             </div>
-            <div className="text-xs text-slate-400 dark:text-slate-500 font-bold uppercase">{tr('food_verified')}</div>
+            <div className="text-xs text-subtle font-bold">{tr('food_verified')}</div>
           </div>
         </div>
 
         {/* Date Navigation */}
-        <div className="flex items-center justify-between bg-white dark:bg-slate-900/50 rounded-2xl border border-slate-200 dark:border-slate-800 px-4 py-3 shadow-sm transition-colors duration-300">
+        <div className="flex items-center justify-between bg-surface rounded-[var(--radius-card)] border border-line px-4 py-3 shadow-sm transition-colors duration-300">
           <Button variant="ghost" size="sm" onClick={() => setSelectedDate(d => { const n = new Date(d); n.setDate(n.getDate() - 1); return n; })} className="gap-1 dark:text-slate-300 dark:hover:bg-slate-800">
             <ChevronLeft className="h-4 w-4" /> {tr('food_yesterday')}
           </Button>
           <div className="text-center">
-            <div className="font-bold text-slate-900 dark:text-slate-100">
+            <div className="font-bold text-ink">
               {selectedDate.toLocaleDateString(lang === 'en' ? 'en-US' : 'es-ES', { weekday: 'long', day: 'numeric', month: 'long' })}
             </div>
-            <div className="text-xs text-slate-400 dark:text-slate-500">
+            <div className="text-xs text-subtle">
               {selectedDate.toDateString() === new Date().toDateString() ? tr('dash_today') : ''}
             </div>
           </div>
@@ -439,7 +439,7 @@ export default function ExercisePage() {
         </div>
 
         {/* Exercise Selector */}
-        <Card className="card-nutriflow shadow-lg border-orange-100 dark:border-orange-900/30 dark:bg-slate-900">
+        <Card className="card-nutriflow shadow-sm border-orange-100 dark:border-orange-900/30 dark:bg-slate-900">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 dark:text-slate-100">
               <Dumbbell className="h-5 w-5 text-orange-600 dark:text-orange-500" />
@@ -468,12 +468,12 @@ export default function ExercisePage() {
 
             {/* Search */}
             <div className="relative mb-4">
-              <Target className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-stone-400 dark:text-slate-500" />
+              <Target className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-subtle dark:text-slate-500" />
               <input
                 value={searchQuery}
                 onChange={(e) => { setSearchQuery(e.target.value); setSelectedCategory('all'); }}
                 placeholder={`${tr('common_search')}...`}
-                className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500 dark:text-slate-100 font-medium transition-all"
+                className="w-full pl-10 pr-4 py-3 rounded-xl border border-line bg-surface focus:outline-none focus:ring-2 focus:ring-orange-500 dark:text-slate-100 font-medium transition-all"
               />
             </div>
 
@@ -505,7 +505,7 @@ export default function ExercisePage() {
         </Card>
 
         {/* Today's Workout Log */}
-        <Card className="card-nutriflow shadow-xl border-orange-100 dark:border-orange-900/30 dark:bg-slate-900">
+        <Card className="card-nutriflow shadow-sm border-orange-100 dark:border-orange-900/30 dark:bg-slate-900">
           <CardHeader>
             <CardTitle className="text-orange-900 dark:text-orange-100 flex items-center gap-2">
               <Flame className="h-5 w-5 text-orange-600 dark:text-orange-500" />
@@ -514,7 +514,7 @@ export default function ExercisePage() {
           </CardHeader>
           <CardContent>
             {logs.length === 0 ? (
-              <div className="text-center py-10 text-stone-400 dark:text-slate-500 italic">
+              <div className="text-center py-10 text-subtle dark:text-slate-500 italic">
                 {tr('dash_no_weekly_data')}... {selectedDate.toDateString() === new Date().toDateString() ? tr('landing_start_button') : tr('common_confirm')}.
               </div>
             ) : (
@@ -528,14 +528,14 @@ export default function ExercisePage() {
                   const cals = Math.round(Number(log.caloriesBurned) || 0);
                   const dur = Number(log.durationMin) || 0;
                   return (
-                    <div key={logId} className="flex items-center justify-between p-5 bg-slate-50/50 dark:bg-slate-800/50 rounded-2xl border border-slate-100 dark:border-slate-800 hover:shadow-xl hover:shadow-orange-500/5 transition-all group">
+                    <div key={logId} className="flex items-center justify-between p-5 bg-sunk rounded-[var(--radius-card)] border border-line hover:shadow-sm hover: transition-all group">
                       <div className="flex items-center gap-4">
                         <div className={`p-3.5 rounded-2xl bg-gradient-to-br ${categoryColor} text-white shadow-lg shadow-orange-500/10 group-hover:scale-110 transition-transform`}>
                           <span className="text-xl">{exData?.emoji || '🏋️'}</span>
                         </div>
                         <div>
-                          <div className="font-black text-slate-900 dark:text-slate-100 tracking-tight">{log.exerciseName}</div>
-                          <div className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-black flex items-center gap-2">
+                          <div className="font-semibold text-ink tracking-tight">{log.exerciseName}</div>
+                          <div className="text-xs text-subtle font-semibold flex items-center gap-2">
                             <Clock className="h-3 w-3" />
                             {dur} min
                           </div>
@@ -544,7 +544,7 @@ export default function ExercisePage() {
                               {log.muscleGroups.slice(0, 3).map((mg, i) => {
                                 const muscleData = MUSCLE_GROUPS.find(m => m.id === mg);
                                 return (
-                                  <span key={i} className="text-[9px] bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-lg font-bold border border-slate-100 dark:border-slate-600 shadow-sm">
+                                  <span key={i} className="text-xs bg-white dark:bg-slate-700 text-ink-2 px-2 py-0.5 rounded-lg font-bold border border-slate-100 dark:border-slate-600 shadow-sm">
                                     {muscleData?.emoji} {mg}
                                   </span>
                                 );
@@ -555,8 +555,8 @@ export default function ExercisePage() {
                       </div>
                       <div className="flex items-center gap-2">
                         <div className="text-right">
-                          <div className="font-black text-orange-600 dark:text-orange-500 text-lg">{cals} <span className="text-[10px] text-orange-600/50 dark:text-orange-500/50 font-black">kcal</span></div>
-                          <div className="text-[9px] text-slate-400 dark:text-slate-500 font-black tracking-tighter uppercase">
+                          <div className="font-semibold text-orange-600 dark:text-orange-500 text-lg">{cals} <span className="text-xs text-orange-600/50 dark:text-orange-500/50 font-semibold">kcal</span></div>
+                          <div className="text-xs text-subtle font-semibold tracking-tight">
                             {timeStr}
                           </div>
                         </div>
@@ -580,7 +580,7 @@ export default function ExercisePage() {
 
       {/* Add Exercise Dialog */}
       <Dialog open={showAddForm} onOpenChange={(open) => { setShowAddForm(open); if (!open) setSelectedExercise(null); }}>
-        <DialogContent className="sm:max-w-lg rounded-3xl max-h-[90vh] overflow-y-auto dark:bg-slate-900 dark:border-slate-800">
+        <DialogContent className="sm:max-w-lg rounded-[var(--radius-panel)] max-h-[90vh] overflow-y-auto dark:bg-slate-900 dark:border-slate-800">
           <DialogHeader>
             <DialogTitle className="text-orange-900 dark:text-orange-100 font-bold text-xl flex items-center gap-2">
               <span className="text-2xl">{selectedExercise?.emoji}</span>
@@ -597,15 +597,15 @@ export default function ExercisePage() {
           <div className="space-y-4 py-3">
             {/* Duration */}
             <div className="space-y-2">
-              <Label className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-2">
+              <Label className="text-xs font-bold text-ink-2 flex items-center gap-2">
                 <Timer className="h-3 w-3" />
                 {tr('common_back')}
               </Label>
-              <div className="flex items-center bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700 p-1.5">
+              <div className="flex items-center bg-sunk rounded-xl border border-line p-1.5">
                 <button
                   onClick={() => setDurationMin(Math.max(5, durationMin - 5))}
                   disabled={durationMin <= 5}
-                  className="w-10 h-10 rounded-lg bg-orange-100 dark:bg-orange-900/50 hover:bg-orange-200 dark:hover:bg-orange-800 text-orange-700 dark:text-orange-300 font-black text-lg disabled:opacity-30 transition-colors"
+                  className="w-10 h-10 rounded-lg bg-orange-100 dark:bg-orange-900/50 hover:bg-orange-200 dark:hover:bg-orange-800 text-orange-700 dark:text-orange-300 font-semibold text-lg disabled:opacity-30 transition-colors"
                 >
                   -
                 </button>
@@ -613,23 +613,23 @@ export default function ExercisePage() {
                   type="number"
                   value={durationMin}
                   onChange={(e) => setDurationMin(Math.max(5, Number(e.target.value)))}
-                  className="text-2xl font-black border-none text-center focus-visible:ring-0 flex-1 dark:bg-transparent dark:text-slate-100"
+                  className="text-2xl font-semibold border-none text-center focus-visible:ring-0 flex-1 dark:bg-transparent dark:text-slate-100"
                   min="5"
                   step="5"
                 />
                 <button
                   onClick={() => setDurationMin(durationMin + 5)}
-                  className="w-10 h-10 rounded-lg bg-orange-100 dark:bg-orange-900/50 hover:bg-orange-200 dark:hover:bg-orange-800 text-orange-700 dark:text-orange-300 font-black text-lg transition-colors"
+                  className="w-10 h-10 rounded-lg bg-orange-100 dark:bg-orange-900/50 hover:bg-orange-200 dark:hover:bg-orange-800 text-orange-700 dark:text-orange-300 font-semibold text-lg transition-colors"
                 >
                   +
                 </button>
-                <span className="pl-2 pr-3 font-black text-slate-600 dark:text-slate-400 uppercase text-[10px]">min</span>
+                <span className="pl-2 pr-3 font-semibold text-slate-600 dark:text-slate-400 text-xs">min</span>
               </div>
             </div>
 
             {/* Muscle Groups */}
             <div className="space-y-2">
-              <Label className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-2">
+              <Label className="text-xs font-bold text-ink-2 flex items-center gap-2">
                 <Target className="h-3 w-3" />
                 {tr('food_nutrient_density')}
               </Label>
@@ -653,7 +653,7 @@ export default function ExercisePage() {
 
             {/* Notes */}
             <div className="space-y-1">
-              <Label className="text-xs font-bold text-slate-700 dark:text-slate-300">{tr('comming_soon')} ({tr('common_back')})</Label>
+              <Label className="text-xs font-bold text-ink-2">{tr('comming_soon')} ({tr('common_back')})</Label>
               <Input
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
@@ -664,11 +664,11 @@ export default function ExercisePage() {
 
             {/* Calorie Preview */}
             <div className="flex justify-between items-center px-3 py-2 bg-orange-50 dark:bg-orange-950/20 rounded-lg border border-orange-100 dark:border-orange-900/30">
-              <span className="text-[10px] font-bold text-orange-800 dark:text-orange-400 uppercase tracking-widest flex items-center gap-1.5">
+              <span className="text-xs font-bold text-orange-800 dark:text-orange-400 flex items-center gap-1.5">
                 <Flame className="h-3 w-3" />
                 {tr('food_kcal')}
               </span>
-              <span className="font-black text-orange-600 dark:text-orange-500 text-base">
+              <span className="font-semibold text-orange-600 dark:text-orange-500 text-base">
                 {calculateCaloriesBurned()} kcal
               </span>
             </div>

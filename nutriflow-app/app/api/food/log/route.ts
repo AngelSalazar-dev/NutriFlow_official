@@ -55,11 +55,11 @@ export async function POST(request: NextRequest) {
         await query(`
           INSERT INTO daily_logs (user_id, log_date, total_calories, total_protein, total_carbs, total_fat, water_ml)
           VALUES (?, ?, ?, ?, ?, ?, 0)
-          ON DUPLICATE KEY UPDATE
-            total_calories = total_calories + ?,
-            total_protein = total_protein + ?,
-            total_carbs = total_carbs + ?,
-            total_fat = total_fat + ?
+          ON CONFLICT (user_id, log_date) DO UPDATE SET
+            total_calories = daily_logs.total_calories + ?,
+            total_protein = daily_logs.total_protein + ?,
+            total_carbs = daily_logs.total_carbs + ?,
+            total_fat = daily_logs.total_fat + ?
         `, [
           user._id, logDate, Number(calories), Number(protein) || 0, Number(carbs) || 0, Number(fat) || 0,
           Number(calories), Number(protein) || 0, Number(carbs) || 0, Number(fat) || 0,
@@ -80,7 +80,6 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       { 
         error: 'Error registrando alimento', 
-        details: error.message,
         code: error.code
       },
       { status: 500 }

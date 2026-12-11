@@ -42,8 +42,8 @@ export async function POST(request: NextRequest) {
       await query(`
         INSERT INTO daily_logs (user_id, log_date, water_ml, total_calories, total_protein, total_carbs, total_fat)
         VALUES (?, ?, ?, 0, 0, 0, 0)
-        ON DUPLICATE KEY UPDATE
-          water_ml = GREATEST(0, water_ml + ?)
+        ON CONFLICT (user_id, log_date) DO UPDATE SET
+          water_ml = GREATEST(0, daily_logs.water_ml + ?)
       `, [user._id, logDate, amountMl, amountMl], connection);
     });
 

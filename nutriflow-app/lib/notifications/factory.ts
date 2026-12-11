@@ -7,7 +7,7 @@ export interface Notification {
 class InAppNotification implements Notification {
   async send(userId: string, message: string): Promise<void> {
     await query(
-      'INSERT INTO notifications (id, user_id, type, title, message, is_read, created_at) VALUES (UUID(), ?, "info", "Sistema", ?, 0, NOW())',
+      `INSERT INTO notifications (id, user_id, type, title, message, is_read, created_at) VALUES (UUID(), ?, 'info', 'Sistema', ?, FALSE, NOW())`,
       [userId, message]
     );
     console.log(`[Notification] In-App sent to ${userId}: ${message}`);

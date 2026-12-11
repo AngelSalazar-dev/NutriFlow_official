@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NutriFlow</title>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F7F7F4;color:#1A1C19;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+  h1{font-size:20px;font-weight:600;margin:16px 0 4px}p{margin:0 0 24px;color:#5F635C}
+  button{font:inherit;font-weight:500;color:#fff;background:#2E7D3A;border:0;border-radius:10px;padding:12px 24px;min-height:44px}
+  button:focus-visible{outline:2px solid #2E7D3A;outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+  <img src="icon.png" alt="" width="56" height="56">
+  <h1 id="t">You're offline</h1>
+  <p id="d">NutriFlow needs a connection. Check your internet and try again.</p>
+  <button id="b" onclick="location.href='https://nutriflow-official.vercel.app'">Try again</button>
+</main>
+<script>
+  if ((navigator.language||'').startsWith('es')) {
+    t.textContent='Sin conexión'; d.textContent='NutriFlow necesita internet. Revisa tu conexión e inténtalo de nuevo.'; b.textContent='Reintentar';
+  }
+</script>
+</body>
+</html>

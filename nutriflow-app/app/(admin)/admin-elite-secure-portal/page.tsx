@@ -14,7 +14,7 @@ export default async function AdminDashboard() {
   return (
     <div className="space-y-10">
       <header>
-        <h2 className="text-4xl font-black tracking-tighter text-white">System Overview</h2>
+        <h2 className="text-4xl font-semibold tracking-tight text-white">System Overview</h2>
         <p className="text-slate-400 font-medium">Real-time health of your platform.</p>
       </header>
 
@@ -26,7 +26,7 @@ export default async function AdminDashboard() {
       </div>
 
       <div className="grid lg:grid-cols-2 gap-8">
-        <div className="bg-slate-900/50 border border-slate-800 rounded-[2rem] p-8">
+        <div className="bg-slate-900/50 border border-slate-800 rounded-[var(--radius-panel)] p-8">
           <h3 className="text-xl font-bold mb-6 flex items-center gap-2">
             <span className="p-2 rounded-xl bg-indigo-500/10 text-indigo-400">🎫</span>
             Recent Support Tickets
@@ -37,7 +37,7 @@ export default async function AdminDashboard() {
           </div>
         </div>
 
-        <div className="bg-slate-900/50 border border-slate-800 rounded-[2rem] p-8">
+        <div className="bg-slate-900/50 border border-slate-800 rounded-[var(--radius-panel)] p-8">
           <h3 className="text-xl font-bold mb-6 flex items-center gap-2">
             <span className="p-2 rounded-xl bg-emerald-500/10 text-emerald-400">⚡</span>
             System Health
@@ -64,21 +64,21 @@ function StatItem({ label, value, icon, color }: any) {
   return (
     <div className={`bg-slate-900/40 border p-8 rounded-[2.5rem] bg-gradient-to-br ${colors[color]} group hover:scale-[1.02] transition-all duration-500`}>
       <div className="flex items-center justify-between mb-4">
-        <span className="text-xs font-black uppercase tracking-widest opacity-60">{label}</span>
+        <span className="text-xs font-semibold opacity-60">{label}</span>
         <span className="text-3xl grayscale group-hover:grayscale-0 transition-all">{icon}</span>
       </div>
-      <div className="text-4xl font-black text-white tracking-tighter">{value}</div>
+      <div className="text-4xl font-semibold text-white tracking-tight">{value}</div>
     </div>
   );
 }
 
 function HealthLine({ label, status }: any) {
   return (
-    <div className="flex items-center justify-between p-4 rounded-2xl bg-slate-950/50 border border-slate-800/50">
+    <div className="flex items-center justify-between p-4 rounded-[var(--radius-card)] bg-slate-950/50 border border-slate-800/50">
       <span className="text-sm font-bold text-slate-300">{label}</span>
       <div className="flex items-center gap-2">
         <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-        <span className="text-[10px] font-black uppercase tracking-widest text-emerald-500">{status}</span>
+        <span className="text-xs font-semibold text-emerald-500">{status}</span>
       </div>
     </div>
   );

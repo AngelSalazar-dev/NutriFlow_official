@@ -22,16 +22,10 @@ export function LangProvider({ children }: { children: React.ReactNode }) {
 
   React.useEffect(() => {
     const stored = localStorage.getItem('nf-lang') as LangCode | null;
+    // English is the product language; Spanish only when the user picked it.
     if (stored && t[stored]) {
       setLangState(stored);
       applyDir(stored);
-    } else {
-      // Auto-detect from browser
-      const browserLang = navigator.language.slice(0, 2) as LangCode;
-      if (t[browserLang]) {
-        setLangState(browserLang);
-        applyDir(browserLang);
-      }
     }
   }, []);
 

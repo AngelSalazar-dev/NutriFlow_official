@@ -44,3 +44,7 @@ next-env.d.ts
 # build artifacts
 build-log.txt
 .vercel
+
+# Respaldos de base de datos (contienen datos de usuarios)
+/backups/
+.env.production.local

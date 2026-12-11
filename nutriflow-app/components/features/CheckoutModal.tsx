@@ -45,7 +45,7 @@ export function CheckoutModal({ isOpen, onClose, planId, planName, price, onSucc
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={status === 'checkout' ? onClose : undefined}
-          className="absolute inset-0 bg-slate-950/90 backdrop-blur-xl"
+          className="absolute inset-0 bg-slate-950/90"
         />
 
         <motion.div
@@ -54,12 +54,12 @@ export function CheckoutModal({ isOpen, onClose, planId, planName, price, onSucc
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.9, y: -20 }}
           transition={{ type: 'spring', damping: 30, stiffness: 400 }}
-          className="relative w-full max-w-xl bg-white dark:bg-slate-900 rounded-[3rem] shadow-[0_32px_128px_-12px_rgba(0,0,0,0.8)] overflow-hidden border border-slate-200 dark:border-slate-800"
+          className="relative w-full max-w-xl bg-surface rounded-[var(--radius-panel)] shadow-[0_32px_128px_-12px_rgba(0,0,0,0.8)] overflow-hidden border border-line"
         >
           {status === 'checkout' && (
             <button
               onClick={onClose}
-              className="absolute top-8 right-8 p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 transition-colors z-10"
+              className="absolute top-8 right-8 p-2 rounded-full bg-sunk text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 transition-colors z-10"
             >
               <X className="h-5 w-5" />
             </button>
@@ -67,32 +67,32 @@ export function CheckoutModal({ isOpen, onClose, planId, planName, price, onSucc
 
           {status === 'checkout' && (
             <div className="flex flex-col md:flex-row h-full">
-              <div className="w-full md:w-5/12 bg-slate-50 dark:bg-slate-800/40 p-10 border-r border-slate-100 dark:border-slate-800">
+              <div className="w-full md:w-5/12 bg-sunk p-10 border-r border-line">
                 <div className="space-y-8">
                   <motion.div
                     animate={{ rotate: [0, -5, 0] }}
                     transition={{ duration: 4, repeat: Infinity }}
                     className={cn(
-                      "w-16 h-16 rounded-[2rem] flex items-center justify-center shadow-2xl",
-                      planId === 'pro' ? "bg-gradient-to-br from-amber-400 to-orange-600 text-white" : "bg-gradient-to-br from-emerald-400 to-teal-600 text-white"
+                      "w-16 h-16 rounded-[var(--radius-panel)] flex items-center justify-center shadow-sm",
+                      planId === 'pro' ? "text-white bg-brand" : "text-white bg-brand"
                     )}
                   >
                     {planId === 'pro' ? <Sparkles className="h-10 w-10" /> : <Crown className="h-10 w-10" />}
                   </motion.div>
 
                   <div>
-                    <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em] mb-2">
+                    <h3 className="text-xs font-semibold text-slate-400 mb-2">
                       {tr('checkout_selected_plan')}
                     </h3>
-                    <p className="text-4xl font-heading font-black text-slate-900 dark:text-slate-100 tracking-tighter">
+                    <p className="text-4xl font-semibold text-ink tracking-tight">
                       {planName}
                     </p>
                   </div>
 
-                  <div className="pt-6 border-t border-slate-200 dark:border-slate-700">
+                  <div className="pt-6 border-t border-line">
                     <div className="flex items-baseline gap-2">
-                      <span className="text-5xl font-black text-slate-900 dark:text-slate-100">${price}</span>
-                      <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">/ Mo</span>
+                      <span className="text-5xl font-semibold text-ink">${price}</span>
+                      <span className="text-xs font-bold text-slate-400">/ Mo</span>
                     </div>
                   </div>
 
@@ -111,19 +111,19 @@ export function CheckoutModal({ isOpen, onClose, planId, planName, price, onSucc
                 <div className="text-center mb-10">
                   <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-100 dark:border-emerald-800/50 mb-6">
                     <ShieldCheck className="h-4 w-4 text-emerald-600" />
-                    <span className="text-[10px] font-black text-emerald-600 dark:text-emerald-400 uppercase tracking-widest">
+                    <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
                       {tr('checkout_secure_checkout')}
                     </span>
                   </div>
-                  <h2 className="text-3xl font-heading font-black text-slate-900 dark:text-slate-100 tracking-tight leading-none mb-4">
+                  <h2 className="text-3xl font-semibold text-ink tracking-tight leading-none mb-4">
                     {tr('checkout_upgrade_now')}
                   </h2>
-                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                  <p className="text-xs font-medium text-subtle">
                     {tr('checkout_upgrade_desc')}
                   </p>
                 </div>
 
-                <div className="p-6 rounded-[2.5rem] bg-slate-50 dark:bg-slate-800/30 border border-slate-100 dark:border-slate-800 shadow-inner">
+                <div className="p-6 rounded-[var(--radius-panel)] bg-sunk border border-line shadow-inner">
                   <PayPalCheckout
                     planId={planId}
                     onSuccess={handleSuccess}
@@ -131,10 +131,10 @@ export function CheckoutModal({ isOpen, onClose, planId, planName, price, onSucc
                   />
                 </div>
 
-                <div className="mt-10 pt-10 border-t border-slate-100 dark:border-slate-800 text-center">
+                <div className="mt-10 pt-10 border-t border-line text-center">
                    <div className="flex items-center justify-center gap-3 opacity-40">
                       <Lock className="h-4 w-4" />
-                      <span className="text-[10px] font-black uppercase tracking-widest">{tr('checkout_encrypted')}</span>
+                      <span className="text-xs font-semibold">{tr('checkout_encrypted')}</span>
                    </div>
                 </div>
               </div>
@@ -152,10 +152,10 @@ export function CheckoutModal({ isOpen, onClose, planId, planName, price, onSucc
                 />
               </div>
               <div className="space-y-4">
-                <h2 className="text-3xl font-heading font-black text-slate-900 dark:text-slate-100 tracking-tight">
+                <h2 className="text-3xl font-semibold text-ink tracking-tight">
                   {tr('checkout_verifying')}
                 </h2>
-                <p className="text-slate-500 dark:text-slate-400 font-medium max-w-xs mx-auto animate-pulse">
+                <p className="text-subtle font-medium max-w-xs mx-auto animate-pulse">
                   {tr('checkout_verifying_desc')}
                 </p>
               </div>
@@ -167,48 +167,48 @@ export function CheckoutModal({ isOpen, onClose, planId, planName, price, onSucc
               <motion.div
                 initial={{ scale: 0.5, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                className="w-24 h-24 rounded-full bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto mb-8 shadow-2xl"
+                className="w-24 h-24 rounded-full bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto mb-8 shadow-sm"
               >
                 <CheckCircle2 className="h-12 w-12" />
               </motion.div>
 
-              <h2 className="text-4xl font-heading font-black text-slate-900 dark:text-slate-100 tracking-tighter mb-4">
+              <h2 className="text-4xl font-semibold text-ink tracking-tight mb-4">
                 {tr('checkout_welcome_elite')}
               </h2>
-              <p className="text-slate-500 dark:text-slate-400 font-medium mb-10">
+              <p className="text-subtle font-medium mb-10">
                 {tr('checkout_success_desc')}
               </p>
 
-              <div className="bg-slate-50 dark:bg-slate-800/50 rounded-[2.5rem] border border-slate-100 dark:border-slate-800 p-8 mb-10 text-left relative overflow-hidden group">
+              <div className="bg-sunk rounded-[var(--radius-panel)] border border-line p-8 mb-10 text-left relative overflow-hidden group">
                 <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
                   <Receipt className="h-32 w-32" />
                 </div>
 
                 <div className="grid grid-cols-2 gap-y-6 relative z-10">
                   <div>
-                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">{tr('checkout_receipt_id')}</p>
-                    <p className="text-sm font-black text-slate-900 dark:text-slate-100">{receiptData.id}</p>
+                    <p className="text-xs font-semibold text-slate-400 mb-1">{tr('checkout_receipt_id')}</p>
+                    <p className="text-sm font-semibold text-ink">{receiptData.id}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">{tr('checkout_date')}</p>
-                    <p className="text-sm font-black text-slate-900 dark:text-slate-100">{receiptData.date}</p>
+                    <p className="text-xs font-semibold text-slate-400 mb-1">{tr('checkout_date')}</p>
+                    <p className="text-sm font-semibold text-ink">{receiptData.date}</p>
                   </div>
                   <div>
-                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">{tr('checkout_selected_plan')}</p>
-                    <p className="text-sm font-black text-slate-900 dark:text-slate-100 uppercase">{planName}</p>
+                    <p className="text-xs font-semibold text-slate-400 mb-1">{tr('checkout_selected_plan')}</p>
+                    <p className="text-sm font-semibold text-ink">{planName}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">{tr('checkout_amount_paid')}</p>
-                    <p className="text-2xl font-black text-emerald-600 dark:text-emerald-400">${receiptData.amount.toFixed(2)} USD</p>
+                    <p className="text-xs font-semibold text-slate-400 mb-1">{tr('checkout_amount_paid')}</p>
+                    <p className="text-2xl font-semibold text-emerald-600 dark:text-emerald-400">${receiptData.amount.toFixed(2)} USD</p>
                   </div>
                 </div>
 
-                <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                <div className="mt-8 pt-6 border-t border-line flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <ShieldCheck className="h-4 w-4 text-slate-400" />
-                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{tr('checkout_verified_payment')}</span>
+                    <span className="text-xs font-bold text-slate-400">{tr('checkout_verified_payment')}</span>
                   </div>
-                  <Button variant="ghost" size="sm" className="gap-2 text-[10px] font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
+                  <Button variant="ghost" size="sm" className="gap-2 text-xs font-semibold text-indigo-600 dark:text-indigo-400">
                     <Download className="h-3 w-3" /> {tr('checkout_save_pdf')}
                   </Button>
                 </div>
@@ -216,7 +216,7 @@ export function CheckoutModal({ isOpen, onClose, planId, planName, price, onSucc
 
               <Button
                 onClick={onClose}
-                className="w-full h-16 rounded-3xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-black uppercase tracking-widest text-xs hover:scale-[1.02] active:scale-95 transition-all shadow-2xl"
+                className="w-full h-16 rounded-[var(--radius-panel)] bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-semibold text-xs transition-all shadow-sm"
               >
                 {tr('checkout_go_dashboard')} <ArrowRight className="ml-2 h-4 w-4" />
               </Button>

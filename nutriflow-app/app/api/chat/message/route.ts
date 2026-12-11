@@ -224,8 +224,7 @@ Respuesta de NutriBot:`;
     }
     return NextResponse.json(
       {
-        error: 'Error procesando mensaje',
-        message: error.message || 'Error interno del servidor'
+        error: 'Error procesando mensaje'
       },
       { status: 500 }
     );

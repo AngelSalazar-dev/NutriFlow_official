@@ -9,7 +9,7 @@ export interface PaymentStrategy {
 }
 
 export class PayPalStrategy implements PaymentStrategy {
-  private api = 'https://api-m.sandbox.paypal.com';
+  private api = process.env.PAYPAL_MODE === 'live' ? 'https://api-m.paypal.com' : 'https://api-m.sandbox.paypal.com';
 
   private async getAccessToken() {
     const auth = Buffer.from(`${process.env.PAYPAL_CLIENT_ID}:${process.env.PAYPAL_SECRET}`).toString('base64');

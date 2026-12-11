@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { T } from '@/components/ui/T';
 import Image from 'next/image';
 import { useAuth } from '@/context/AuthContext';
 import { useLang } from '@/context/LangContext';
@@ -87,14 +88,14 @@ export default function ArticlesPage() {
         )}
         
         {/* Hero Section */}
-        <div className="relative overflow-hidden rounded-[3rem] bg-gradient-to-br from-emerald-600 to-teal-700 p-12 text-white shadow-2xl group transition-all duration-700 hover:shadow-emerald-500/20">
+        <div className="relative overflow-hidden rounded-[var(--radius-panel)] p-12 text-white shadow-sm group transition-all duration-700 hover: bg-brand">
           <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0iYSIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBwYXR0ZXJuVHJhbnNmb3JtPSJyb3RhdGUoNDUpIj48cGF0aCBkPSJNLTEwIDMwaDYwdi0yMGgtNjB6IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDUpIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCBmaWxsPSJ1cmwoI2EpIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIi8+PC9zdmc+')] opacity-20" />
           <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
             <div className="space-y-4 text-center md:text-left">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-xs font-black uppercase tracking-widest leading-none">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/20 border border-white/30 text-xs font-semibold leading-none">
                 <Sparkles className="h-3 w-3" /> {tr('sub_feature_expert_articles') || 'Contenido Exclusivo'}
               </div>
-              <h1 className="text-3xl sm:text-5xl md:text-6xl font-heading font-black tracking-tighter leading-none max-w-2xl">
+              <h1 className="text-3xl sm:text-5xl md:text-6xl font-semibold tracking-tight leading-none max-w-2xl">
                 {tr('art_title') || 'Bibloteca de Salud'}
               </h1>
               <p className="text-xl text-emerald-50/80 font-medium max-w-xl leading-relaxed">
@@ -102,12 +103,12 @@ export default function ArticlesPage() {
               </p>
             </div>
             {!isPremium && (
-              <Card className="bg-white/10 backdrop-blur-2xl border-white/20 p-6 rounded-[2.5rem] shadow-2xl text-center md:text-left min-w-[280px]">
+              <Card className="bg-white/10 border-white/20 p-6 rounded-[var(--radius-panel)] shadow-sm text-center md:text-left min-w-[280px]">
                 <Crown className="h-8 w-8 text-amber-400 mb-4 mx-auto md:mx-0" />
-                <h3 className="text-white font-black mb-1 uppercase tracking-tight">{tr('sub_upgrade_premium') || 'Mejora tu plan'}</h3>
+                <h3 className="text-white font-semibold mb-1 tracking-tight">{tr('sub_upgrade_premium') || 'Mejora tu plan'}</h3>
                 <p className="text-sm text-emerald-50 mb-4 opacity-80">Lectura sin anuncios y contenido VIP.</p>
                 <Link href="/subscription">
-                  <Button className="w-full rounded-2xl bg-white text-emerald-700 hover:bg-emerald-50 font-black h-11 border-0 shadow-lg">
+                  <Button className="w-full rounded-[var(--radius-card)] bg-white text-emerald-700 hover:bg-emerald-50 font-semibold h-11 border-0 shadow-sm">
                     {tr('sub_get_pro') || 'Actualizar'}
                   </Button>
                 </Link>
@@ -123,14 +124,14 @@ export default function ArticlesPage() {
               <input 
                 type="text" 
                 placeholder={tr('art_search_placeholder') || 'Buscar artículos...'}
-                className="w-full h-14 pl-12 pr-6 rounded-2xl bg-white dark:bg-slate-900 border-2 border-slate-100 dark:border-slate-800 focus:border-emerald-500/50 outline-none transition-all font-bold text-slate-800 dark:text-slate-100 shadow-sm"
+                className="w-full h-14 pl-12 pr-6 rounded-[var(--radius-card)] bg-surface border-2 border-line focus:border-emerald-500/50 outline-none transition-all font-bold text-slate-800 dark:text-slate-100 shadow-sm"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
            </div>
            {!isPremium && (
-             <div className="px-6 py-3 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 flex items-center gap-3">
-                <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{tr('art_with_ads') || 'Modo con Anuncios'}</span>
+             <div className="px-6 py-3 rounded-[var(--radius-card)] bg-slate-50 dark:bg-slate-900 border border-line flex items-center gap-3">
+                <span className="text-xs font-semibold text-slate-400">{tr('art_with_ads') || 'Modo con Anuncios'}</span>
                 <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
              </div>
            )}
@@ -140,7 +141,7 @@ export default function ArticlesPage() {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredArticles.map((article, index) => (
             <React.Fragment key={article._id}>
-              <Card className="flex flex-col h-full rounded-[2.5rem] overflow-hidden border-2 border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-950 hover:border-emerald-500/30 hover:-translate-y-2 transition-all duration-500 shadow-xl group">
+              <Card className="flex flex-col h-full rounded-[var(--radius-panel)] overflow-hidden border-2 border-line bg-surface hover:border-emerald-500/30 transition-all duration-500 shadow-sm group">
                 <div className="h-56 relative overflow-hidden">
                   {article.coverImage ? (
                     <Image
@@ -152,12 +153,12 @@ export default function ArticlesPage() {
                       className="object-cover transition-transform duration-700 group-hover:scale-110"
                     />
                   ) : (
-                    <div className="w-full h-full bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-800 dark:to-slate-900 flex items-center justify-center">
+                    <div className="w-full h-full flex items-center justify-center bg-sunk">
                        <BookOpen className="h-12 w-12 text-slate-300 dark:text-slate-700" />
                     </div>
                   )}
                   <div className="absolute top-4 left-4 flex gap-2">
-                    <div className="px-3 py-1.5 rounded-xl bg-white/90 backdrop-blur-md text-emerald-700 text-[10px] font-black uppercase tracking-widest shadow-lg border border-white/50">
+                    <div className="px-3 py-1.5 rounded-xl bg-white/90 text-emerald-700 text-xs font-semibold shadow-sm border border-white/50">
                        {article.category}
                     </div>
                   </div>
@@ -166,31 +167,31 @@ export default function ArticlesPage() {
                 <CardHeader className="pb-4 pt-6">
                   <div className="flex items-center gap-3 mb-3">
                     {article.isVerified && (
-                      <div className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold">
+                      <div className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
                         <BadgeCheck className="h-3.5 w-3.5" /> {tr('art_verified') || 'Verificado'}
                       </div>
                     )}
-                    <div className="flex items-center gap-1.5 text-slate-400 text-[10px] font-bold">
+                    <div className="flex items-center gap-1.5 text-slate-400 text-xs font-bold">
                        <Clock className="h-3.5 w-3.5" /> {article.readTime} {tr('art_read_min') || 'min'}
                     </div>
                   </div>
-                  <CardTitle className="text-2xl font-heading font-black text-slate-900 dark:text-slate-100 leading-tight group-hover:text-emerald-600 transition-colors">
+                  <CardTitle className="text-2xl font-semibold text-ink leading-tight group-hover:text-emerald-600 transition-colors">
                     {article.title}
                   </CardTitle>
                 </CardHeader>
 
                 <CardContent className="flex-1 pb-6">
-                  <p className="text-sm font-medium text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
+                  <p className="text-sm font-medium text-subtle line-clamp-2 leading-relaxed">
                     {article.excerpt}
                   </p>
                   {article.author && (
                     <div className="mt-6 flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-800 dark:to-slate-900 flex items-center justify-center font-black text-slate-500 dark:text-slate-400 text-sm border-2 border-white dark:border-slate-800 shadow-sm">
+                      <div className="w-10 h-10 rounded-xl flex items-center justify-center font-semibold text-subtle text-sm border-2 border-white dark:border-slate-800 shadow-sm bg-sunk">
                         {article.author.name.charAt(0)}
                       </div>
                       <div>
-                        <p className="text-[11px] font-black text-slate-900 dark:text-slate-100 uppercase tracking-tight">{article.author.name}</p>
-                        <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 leading-tight line-clamp-1">{article.author.credentials}</p>
+                        <p className="text-xs font-semibold text-ink tracking-tight">{article.author.name}</p>
+                        <p className="text-xs font-bold text-subtle leading-tight line-clamp-1">{article.author.credentials}</p>
                       </div>
                     </div>
                   )}
@@ -198,7 +199,7 @@ export default function ArticlesPage() {
                 
                 <CardFooter className="pt-0 pb-8 px-6">
                   <Link href={`/articles/${article.slug}`} className="w-full">
-                    <Button variant="outline" className="w-full h-12 rounded-2xl border-slate-100 dark:border-slate-800 hover:bg-emerald-500 hover:text-white dark:hover:bg-emerald-600 hover:border-emerald-500 transition-all font-black text-xs uppercase tracking-widest gap-2">
+                    <Button variant="outline" className="w-full h-12 rounded-[var(--radius-card)] border-line hover:bg-emerald-500 hover:text-white dark:hover:bg-emerald-600 hover:border-emerald-500 transition-all font-semibold text-xs gap-2">
                       {tr('art_read_more') || 'Leer Ahora'}
                       <ArrowRight className="h-4 w-4" />
                     </Button>
@@ -218,7 +219,7 @@ export default function ArticlesPage() {
 
         {/* Ad Space */}
         {!isPremium && filteredArticles.length > 0 && (
-          <div className="py-12 border-y border-slate-100 dark:border-slate-800/50">
+          <div className="py-12 border-y border-line">
              <ArticleAd />
           </div>
         )}
@@ -230,10 +231,10 @@ export default function ArticlesPage() {
                 <Search className="h-10 w-10 text-slate-200 dark:text-slate-800" />
              </div>
              <div className="space-y-2">
-                <p className="text-2xl font-black text-slate-900 dark:text-slate-100 capitalize">{tr('art_empty') || 'No se hallaron artículos'}</p>
-                <p className="text-slate-400 font-medium">Prueba con otra categoría o término de búsqueda.</p>
+                <p className="text-2xl font-semibold text-ink capitalize">{tr('art_empty') || 'No se hallaron artículos'}</p>
+                <p className="text-slate-400 font-medium"><T es="Prueba con otra categoría o término de búsqueda." en="Try another category or search term." /></p>
              </div>
-             <Button variant="ghost" className="font-black text-emerald-500 hover:text-emerald-600" onClick={() => setSearchQuery('')}>
+             <Button variant="ghost" className="font-semibold text-emerald-500 hover:text-emerald-600" onClick={() => setSearchQuery('')}>
                 Limpiar búsqueda
              </Button>
           </div>
@@ -244,11 +245,11 @@ export default function ArticlesPage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 py-12">
             {[1, 2, 3].map((i) => (
               <div key={i} className="space-y-6 animate-pulse">
-                <div className="h-56 bg-slate-100 dark:bg-slate-900 rounded-[2.5rem]" />
+                <div className="h-56 bg-slate-100 dark:bg-slate-900 rounded-[var(--radius-panel)]" />
                 <div className="space-y-3 px-4">
                   <div className="h-6 bg-slate-100 dark:bg-slate-900 rounded-full w-3/4" />
                   <div className="h-4 bg-slate-100 dark:bg-slate-900 rounded-full w-5/6" />
-                  <div className="h-12 bg-slate-50 dark:bg-slate-900 rounded-2xl w-full mt-8" />
+                  <div className="h-12 bg-slate-50 dark:bg-slate-900 rounded-[var(--radius-card)] w-full mt-8" />
                 </div>
               </div>
             ))}

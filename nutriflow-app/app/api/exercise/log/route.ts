@@ -40,7 +40,7 @@ export async function GET(request: NextRequest) {
     const [rows] = await query(
       `SELECT id, exercise_name, exercise_type, muscle_groups, met_value,
               duration_min, calories_burned, notes, log_date,
-              DATE_FORMAT(created_at, '%Y-%m-%dT%H:%i:%sZ') as created_at
+              to_char((created_at) AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') as created_at
        FROM exercise_logs
        WHERE user_id = ? AND log_date BETWEEN ? AND ?
        ORDER BY log_date DESC, created_at DESC`,

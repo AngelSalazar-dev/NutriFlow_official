@@ -18,36 +18,6 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'ID de usuario no encontrado' }, { status: 400 });
     }
 
-    // Asegurar que las tablas existen (ignorar errores de permisos DDL si ya existen)
-    try {
-      await query(`
-        CREATE TABLE IF NOT EXISTS referral_codes (
-          id VARCHAR(36) PRIMARY KEY,
-          user_id VARCHAR(36) NOT NULL,
-          code VARCHAR(20) UNIQUE NOT NULL,
-          created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-          INDEX idx_user_id (user_id),
-          INDEX idx_code (code)
-        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-      `);
-
-      await query(`
-        CREATE TABLE IF NOT EXISTS referrals (
-          id VARCHAR(36) PRIMARY KEY,
-          referrer_id VARCHAR(36) NOT NULL,
-          referred_user_id VARCHAR(36) NOT NULL,
-          referral_code VARCHAR(20) NOT NULL,
-          rewarded BOOLEAN DEFAULT FALSE,
-          created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-          UNIQUE KEY idx_unique_referral (referrer_id, referred_user_id),
-          INDEX idx_referrer (referrer_id),
-          INDEX idx_referred (referred_user_id)
-        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-      `);
-    } catch (e) {
-      console.warn('Ignorando error al verificar/crear tablas de referidos:', e);
-    }
-
     let existingRows: any[] = [];
     try {
       // Check if user already has a referral code
@@ -146,7 +116,7 @@ export async function GET(request: NextRequest) {
   } catch (error: any) {
     console.error('CRITICAL ERROR in referral API:', error);
     return NextResponse.json(
-      { error: 'Error interno del servidor', details: error.message },
+      { error: 'Error interno del servidor' },
       { status: 500 }
     );
   }
@@ -240,7 +210,7 @@ export async function POST(request: NextRequest) {
       await query(
         `INSERT INTO referrals (id, referrer_id, referred_user_id, referral_code, rewarded, created_at)
          VALUES (UUID(), ?, ?, (SELECT code FROM referral_codes WHERE user_id = ?), TRUE, NOW())
-         ON DUPLICATE KEY UPDATE rewarded = TRUE`,
+         ON CONFLICT (referrer_id, referred_user_id) DO UPDATE SET rewarded = TRUE`,
         [referrerId, user._id, referrerId]
       );
 

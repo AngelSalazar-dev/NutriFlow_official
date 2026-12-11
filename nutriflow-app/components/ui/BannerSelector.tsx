@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { T } from '@/components/ui/T';
 import Image from 'next/image';
 import { Check, Camera, Image as ImageIcon, X } from 'lucide-react';
 import { cn } from '@/lib/cn';
@@ -182,9 +183,9 @@ export function BannerSelector({ currentBanner, currentType, onSelectPreset, onU
                   <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0iYSIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBwYXR0ZXJuVHJhbnNmb3JtPSJyb3RhdGUoNDUpIj48cGF0aCBkPSJNLTEwIDMwaDYwdi0yMGgtNjB6IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDUpIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCBmaWxsPSJ1cmwoI2EpIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIi8+PC9zdmc+')] opacity-30" />
                 </div>
                 {/* Info */}
-                <div className="p-2 text-center w-full bg-white dark:bg-slate-900">
-                  <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">{preset.name}</p>
-                  <p className="text-[10px] text-slate-400">{preset.description}</p>
+                <div className="p-2 text-center w-full bg-surface">
+                  <p className="text-xs font-semibold text-ink">{preset.name}</p>
+                  <p className="text-xs text-slate-400">{preset.description}</p>
                 </div>
                 {/* Selected Indicator */}
                 {isSelected && (
@@ -209,20 +210,20 @@ export function BannerSelector({ currentBanner, currentType, onSelectPreset, onU
             />
             <label
               htmlFor="banner-upload"
-              className="flex flex-col items-center justify-center gap-4 p-8 border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-2xl cursor-pointer hover:border-emerald-400 transition-colors"
+              className="flex flex-col items-center justify-center gap-4 p-8 border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-[var(--radius-card)] cursor-pointer hover:border-emerald-400 transition-colors"
             >
               {previewUrl ? (
                 <>
-                  <Image src={previewUrl} alt="Preview" width={400} height={96} unoptimized className="w-full h-24 rounded-xl object-cover shadow-lg" />
+                  <Image src={previewUrl} alt="Preview" width={400} height={96} unoptimized className="w-full h-24 rounded-xl object-cover shadow-sm" />
                   <p className="text-sm text-slate-600 dark:text-slate-400">Click para cambiar</p>
                 </>
               ) : (
                 <>
-                  <div className="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800">
-                    <Camera className="h-8 w-8 text-slate-500 dark:text-slate-400" />
+                  <div className="p-4 rounded-[var(--radius-card)] bg-sunk">
+                    <Camera className="h-8 w-8 text-subtle" />
                   </div>
                   <div className="text-center">
-                    <p className="text-sm font-medium text-slate-700 dark:text-slate-300">Sube tu imagen de banner</p>
+                    <p className="text-sm font-medium text-ink-2">Sube tu imagen de banner</p>
                     <p className="text-xs text-slate-400 mt-1">PNG, JPG hasta 5MB. Recomendado: 800x200px</p>
                   </div>
                 </>
@@ -236,7 +237,7 @@ export function BannerSelector({ currentBanner, currentType, onSelectPreset, onU
                 <Check className="h-5 w-5 text-emerald-600" />
                 <div>
                   <p className="text-sm font-medium text-emerald-700 dark:text-emerald-300">Imagen seleccionada</p>
-                  <p className="text-xs text-emerald-500">Se guardará al guardar el perfil</p>
+                  <p className="text-xs text-emerald-500"><T es="Se guardará al guardar el perfil" en="Saved when you save your profile" /></p>
                 </div>
               </div>
               <button

@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { T } from '@/components/ui/T';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
@@ -43,28 +44,28 @@ export default function SettingsPage() {
           <div className="max-w-4xl mx-auto space-y-8 pb-32 px-4">
         {/* Header */}
         <div className="pt-4">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-heading font-black text-slate-900 dark:text-slate-100 tracking-tighter">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-ink tracking-tight">
             {tr('nav_settings') || 'Ajustes'}
           </h1>
-          <p className="text-lg text-slate-500 dark:text-slate-400 font-medium">
-            {tr('sub_plan_premium_desc') || 'Personaliza tu experiencia en NutriFlow'}
+          <p className="text-lg text-subtle font-medium">
+            <T es="Personaliza tu experiencia en NutriFlow" en="Notifications, appearance and privacy" />
           </p>
         </div>
 
         <div className="grid gap-6">
           {/* Notifications */}
-          <Card className="border-slate-200 dark:border-slate-800 dark:bg-slate-950 shadow-xl rounded-[2rem] overflow-hidden glass-card">
+          <Card className="border-line dark:bg-slate-950 shadow-sm rounded-[var(--radius-panel)] overflow-hidden glass-card">
             <CardHeader className="border-b border-slate-50 dark:border-slate-900/50 bg-slate-50/50 dark:bg-slate-900/30">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center shadow-inner">
+                <div className="w-12 h-12 rounded-[var(--radius-card)] bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center shadow-inner">
                   <BellRing className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />
                 </div>
                 <div>
-                  <CardTitle className="text-lg font-black text-slate-900 dark:text-slate-100 uppercase tracking-tight">
+                  <CardTitle className="text-lg font-semibold text-ink tracking-tight">
                     {tr('set_notif_title') || 'Notificaciones'}
                   </CardTitle>
                   <CardDescription className="font-medium dark:text-slate-400">
-                    {tr('sub_plan_premium_desc') || 'Gestiona cómo te mantienes informado'}
+                    <T es="Gestiona cómo te mantienes informado" en="Choose how we keep you posted" />
                   </CardDescription>
                 </div>
               </div>
@@ -84,8 +85,8 @@ export default function SettingsPage() {
                       <item.icon className="h-5 w-5" />
                     </div>
                     <div className="space-y-0.5">
-                      <Label className="text-base font-black text-slate-900 dark:text-slate-100 cursor-pointer">{item.title}</Label>
-                      <p className="text-xs font-medium text-slate-400 dark:text-slate-500">{item.desc}</p>
+                      <Label className="text-base font-semibold text-ink cursor-pointer">{item.title}</Label>
+                      <p className="text-xs font-medium text-subtle">{item.desc}</p>
                     </div>
                   </div>
                   <Switch
@@ -99,18 +100,18 @@ export default function SettingsPage() {
           </Card>
 
           {/* Appearance */}
-          <Card className="border-slate-200 dark:border-slate-800 dark:bg-slate-950 shadow-xl rounded-[2rem] overflow-hidden glass-card">
+          <Card className="border-line dark:bg-slate-950 shadow-sm rounded-[var(--radius-panel)] overflow-hidden glass-card">
             <CardHeader className="border-b border-slate-50 dark:border-slate-900/50 bg-slate-50/50 dark:bg-slate-900/30">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center shadow-inner">
+                <div className="w-12 h-12 rounded-[var(--radius-card)] bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center shadow-inner">
                   <Settings2 className="h-6 w-6 text-blue-600 dark:text-blue-400" />
                 </div>
                 <div>
-                  <CardTitle className="text-lg font-black text-slate-900 dark:text-slate-100 uppercase tracking-tight">
+                  <CardTitle className="text-lg font-semibold text-ink tracking-tight">
                     {tr('set_app_title') || 'Personalización'}
                   </CardTitle>
                   <CardDescription className="font-medium dark:text-slate-400">
-                    {tr('sub_plan_premium_desc') || 'Ajusta la apariencia y el lenguaje'}
+                    <T es="Ajusta la apariencia y el lenguaje" en="Theme and language" />
                   </CardDescription>
                 </div>
               </div>
@@ -122,11 +123,11 @@ export default function SettingsPage() {
                       <Moon className="h-5 w-5" />
                     </div>
                     <div className="space-y-0.5">
-                      <Label className="text-base font-black text-slate-900 dark:text-slate-100">{tr('set_app_mode') || 'Modo Oscuro'}</Label>
-                      <p className="text-xs font-medium text-slate-400 dark:text-slate-500">Activado automáticamente</p>
+                      <Label className="text-base font-semibold text-ink">{tr('set_app_mode') || 'Modo Oscuro'}</Label>
+                      <p className="text-xs font-medium text-subtle"><T es="Activado automáticamente" en="On by default" /></p>
                     </div>
                   </div>
-                  <div className="px-4 py-1.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-black uppercase tracking-widest border border-emerald-500/20 shadow-sm">
+                  <div className="px-4 py-1.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-semibold border border-emerald-500/20 shadow-sm">
                     {tr('sub_status_active') || 'Activo'}
                   </div>
                </div>
@@ -137,11 +138,11 @@ export default function SettingsPage() {
                       <Globe className="h-5 w-5" />
                     </div>
                     <div className="space-y-0.5">
-                      <Label className="text-base font-black text-slate-900 dark:text-slate-100">{tr('set_app_lang') || 'Idioma de Interfaz'}</Label>
-                      <p className="text-xs font-medium text-slate-400 dark:text-slate-500">Cambiar lenguaje global</p>
+                      <Label className="text-base font-semibold text-ink">{tr('set_app_lang') || 'Idioma de Interfaz'}</Label>
+                      <p className="text-xs font-medium text-subtle">Cambiar lenguaje global</p>
                     </div>
                   </div>
-                  <div className="px-4 py-1.5 rounded-full bg-slate-50 dark:bg-slate-900 text-slate-400 text-[10px] font-black uppercase tracking-widest border border-slate-100 dark:border-slate-800 shadow-sm">
+                  <div className="px-4 py-1.5 rounded-full bg-slate-50 dark:bg-slate-900 text-slate-400 text-xs font-semibold border border-line shadow-sm">
                      {lang === 'es' ? 'Español' : 'English'}
                   </div>
                </div>
@@ -149,18 +150,18 @@ export default function SettingsPage() {
           </Card>
 
           {/* Privacy */}
-          <Card className="border-slate-200 dark:border-slate-800 dark:bg-slate-950 shadow-xl rounded-[2rem] overflow-hidden glass-card">
+          <Card className="border-line dark:bg-slate-950 shadow-sm rounded-[var(--radius-panel)] overflow-hidden glass-card">
             <CardHeader className="border-b border-slate-50 dark:border-slate-800/50 bg-slate-50/50 dark:bg-slate-900/30">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-violet-100 dark:bg-violet-900/30 flex items-center justify-center shadow-inner">
+                <div className="w-12 h-12 rounded-[var(--radius-card)] bg-violet-100 dark:bg-violet-900/30 flex items-center justify-center shadow-inner">
                   <ShieldCheck className="h-6 w-6 text-violet-600 dark:text-violet-400" />
                 </div>
                 <div>
-                  <CardTitle className="text-lg font-black text-slate-900 dark:text-slate-100 uppercase tracking-tight">
+                  <CardTitle className="text-lg font-semibold text-ink tracking-tight">
                     {tr('set_priv_title') || 'Privacidad y Datos'}
                   </CardTitle>
                   <CardDescription className="font-medium dark:text-slate-400">
-                    {tr('sub_plan_premium_desc') || 'Tú tienes el control total de tu información'}
+                    <T es="Tú tienes el control total de tu información" en="Control your data" />
                   </CardDescription>
                 </div>
               </div>
@@ -172,8 +173,8 @@ export default function SettingsPage() {
                       <Shield className="h-5 w-5" />
                     </div>
                     <div className="space-y-0.5">
-                      <Label className="text-base font-black text-slate-900 dark:text-slate-100">{tr('set_priv_share') || 'Compartir Datos Anónimos'}</Label>
-                      <p className="text-xs font-medium text-slate-400 dark:text-slate-500">Ayuda a mejorar la IA de NutriFlow</p>
+                      <Label className="text-base font-semibold text-ink">{tr('set_priv_share') || 'Compartir Datos Anónimos'}</Label>
+                      <p className="text-xs font-medium text-subtle">Ayuda a mejorar la IA de NutriFlow</p>
                     </div>
                   </div>
                   <Switch
@@ -185,7 +186,7 @@ export default function SettingsPage() {
                <div className="py-6">
                  <Button 
                    variant="outline" 
-                   className="w-full h-14 rounded-2xl justify-start text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-900 font-bold shadow-sm transition-all active:scale-[0.98]"
+                   className="w-full h-14 rounded-[var(--radius-card)] justify-start text-ink-2 border-line hover:bg-slate-50 dark:hover:bg-slate-900 font-bold shadow-sm transition-all"
                    onClick={handleExportData}
                  >
                    <Download className="h-5 w-5 mr-3 text-emerald-500" />
@@ -196,14 +197,14 @@ export default function SettingsPage() {
           </Card>
 
           {/* Account Danger Zone */}
-          <Card className="border-red-200/50 dark:border-red-900/30 dark:bg-slate-950 shadow-2xl rounded-[2rem] overflow-hidden">
+          <Card className="border-red-200/50 dark:border-red-900/30 dark:bg-slate-950 shadow-sm rounded-[var(--radius-panel)] overflow-hidden">
             <CardHeader className="border-b border-red-50 dark:border-red-900/20 bg-red-50/10 dark:bg-red-900/5">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-red-100 dark:bg-red-900/30 flex items-center justify-center shadow-inner">
+                <div className="w-12 h-12 rounded-[var(--radius-card)] bg-red-100 dark:bg-red-900/30 flex items-center justify-center shadow-inner">
                   <Trash2 className="h-6 w-6 text-red-600 dark:text-red-400" />
                 </div>
                 <div>
-                  <CardTitle className="text-lg font-black text-slate-900 dark:text-slate-100 uppercase tracking-tight">
+                  <CardTitle className="text-lg font-semibold text-ink tracking-tight">
                     {tr('prof_danger_zone') || 'Cuenta y Seguridad'}
                   </CardTitle>
                   <CardDescription className="text-red-500 font-bold opacity-70">
@@ -213,12 +214,12 @@ export default function SettingsPage() {
               </div>
             </CardHeader>
             <CardContent className="space-y-8 pt-8 px-8">
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-6 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 gap-4">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-6 rounded-[var(--radius-panel)] bg-slate-50 dark:bg-slate-900 border border-line gap-4">
                 <div>
-                   <p className="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1">Tu Correo Actual</p>
-                   <p className="text-lg font-black text-slate-900 dark:text-slate-100">{user?.email}</p>
+                   <p className="text-xs font-semibold text-subtle mb-1">Tu Correo Actual</p>
+                   <p className="text-lg font-semibold text-ink">{user?.email}</p>
                 </div>
-                <div className="px-4 py-1.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs font-black text-slate-600 dark:text-slate-400 shadow-sm">
+                <div className="px-4 py-1.5 rounded-xl bg-surface border border-line text-xs font-semibold text-slate-600 dark:text-slate-400 shadow-sm">
                    NutriFlow User
                 </div>
               </div>
@@ -226,13 +227,13 @@ export default function SettingsPage() {
               <div className="space-y-4">
                 <Button 
                   variant="destructive" 
-                  className="w-full h-14 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-black uppercase tracking-widest text-xs shadow-xl shadow-red-500/20 border-0 transition-all active:scale-[0.98]"
+                  className="w-full h-14 rounded-[var(--radius-card)] bg-red-600 hover:bg-red-700 text-white font-semibold text-xs shadow-sm border-0 transition-all"
                   onClick={handleDeleteAccount}
                 >
                   <Trash2 className="h-5 w-5 mr-3" />
                   {tr('set_acc_delete') || 'Eliminar mi Cuenta Permanentemente'}
                 </Button>
-                <p className="text-[10px] text-slate-400 dark:text-slate-500 italic text-center px-8">
+                <p className="text-xs text-subtle italic text-center px-8">
                   {tr('set_acc_delete_confirm') || 'Esta acción borrará todos tus datos, planes y progresos de forma inmediata.'}
                 </p>
               </div>

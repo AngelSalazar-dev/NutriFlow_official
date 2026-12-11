@@ -85,11 +85,11 @@ export async function POST(req: NextRequest) {
         await query(`
           INSERT INTO daily_logs (user_id, log_date, total_calories, total_protein, total_carbs, total_fat, water_ml)
           VALUES (?, ?, ?, ?, ?, ?, 0)
-          ON DUPLICATE KEY UPDATE
-            total_calories = total_calories + ?,
-            total_protein = total_protein + ?,
-            total_carbs = total_carbs + ?,
-            total_fat = total_fat + ?
+          ON CONFLICT (user_id, log_date) DO UPDATE SET
+            total_calories = daily_logs.total_calories + ?,
+            total_protein = daily_logs.total_protein + ?,
+            total_carbs = daily_logs.total_carbs + ?,
+            total_fat = daily_logs.total_fat + ?
         `, [
           user._id, logDate, Number(food.calories), Number(food.protein) || 0, Number(food.carbs) || 0, Number(food.fat) || 0,
           Number(food.calories), Number(food.protein) || 0, Number(food.carbs) || 0, Number(food.fat) || 0,
@@ -108,6 +108,6 @@ export async function POST(req: NextRequest) {
 
   } catch (error: any) {
     console.error('[SMART-LOG] Error:', error);
-    return NextResponse.json({ error: 'Failed to parse meal description', details: error.message }, { status: 500 });
+    return NextResponse.json({ error: 'Failed to parse meal description' }, { status: 500 });
   }
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { T } from '@/components/ui/T';
 import ReactDOM from 'react-dom';
 import { Bell, CheckCheck, Trash2, Bot, X } from 'lucide-react';
 import { useToast } from '@/components/ui/toast';
@@ -188,21 +189,21 @@ export function NotificationBell() {
       >
         <Bell className={`h-5 w-5 ${unreadCount > 0 ? 'text-purple-600' : 'text-slate-500'}`} />
         {unreadCount > 0 && (
-          <span className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-red-500 text-white text-[9px] font-bold rounded-full flex items-center justify-center">
+          <span className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-red-500 text-white text-xs font-bold rounded-full flex items-center justify-center">
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         )}
       </button>
 
       {isOpen && ReactDOM.createPortal(
-        <div ref={portalRef} className="fixed left-[296px] top-16 w-80 bg-white rounded-2xl shadow-2xl border border-slate-200 z-[9999] overflow-hidden" style={{ boxShadow: '0 25px 60px rgba(0,0,0,0.15)' }}>
+        <div ref={portalRef} className="fixed left-[296px] top-16 w-80 bg-white rounded-[var(--radius-card)] shadow-sm border border-slate-200 z-[9999] overflow-hidden" style={{ boxShadow: '0 25px 60px rgba(0,0,0,0.15)' }}>
           {/* Header */}
           <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100">
             <div className="flex items-center gap-2">
               <Bot className="h-4 w-4 text-purple-600" />
               <span className="text-sm font-bold text-slate-800">Notificaciones</span>
               {unreadCount > 0 && (
-                <span className="text-[10px] bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full font-bold">
+                <span className="text-xs bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full font-bold">
                   {unreadCount} nueva{unreadCount > 1 ? 's' : ''}
                 </span>
               )}
@@ -227,7 +228,7 @@ export function NotificationBell() {
               <div className="flex flex-col items-center justify-center py-10 text-slate-400">
                 <Bell className="h-8 w-8 mb-2 opacity-40" />
                 <p className="text-xs font-medium">Sin notificaciones</p>
-                <p className="text-[10px] text-slate-300 mt-0.5">NutriBot te enviará tips diarios</p>
+                <p className="text-xs text-slate-300 mt-0.5"><T es="NutriBot te enviará tips diarios" en="You'll get a daily tip here" /></p>
               </div>
             ) : (
               notifications.map((notif) => (
@@ -236,14 +237,14 @@ export function NotificationBell() {
                   className="flex items-center gap-3 px-4 py-3 border-b border-slate-50 hover:bg-purple-50/30 transition-colors"
                 >
                   <div className="flex-shrink-0 mt-0.5">
-                    <div className="w-7 h-7 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+                    <div className="w-7 h-7 rounded-full flex items-center justify-center bg-sunk">
                       <Bot className="h-3.5 w-3.5 text-white" />
                     </div>
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1.5">
                       <p className="text-xs font-bold text-slate-800 truncate">{notif.title}</p>
-                      <span className="text-[9px] text-slate-400 flex-shrink-0">{timeAgo(notif.createdAt)}</span>
+                      <span className="text-xs text-slate-400 flex-shrink-0">{timeAgo(notif.createdAt)}</span>
                     </div>
                     <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">{notif.message}</p>
                   </div>
@@ -261,12 +262,12 @@ export function NotificationBell() {
           </div>
 
           {/* Footer — Daily Tip */}
-          <div className="px-4 py-3 bg-gradient-to-r from-purple-50 to-pink-50 border-t border-purple-100">
+          <div className="px-4 py-3 border-t border-purple-100 bg-sunk">
             <div className="flex items-start gap-2">
               <span className="text-sm flex-shrink-0">💡</span>
               <div>
-                <p className="text-[10px] font-bold text-slate-700">Tip del día</p>
-                <p className="text-[10px] text-slate-500 leading-tight">{getDailyTip().message}</p>
+                <p className="text-xs font-bold text-slate-700"><T es="Tip del día" en="Tip of the day" /></p>
+                <p className="text-xs text-slate-500 leading-tight">{getDailyTip().message}</p>
               </div>
             </div>
           </div>

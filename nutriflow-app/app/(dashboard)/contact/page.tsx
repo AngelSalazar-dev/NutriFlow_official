@@ -1,6 +1,7 @@
 'use client';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { T } from '@/components/ui/T';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -36,20 +37,20 @@ export default function ContactPage() {
           <div className="max-w-6xl mx-auto space-y-8">
         {/* Header */}
         <div className="text-center">
-          <h1 className="text-4xl font-bold text-stone-900 mb-4">
+          <h1 className="text-4xl font-bold text-ink mb-4">
             Contáctanos
           </h1>
-          <p className="text-lg text-stone-600">
+          <p className="text-lg text-subtle">
             ¿Tienes preguntas? Estamos aquí para ayudarte
           </p>
         </div>
 
         <div className="grid md:grid-cols-2 gap-8">
           {/* Información de Contacto */}
-          <Card className="border-stone-200">
+          <Card className="border-line">
             <CardHeader>
-              <CardTitle className="text-stone-900">Información</CardTitle>
-              <CardDescription className="text-stone-500">
+              <CardTitle className="text-ink"><T es="Información" en="Contact details" /></CardTitle>
+              <CardDescription className="text-subtle">
                 Otras formas de contactarnos
               </CardDescription>
             </CardHeader>
@@ -59,9 +60,9 @@ export default function ContactPage() {
                   <Mail className="h-6 w-6 text-emerald-600" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-stone-900">Email</h3>
-                  <p className="text-stone-600">soporte@nutriflow.app</p>
-                  <p className="text-sm text-stone-500">Respondemos en 24-48 horas</p>
+                  <h3 className="font-semibold text-ink">Email</h3>
+                  <p className="text-subtle">soporte@nutriflow.app</p>
+                  <p className="text-sm text-subtle">Respondemos en 24-48 horas</p>
                 </div>
               </div>
 
@@ -70,9 +71,9 @@ export default function ContactPage() {
                   <MessageSquare className="h-6 w-6 text-blue-600" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-stone-900">Chat en Vivo</h3>
-                  <p className="text-stone-600">Disponible 9am - 6pm EST</p>
-                  <p className="text-sm text-stone-500">Tiempo de espera: ~2 min</p>
+                  <h3 className="font-semibold text-ink">Chat en Vivo</h3>
+                  <p className="text-subtle">Disponible 9am - 6pm EST</p>
+                  <p className="text-sm text-subtle">Tiempo de espera: ~2 min</p>
                 </div>
               </div>
 
@@ -81,9 +82,9 @@ export default function ContactPage() {
                   <Phone className="h-6 w-6 text-purple-600" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-stone-900">Teléfono</h3>
-                  <p className="text-stone-600">+1 (555) 123-4567</p>
-                  <p className="text-sm text-stone-500">Lun - Vie, 9am - 5pm EST</p>
+                  <h3 className="font-semibold text-ink"><T es="Teléfono" en="Phone" /></h3>
+                  <p className="text-subtle">+1 (555) 123-4567</p>
+                  <p className="text-sm text-subtle">Lun - Vie, 9am - 5pm EST</p>
                 </div>
               </div>
 
@@ -92,38 +93,38 @@ export default function ContactPage() {
                   <MapPin className="h-6 w-6 text-amber-600" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-stone-900">Oficinas</h3>
-                  <p className="text-stone-600">Miami, FL, USA</p>
-                  <p className="text-sm text-stone-500">Visitas con cita previa</p>
+                  <h3 className="font-semibold text-ink">Oficinas</h3>
+                  <p className="text-subtle">Miami, FL, USA</p>
+                  <p className="text-sm text-subtle">Visitas con cita previa</p>
                 </div>
               </div>
             </CardContent>
           </Card>
 
           {/* Formulario de Contacto */}
-          <Card className="border-stone-200">
+          <Card className="border-line">
             <CardHeader>
-              <CardTitle className="text-stone-900">Envíanos un Mensaje</CardTitle>
-              <CardDescription className="text-stone-500">
+              <CardTitle className="text-ink"><T es="Envíanos un Mensaje" en="Send us a message" /></CardTitle>
+              <CardDescription className="text-subtle">
                 Completa el formulario y te responderemos pronto
               </CardDescription>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="name" className="text-stone-700">Nombre</Label>
+                  <Label htmlFor="name" className="text-ink-2">Nombre</Label>
                   <Input
                     id="name"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="Tu nombre"
                     required
-                    className="bg-white border-stone-200 text-stone-900"
+                    className="bg-white border-line text-ink"
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="email" className="text-stone-700">Email</Label>
+                  <Label htmlFor="email" className="text-ink-2">Email</Label>
                   <Input
                     id="email"
                     type="email"
@@ -131,24 +132,24 @@ export default function ContactPage() {
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="tu@email.com"
                     required
-                    className="bg-white border-stone-200 text-stone-900"
+                    className="bg-white border-line text-ink"
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="subject" className="text-stone-700">Asunto</Label>
+                  <Label htmlFor="subject" className="text-ink-2">Asunto</Label>
                   <Input
                     id="subject"
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                     placeholder="¿En qué podemos ayudarte?"
                     required
-                    className="bg-white border-stone-200 text-stone-900"
+                    className="bg-white border-line text-ink"
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="message" className="text-stone-700">Mensaje</Label>
+                  <Label htmlFor="message" className="text-ink-2">Mensaje</Label>
                   <textarea
                     id="message"
                     value={formData.message}
@@ -156,13 +157,13 @@ export default function ContactPage() {
                     placeholder="Cuéntanos más..."
                     rows={4}
                     required
-                    className="flex w-full rounded-md border border-stone-200 bg-white px-3 py-2 text-sm text-stone-900 placeholder:text-stone-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                    className="flex w-full rounded-md border border-line bg-white px-3 py-2 text-sm text-ink placeholder:text-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                   />
                 </div>
 
                 <Button
                   type="submit"
-                  className="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700"
+                  className="w-full hover: hover: bg-sunk"
                   disabled={isSubmitting}
                 >
                   {isSubmitting ? 'Enviando...' : 'Enviar Mensaje'}
@@ -173,26 +174,26 @@ export default function ContactPage() {
         </div>
 
         {/* FAQ Section */}
-        <Card className="border-stone-200">
+        <Card className="border-line">
           <CardHeader>
-            <CardTitle className="text-stone-900">Preguntas Frecuentes</CardTitle>
+            <CardTitle className="text-ink">Preguntas Frecuentes</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <h3 className="font-semibold text-stone-900">¿Cuánto tardan en responder?</h3>
-              <p className="text-stone-600">
+              <h3 className="font-semibold text-ink"><T es="¿Cuánto tardan en responder?" en="How fast do you reply?" /></h3>
+              <p className="text-subtle">
                 Generalmente respondemos dentro de 24-48 horas hábiles. Para soporte premium, el tiempo de respuesta es prioritario.
               </p>
             </div>
             <div className="space-y-2">
-              <h3 className="font-semibold text-stone-900">¿Puedo cancelar mi suscripción?</h3>
-              <p className="text-stone-600">
+              <h3 className="font-semibold text-ink"><T es="¿Puedo cancelar mi suscripción?" en="Can I cancel my subscription?" /></h3>
+              <p className="text-subtle">
                 Sí, puedes cancelar en cualquier momento desde tu perfil. Mantendrás acceso hasta el final de tu período de facturación.
               </p>
             </div>
             <div className="space-y-2">
-              <h3 className="font-semibold text-stone-900">¿Ofrecen reembolsos?</h3>
-              <p className="text-stone-600">
+              <h3 className="font-semibold text-ink"><T es="¿Ofrecen reembolsos?" en="Do you offer refunds?" /></h3>
+              <p className="text-subtle">
                 Ofrecemos garantía de devolución de 14 días para el plan {tr('sub_plan_pro_name')}. Para otros planes, contacta a soporte.
               </p>
             </div>

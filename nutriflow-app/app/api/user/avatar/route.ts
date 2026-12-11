@@ -28,7 +28,7 @@ export async function PUT(request: NextRequest) {
     return NextResponse.json({ success: true, avatarType, avatarUrl });
   } catch (error: any) {
     console.error('Avatar update error:', error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ error: 'No se pudo guardar la imagen' }, { status: 500 });
   }
 }
 
@@ -52,6 +52,6 @@ export async function GET() {
       avatarType: row?.avatar_type || 'initials',
     });
   } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ error: 'No se pudo guardar la imagen' }, { status: 500 });
   }
 }

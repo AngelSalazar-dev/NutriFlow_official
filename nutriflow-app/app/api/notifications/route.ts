@@ -54,7 +54,7 @@ export async function GET(request: NextRequest) {
     // Get unread notifications
     const [unreadRows] = await query(`
       SELECT id, type, title, message, is_read,
-        DATE_FORMAT(created_at, '%Y-%m-%dT%H:%i:%sZ') as createdAt
+        to_char((created_at) AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') as createdAt
       FROM notifications
       WHERE user_id = ? AND is_read = FALSE
       ORDER BY created_at DESC
@@ -136,7 +136,7 @@ export async function POST(request: NextRequest) {
       // Check if this exact reminder was already sent in the last 2 hours
       const [recentReminders] = await query(
         `SELECT id FROM notifications WHERE user_id = ? AND type = 'water_reminder' 
-         AND created_at > DATE_SUB(NOW(), INTERVAL 2 HOUR)`,
+         AND created_at > NOW() - INTERVAL '2 hours'`,
         [user._id]
       ) as any[];
       if (recentReminders && recentReminders.length > 0) {

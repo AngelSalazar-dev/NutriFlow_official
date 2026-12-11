@@ -22,7 +22,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'No authenticated' }, { status: 401 });
     }
 
-    const rows = await query(`
+    const [rows] = await query(`
       SELECT id, name, description, day_of_week, exercises, is_favorite, created_at
       FROM routines
       WHERE user_id = ?
@@ -35,7 +35,7 @@ export async function GET(request: NextRequest) {
       name: r.name,
       description: r.description,
       dayOfWeek: r.day_of_week,
-      exercises: r.exercises ? JSON.parse(r.exercises) : [],
+      exercises: typeof r.exercises === 'string' ? JSON.parse(r.exercises) : (r.exercises ?? []),
       isFavorite: r.is_favorite,
       createdAt: r.created_at,
     }));
@@ -195,7 +195,7 @@ export async function PUT(request: NextRequest) {
         name: updatedRoutine.name,
         description: updatedRoutine.description,
         dayOfWeek: updatedRoutine.day_of_week,
-        exercises: updatedRoutine.exercises ? JSON.parse(updatedRoutine.exercises) : [],
+        exercises: typeof updatedRoutine.exercises === 'string' ? JSON.parse(updatedRoutine.exercises) : (updatedRoutine.exercises ?? []),
         isFavorite: updatedRoutine.is_favorite,
         createdAt: updatedRoutine.created_at,
       },

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { T } from '@/components/ui/T';
 import Image from 'next/image';
 import { Check, Camera, X } from 'lucide-react';
 import { cn } from '@/lib/cn';
@@ -330,7 +331,7 @@ export function AvatarSelector({ currentAvatar, currentType, onSelectPreset, onU
                 : 'border-slate-200 hover:border-slate-300'
             )}
           >
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-slate-400 to-slate-600 flex items-center justify-center text-white font-bold text-lg">
+            <div className="w-14 h-14 rounded-[var(--radius-card)] flex items-center justify-center text-white font-bold text-lg bg-brand">
               AB
             </div>
             <div className="text-left flex-1">
@@ -367,7 +368,7 @@ export function AvatarSelector({ currentAvatar, currentType, onSelectPreset, onU
                   </div>
                   <div className="text-center">
                     <p className="text-xs font-semibold text-slate-900">{preset.name}</p>
-                    <p className="text-[10px] text-slate-400">{preset.personality}</p>
+                    <p className="text-xs text-slate-400">{preset.personality}</p>
                   </div>
                 </button>
               );
@@ -387,16 +388,16 @@ export function AvatarSelector({ currentAvatar, currentType, onSelectPreset, onU
             />
             <label
               htmlFor="avatar-upload"
-              className="flex flex-col items-center justify-center gap-4 p-8 border-2 border-dashed border-slate-300 rounded-2xl cursor-pointer hover:border-emerald-400 transition-colors"
+              className="flex flex-col items-center justify-center gap-4 p-8 border-2 border-dashed border-slate-300 rounded-[var(--radius-card)] cursor-pointer hover:border-emerald-400 transition-colors"
             >
               {previewUrl ? (
                 <>
-                  <Image src={previewUrl} alt="Preview" width={96} height={96} unoptimized className="w-24 h-24 rounded-2xl object-cover shadow-lg" />
+                  <Image src={previewUrl} alt="Preview" width={96} height={96} unoptimized className="w-24 h-24 rounded-[var(--radius-card)] object-cover shadow-sm" />
                   <p className="text-sm text-slate-600">Click para cambiar</p>
                 </>
               ) : (
                 <>
-                  <div className="p-4 rounded-2xl bg-slate-100">
+                  <div className="p-4 rounded-[var(--radius-card)] bg-slate-100">
                     <Camera className="h-8 w-8 text-slate-500" />
                   </div>
                   <div className="text-center">
@@ -414,7 +415,7 @@ export function AvatarSelector({ currentAvatar, currentType, onSelectPreset, onU
                 <Check className="h-5 w-5 text-emerald-600" />
                 <div>
                   <p className="text-sm font-medium text-emerald-700">Imagen seleccionada</p>
-                  <p className="text-xs text-emerald-500">Se guardará al guardar el perfil</p>
+                  <p className="text-xs text-emerald-500"><T es="Se guardará al guardar el perfil" en="Saved when you save your profile" /></p>
                 </div>
               </div>
               <button

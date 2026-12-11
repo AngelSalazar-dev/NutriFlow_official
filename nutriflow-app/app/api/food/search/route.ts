@@ -23,7 +23,7 @@ export async function GET(request: NextRequest) {
       const conditions: string[] = [];
 
       words.forEach(word => {
-        conditions.push(`(name LIKE ? OR brand LIKE ? OR category LIKE ? OR ingredients LIKE ?)`);
+        conditions.push(`(name ILIKE ? OR brand ILIKE ? OR category ILIKE ? OR ingredients ILIKE ?)`);
         const pattern = `%${word}%`;
         queryParams.push(pattern, pattern, pattern, pattern);
       });
@@ -36,8 +36,8 @@ export async function GET(request: NextRequest) {
       // 4. Alphabetical
       queryStr += ` ORDER BY 
         (CASE 
-          WHEN name LIKE ? THEN 1 
-          WHEN name LIKE ? THEN 2 
+          WHEN name ILIKE ? THEN 1 
+          WHEN name ILIKE ? THEN 2 
           ELSE 3 
         END), 
         is_verified DESC, 
@@ -65,7 +65,7 @@ export async function GET(request: NextRequest) {
   } catch (error: any) {
     console.error('❌ Error searching foods:', error);
     return NextResponse.json(
-      { error: 'Error buscando alimentos', details: error.message },
+      { error: 'Error buscando alimentos' },
       { status: 500 }
     );
   }

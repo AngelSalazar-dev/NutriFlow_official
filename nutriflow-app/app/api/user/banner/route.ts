@@ -29,6 +29,6 @@ export async function PUT(request: NextRequest) {
     return NextResponse.json({ success: true, bannerType: avatarType, bannerUrl: avatarUrl });
   } catch (error: any) {
     console.error('Banner update error:', error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ error: 'No se pudo guardar la imagen' }, { status: 500 });
   }
 }

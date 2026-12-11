@@ -50,7 +50,7 @@ function SubscriptionSuccessContent() {
           <Card>
             <CardContent className="py-12 text-center">
               <Loader2 className="h-12 w-12 animate-spin mx-auto mb-4 text-emerald-700" />
-              <p className="text-stone-600">{tr('sub_verify_payment')}</p>
+              <p className="text-subtle">{tr('sub_verify_payment')}</p>
             </CardContent>
           </Card>
         </div>
@@ -62,7 +62,7 @@ function SubscriptionSuccessContent() {
               <div className="max-w-md mx-auto py-12">
           <Card>
             <CardContent className="py-12 text-center">
-              <p className="text-stone-600">{tr('sub_verify_error')}</p>
+              <p className="text-subtle">{tr('sub_verify_error')}</p>
               <Button className="mt-4" onClick={() => router.push('/subscription')}>
                 {tr('sub_verify_back')}
               </Button>
@@ -83,7 +83,7 @@ function SubscriptionSuccessContent() {
             </CardDescription>
           </CardHeader>
           <CardContent className="text-center space-y-4">
-            <p className="text-stone-600">
+            <p className="text-subtle">
               {tr('sub_success_message')}
             </p>
             <div className="flex gap-2 justify-center">
@@ -107,7 +107,7 @@ export default function SubscriptionSuccessPage() {
           <Card>
             <CardContent className="py-12 text-center">
               <Loader2 className="h-12 w-12 animate-spin mx-auto mb-4 text-emerald-700" />
-              <p className="text-stone-600">Cargando...</p>
+              <p className="text-subtle">Cargando...</p>
             </CardContent>
           </Card>
         </div>

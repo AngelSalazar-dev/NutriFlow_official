@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Manrope } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
 import { ToastProvider } from "@/components/ui/toast";
@@ -13,26 +13,20 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
-const manrope = Manrope({
-  subsets: ["latin"],
-  variable: "--font-manrope",
-  weight: ["400", "500", "600", "700", "800"],
-});
-
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'https://nutriflow.com'),
   title: {
-    default: "NutriFlow — Nutrición Inteligente",
+    default: "NutriFlow — Nutrition and training with an AI coach",
     template: "%s | NutriFlow"
   },
-  description: "Plataforma digital de salud integral que combina nutrición y ejercicio físico impulsado por Inteligencia Artificial y ciencia.",
-  keywords: ["nutrición", "ejercicio", "salud", "fitness", "dieta", "calorías", "IA", "rutinas"],
+  description: "Log meals and workouts, track calories and macros against your goal, and get advice from an AI coach that knows your day.",
+  keywords: ["nutrition", "calorie tracker", "macros", "fitness", "AI coach", "meal log"],
   openGraph: {
     type: "website",
-    locale: "es_ES",
+    locale: "en_US",
     url: "/",
-    title: "NutriFlow — Nutrición Inteligente",
-    description: "Plataforma digital de salud integral que combina nutrición y ejercicio físico impulsado por Inteligencia Artificial y ciencia.",
+    title: "NutriFlow — Nutrition and training with an AI coach",
+    description: "Log meals and workouts, track calories and macros against your goal, and get advice from an AI coach that knows your day.",
     siteName: "NutriFlow",
     images: [{
       url: "/og-image.jpg",
@@ -43,8 +37,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "NutriFlow — Nutrición Inteligente",
-    description: "Plataforma digital de salud integral impulsada por IA.",
+    title: "NutriFlow — Nutrition and training with an AI coach",
+    description: "Calories, macros and workouts in one place, with an AI coach.",
     images: ["/og-image.jpg"],
   },
 };
@@ -58,7 +52,7 @@ export default function RootLayout({
   const isAdsenseEnabled = adsensePublisherId && adsensePublisherId !== 'ca-pub-XXXXXXXXXXXXXX';
 
   return (
-    <html lang="en" className={`${inter.variable} ${manrope.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
         {/* Google AdSense Script optimizado para Next.js */}
         {isAdsenseEnabled && (
@@ -71,11 +65,11 @@ export default function RootLayout({
         )}
       </head>
       <body
-        className="min-h-full flex flex-col font-sans transition-colors duration-300"
+        className="min-h-full flex flex-col font-sans bg-canvas text-ink"
         suppressHydrationWarning
       >
         <NextTopLoader
-            color="#10b981"
+            color="#2E7D3A"
             initialPosition={0.08}
             crawlSpeed={200}
             height={3}
@@ -83,7 +77,7 @@ export default function RootLayout({
             showSpinner={false}
             easing="ease"
             speed={200}
-            shadow="0 0 10px #10b981,0 0 5px #10b981"
+            shadow={false}
             zIndex={1600}
           />
           <ToastProvider>

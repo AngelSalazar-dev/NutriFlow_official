@@ -127,16 +127,16 @@ export function PayPalCheckout({ planId, onSuccess, onError }: PayPalCheckoutPro
     <div className="w-full relative min-h-[150px] flex flex-col items-center justify-center">
       {errorStatus && (
         <div className="absolute inset-0 flex flex-col items-center justify-center bg-red-50 dark:bg-red-950/20 text-red-600 dark:text-red-400 p-4 rounded-xl text-center border border-red-200 dark:border-red-900/30 z-20">
-            <span className="font-black text-xs uppercase tracking-widest mb-1">Bloqueo detectado</span>
-            <span className="text-[10px] font-bold opacity-80">{errorStatus}</span>
+            <span className="font-semibold text-xs mb-1">Bloqueo detectado</span>
+            <span className="text-xs font-bold opacity-80">{errorStatus}</span>
         </div>
       )}
       {!isReady && !errorStatus && (
         <div className="absolute inset-0 flex flex-col items-center justify-center space-y-3 z-20">
-          <div className="h-2 w-24 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div className="h-2 w-24 bg-sunk rounded-full overflow-hidden">
             <div className="h-full bg-amber-500 animate-[loading_1.5s_infinite]" />
           </div>
-          <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 dark:text-slate-500 animate-pulse">
+          <span className="text-xs font-semibold text-subtle animate-pulse">
             Secure Connection
           </span>
         </div>

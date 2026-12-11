@@ -20,10 +20,10 @@ export async function GET(request: NextRequest) {
     const [subRows] = await query(`
       SELECT id, tier as plan, status,
         stripe_subscription_id,
-        DATE_FORMAT(current_period_start, '%Y-%m-%dT%H:%i:%sZ') as currentPeriodStart,
-        DATE_FORMAT(current_period_end, '%Y-%m-%dT%H:%i:%sZ') as currentPeriodEnd,
+        to_char((current_period_start) AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') as currentPeriodStart,
+        to_char((current_period_end) AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') as currentPeriodEnd,
         cancel_at_period_end as cancelAtPeriodEnd,
-        DATE_FORMAT(created_at, '%Y-%m-%dT%H:%i:%sZ') as createdAt
+        to_char((created_at) AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') as createdAt
       FROM subscriptions
       WHERE user_id = ?
       ORDER BY created_at DESC
@@ -33,9 +33,9 @@ export async function GET(request: NextRequest) {
     // Get subscription history (past records)
     const [historyRows] = await query(`
       SELECT id, tier as plan, status,
-        DATE_FORMAT(created_at, '%Y-%m-%dT%H:%i:%sZ') as createdAt,
-        DATE_FORMAT(current_period_start, '%Y-%m-%dT%H:%i:%sZ') as periodStart,
-        DATE_FORMAT(current_period_end, '%Y-%m-%dT%H:%i:%sZ') as periodEnd,
+        to_char((created_at) AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') as createdAt,
+        to_char((current_period_start) AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') as periodStart,
+        to_char((current_period_end) AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') as periodEnd,
         cancel_at_period_end as cancelAtPeriodEnd
       FROM subscriptions
       WHERE user_id = ?

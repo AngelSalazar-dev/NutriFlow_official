@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { T } from '@/components/ui/T';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
@@ -281,10 +282,10 @@ export default function ProfilePage() {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h1 className="text-4xl font-heading font-extrabold text-slate-900 dark:text-slate-100 tracking-tighter">
+            <h1 className="text-4xl font-semibold text-ink tracking-tight">
               {tr('nav_profile')}
             </h1>
-            <p className="text-lg text-slate-500 dark:text-slate-400">
+            <p className="text-lg text-subtle">
               {tr('prof_title') || 'Tu perfil'}
             </p>
           </div>
@@ -321,7 +322,7 @@ export default function ProfilePage() {
                   </Button>
                   <Button
                     size="sm"
-                    className="bg-red-600 hover:bg-red-700 text-white border-0 shadow-lg shadow-red-500/20"
+                    className="bg-red-600 hover:bg-red-700 text-white border-0 shadow-sm"
                     onClick={handleLogout}
                   >
                     {tr('nav_logout')}
@@ -333,7 +334,7 @@ export default function ProfilePage() {
         )}
 
         {/* Profile Card */}
-        <Card className="border-slate-200 dark:border-slate-800 dark:bg-slate-900 overflow-hidden">
+        <Card className="border-line dark:bg-slate-900 overflow-hidden">
           <div
             className={cn(
               'h-32 relative cursor-pointer group transition-opacity hover:opacity-90',
@@ -360,7 +361,7 @@ export default function ProfilePage() {
             )}
             {/* Hover overlay */}
             <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
-              <div className="opacity-0 group-hover:opacity-100 transition-opacity bg-white/90 dark:bg-slate-800/90 px-4 py-2 rounded-full text-sm font-semibold text-slate-700 dark:text-slate-300">
+              <div className="opacity-0 group-hover:opacity-100 transition-opacity bg-white/90 dark:bg-slate-800/90 px-4 py-2 rounded-full text-sm font-semibold text-ink-2">
                 Cambiar banner
               </div>
             </div>
@@ -370,7 +371,7 @@ export default function ProfilePage() {
               {/* Avatar */}
               <div className="relative shrink-0">
                 <div 
-                  className="w-32 h-32 rounded-3xl border-4 border-white dark:border-slate-900 shadow-xl overflow-hidden flex items-center justify-center bg-gradient-to-br from-emerald-500 to-teal-600 cursor-pointer group/avatar relative"
+                  className="w-32 h-32 rounded-[var(--radius-panel)] border-4 border-white dark:border-slate-900 shadow-sm overflow-hidden flex items-center justify-center cursor-pointer group/avatar relative bg-sunk"
                   onClick={() => setShowAvatarSelector(true)}
                 >
                   {avatarType === 'preset' && avatarUrl ? (
@@ -392,12 +393,12 @@ export default function ProfilePage() {
                   </div>
                 </div>
                 {isPro && (
-                  <div className="absolute -bottom-2 -right-2 px-3 py-1 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs font-bold shadow-lg flex items-center gap-1">
+                  <div className="absolute -bottom-2 -right-2 px-3 py-1 rounded-full text-white text-xs font-bold shadow-sm flex items-center gap-1 bg-brand">
                     <Crown className="h-3 w-3" /> {tr('sub_plan_pro_name')}
                   </div>
                 )}
                 {isPremium && !isPro && (
-                  <div className="absolute -bottom-2 -right-2 px-3 py-1 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-xs font-bold shadow-lg flex items-center gap-1">
+                  <div className="absolute -bottom-2 -right-2 px-3 py-1 rounded-full text-white text-xs font-bold shadow-sm flex items-center gap-1 bg-brand">
                     <Crown className="h-3 w-3" /> {tr('sub_plan_premium_name')}
                   </div>
                 )}
@@ -405,8 +406,8 @@ export default function ProfilePage() {
 
               {/* Info */}
               <div className="flex-1 pt-4 md:pt-16">
-                <h2 className="text-3xl font-heading font-bold text-slate-900 dark:text-slate-100">{user.name}</h2>
-                <div className="flex flex-wrap items-center gap-4 mt-2 text-sm text-slate-500 dark:text-slate-400">
+                <h2 className="text-3xl font-bold text-ink">{user.name}</h2>
+                <div className="flex flex-wrap items-center gap-4 mt-2 text-sm text-subtle">
                   <span className="flex items-center gap-1.5">
                     <Mail className="h-4 w-4" /> {user.email}
                   </span>
@@ -421,59 +422,59 @@ export default function ProfilePage() {
 
         {/* Stats Grid */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <Card className="border-slate-200 dark:border-slate-800 dark:bg-slate-900 border-b-4 border-b-orange-500">
+          <Card className="border-line dark:bg-slate-900 border-b-4 border-b-orange-500">
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
                 <div className="p-2.5 rounded-xl bg-orange-100 dark:bg-orange-900/30">
                   <Flame className="h-5 w-5 text-orange-600 dark:text-orange-400" />
                 </div>
                 <div>
-                  <div className="text-2xl font-bold text-slate-900 dark:text-slate-100">{calorieGoal}</div>
-                  <div className="text-xs text-slate-500 dark:text-slate-400">{tr('profile_kcal_per_day')} ({tr('profile_target')})</div>
+                  <div className="text-2xl font-bold text-ink">{calorieGoal}</div>
+                  <div className="text-xs text-subtle">{tr('profile_kcal_per_day')} ({tr('profile_target')})</div>
                 </div>
               </div>
             </CardContent>
           </Card>
 
-          <Card className="border-slate-200 dark:border-slate-800 dark:bg-slate-900 border-b-4 border-b-emerald-500">
+          <Card className="border-line dark:bg-slate-900 border-b-4 border-b-emerald-500">
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
                 <div className="p-2.5 rounded-xl bg-emerald-100 dark:bg-emerald-900/30">
                   <Zap className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
                 </div>
                 <div>
-                  <div className="text-2xl font-bold text-slate-900 dark:text-slate-100">{tdee}</div>
-                  <div className="text-xs text-slate-500 dark:text-slate-400">{tr('profile_tdee_label')}</div>
+                  <div className="text-2xl font-bold text-ink">{tdee}</div>
+                  <div className="text-xs text-subtle">{tr('profile_tdee_label')}</div>
                 </div>
               </div>
             </CardContent>
           </Card>
 
-          <Card className="border-slate-200 dark:border-slate-800 dark:bg-slate-900 border-b-4 border-b-blue-500">
+          <Card className="border-line dark:bg-slate-900 border-b-4 border-b-blue-500">
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
                 <div className="p-2.5 rounded-xl bg-blue-100 dark:bg-blue-900/30">
                   <Activity className="h-5 w-5 text-blue-600 dark:text-blue-400" />
                 </div>
                 <div>
-                  <div className="text-2xl font-bold text-slate-900 dark:text-slate-100">{bmr}</div>
-                  <div className="text-xs text-slate-500 dark:text-slate-400">{tr('profile_bmr_label')}</div>
+                  <div className="text-2xl font-bold text-ink">{bmr}</div>
+                  <div className="text-xs text-subtle">{tr('profile_bmr_label')}</div>
                 </div>
               </div>
             </CardContent>
           </Card>
 
-          <Card className="border-slate-200 dark:border-slate-800 dark:bg-slate-900 border-b-4 border-b-violet-500">
+          <Card className="border-line dark:bg-slate-900 border-b-4 border-b-violet-500">
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
                 <div className="p-2.5 rounded-xl bg-violet-100 dark:bg-violet-900/30">
                   <TrendingUp className="h-5 w-5 text-violet-600 dark:text-violet-400" />
                 </div>
                 <div>
-                  <div className="text-2xl font-bold text-slate-900 dark:text-slate-100 capitalize">
+                  <div className="text-2xl font-bold text-ink capitalize">
                     {GOALS.find(g => g.value === formData.goal)?.label || formData.goal}
                   </div>
-                  <div className="text-xs text-slate-500 dark:text-slate-400">{tr('profile_goal_label')}</div>
+                  <div className="text-xs text-subtle">{tr('profile_goal_label')}</div>
                 </div>
               </div>
             </CardContent>
@@ -482,40 +483,40 @@ export default function ProfilePage() {
 
         {/* Body Info & Plan */}
         <div className="grid md:grid-cols-3 gap-4">
-          <Card className="border-slate-200 dark:border-slate-800 dark:bg-slate-900">
+          <Card className="border-line dark:bg-slate-900">
             <CardContent className="pt-6">
               <div className="flex items-center gap-3 mb-4">
-                <Scale className="h-5 w-5 text-slate-500 dark:text-slate-400" />
-                <span className="text-sm font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">{tr('auth_weight') || 'Peso'}</span>
+                <Scale className="h-5 w-5 text-subtle" />
+                <span className="text-sm font-semibold text-subtle">{tr('auth_weight') || 'Peso'}</span>
               </div>
-              <div className="text-3xl font-bold text-slate-900 dark:text-slate-100">{formData.weight} <span className="text-lg text-slate-400">kg</span></div>
+              <div className="text-3xl font-bold text-ink">{formData.weight} <span className="text-lg text-slate-400">kg</span></div>
             </CardContent>
           </Card>
 
-          <Card className="border-slate-200 dark:border-slate-800 dark:bg-slate-900">
+          <Card className="border-line dark:bg-slate-900">
             <CardContent className="pt-6">
               <div className="flex items-center gap-3 mb-4">
-                <Ruler className="h-5 w-5 text-slate-500 dark:text-slate-400" />
-                <span className="text-sm font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">{tr('auth_height') || 'Altura'}</span>
+                <Ruler className="h-5 w-5 text-subtle" />
+                <span className="text-sm font-semibold text-subtle">{tr('auth_height') || 'Altura'}</span>
               </div>
-              <div className="text-3xl font-bold text-slate-900 dark:text-slate-100">{formData.height} <span className="text-lg text-slate-400">cm</span></div>
+              <div className="text-3xl font-bold text-ink">{formData.height} <span className="text-lg text-slate-400">cm</span></div>
             </CardContent>
           </Card>
 
-          <Card className="border-slate-200 dark:border-slate-800 dark:bg-slate-900">
+          <Card className="border-line dark:bg-slate-900">
             <CardContent className="pt-6">
               <div className="flex items-center gap-3 mb-4">
-                <Shield className="h-5 w-5 text-slate-500 dark:text-slate-400" />
-                <span className="text-sm font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">{tr('nav_subscription') || 'Plan'}</span>
+                <Shield className="h-5 w-5 text-subtle" />
+                <span className="text-sm font-semibold text-subtle">{tr('nav_subscription') || 'Plan'}</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-3xl font-bold text-slate-900 dark:text-slate-100 capitalize">
+                <span className="text-3xl font-bold text-ink capitalize">
                   {user.subscriptionPlan === 'pro' ? tr('sub_plan_pro_name') : 
                    user.subscriptionPlan === 'premium' ? tr('sub_plan_premium_name') : 
                    tr('sub_plan_free_name')}
                 </span>
                 {user.subscriptionPlan === 'pro' && (
-                  <Badge className="bg-gradient-to-r from-amber-500 to-orange-500 text-white border-0">
+                  <Badge className="text-white border-0 bg-brand">
                     <Crown className="h-3 w-3 mr-1" /> {tr('sub_plan_pro_name')}
                   </Badge>
                 )}
@@ -524,17 +525,17 @@ export default function ProfilePage() {
           </Card>
 
           {/* Referral Code Card */}
-          <Card className="border-0 shadow-xl overflow-hidden rounded-[2rem] bg-gradient-to-br from-emerald-500 to-teal-600">
+          <Card className="border-0 shadow-sm overflow-hidden rounded-[var(--radius-panel)] bg-sunk">
             <CardContent className="p-6 text-white relative">
               <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, rgba(255,255,255,0.3) 1px, transparent 0)', backgroundSize: '20px 20px' }} />
               <div className="relative z-10 space-y-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-xl flex items-center justify-center border border-white/30">
+                  <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center border border-white/30">
                     <Gift className="h-6 w-6" />
                   </div>
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-widest text-emerald-100">Código de Referido</p>
-                    <p className="text-lg font-heading font-black tracking-tight">Comparte y gana Premium</p>
+                    <p className="text-xs font-bold text-emerald-100"><T es="Código de Referido" en="Referral code" /></p>
+                    <p className="text-lg font-semibold tracking-tight">Comparte y gana Premium</p>
                   </div>
                 </div>
 
@@ -544,26 +545,26 @@ export default function ProfilePage() {
                   </div>
                 ) : referralCode ? (
                   <div className="space-y-3">
-                    <div className="flex items-center justify-between p-4 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20">
+                    <div className="flex items-center justify-between p-4 rounded-[var(--radius-card)] bg-white/10 border border-white/20">
                       <div>
-                        <p className="text-[10px] uppercase font-bold text-emerald-200 tracking-widest">Tu código</p>
-                        <p className="text-2xl font-heading font-black tracking-wider">{referralCode}</p>
+                        <p className="text-xs font-bold text-emerald-200"><T es="Tu código" en="Your code" /></p>
+                        <p className="text-2xl font-semibold">{referralCode}</p>
                       </div>
                       <Button
                         onClick={copyReferralCode}
-                        className="h-12 w-12 rounded-2xl bg-white/20 hover:bg-white/30 text-white border border-white/30 shrink-0"
+                        className="h-12 w-12 rounded-[var(--radius-card)] bg-white/20 hover:bg-white/30 text-white border border-white/30 shrink-0"
                         size="icon"
                       >
                         {copiedReferral ? <Check className="h-5 w-5" /> : <Copy className="h-5 w-5" />}
                       </Button>
                     </div>
                     <p className="text-xs text-emerald-100 text-center">
-                      🎁 Tus amigos obtienen <strong>3 días Premium</strong> al registrarse
+                      <T es="Tus amigos reciben 3 días de Pro al registrarse" en="Friends get 3 days of Pro when they sign up" />
                     </p>
                   </div>
                 ) : (
                   <div className="py-2 text-center">
-                    <p className="text-sm text-emerald-100/70">No se pudo cargar el código</p>
+                    <p className="text-sm text-emerald-100/70"><T es="No se pudo cargar el código" en="Couldn't load your code" /></p>
                     <Button 
                       variant="link" 
                       className="text-white hover:text-white underline"
@@ -580,13 +581,13 @@ export default function ProfilePage() {
 
         {/* Avatar Selector Dialog */}
         <Dialog open={showAvatarSelector} onOpenChange={setShowAvatarSelector}>
-          <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 custom-scrollbar">
+          <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto bg-surface border-line custom-scrollbar">
             <DialogHeader>
-              <DialogTitle className="text-2xl font-black text-slate-900 dark:text-slate-100 flex items-center gap-2">
+              <DialogTitle className="text-2xl font-semibold text-ink flex items-center gap-2">
                 <Camera className="h-6 w-6 text-emerald-500" />
                 {tr('prof_avatar') || 'Avatar de Perfil'}
               </DialogTitle>
-              <DialogDescription className="text-slate-500 dark:text-slate-400">
+              <DialogDescription className="text-subtle">
                 Elige un avatar predefinido o sube tu propia imagen.
               </DialogDescription>
             </DialogHeader>
@@ -628,15 +629,15 @@ export default function ProfilePage() {
         </Dialog>
 
         {/* Edit Profile Form */}
-        <Card className="border-slate-200 dark:border-slate-800 dark:bg-slate-900 shadow-xl overflow-hidden">
-          <CardHeader className="border-b border-slate-100 dark:border-slate-800/50">
+        <Card className="border-line dark:bg-slate-900 shadow-sm overflow-hidden">
+          <CardHeader className="border-b border-line">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600">
+              <div className="p-2.5 rounded-xl bg-sunk">
                 <User className="h-5 w-5 text-white" />
               </div>
               <div>
-                <CardTitle className="text-slate-900 dark:text-slate-100">{tr('prof_title') || 'Editar Perfil'}</CardTitle>
-                <CardDescription className="text-slate-500 dark:text-slate-400">
+                <CardTitle className="text-ink">{tr('prof_title') || 'Editar Perfil'}</CardTitle>
+                <CardDescription className="text-subtle">
                   {tr('profile_edit_subtitle') || 'Edita tu información personal'}
                 </CardDescription>
               </div>
@@ -646,7 +647,7 @@ export default function ProfilePage() {
             <form onSubmit={handleSubmit} className="space-y-8">
               {/* Name */}
               <div className="space-y-3">
-                <Label htmlFor="name" className="text-slate-700 dark:text-slate-300 font-bold text-sm flex items-center gap-2">
+                <Label htmlFor="name" className="text-ink-2 font-bold text-sm flex items-center gap-2">
                   <User className="h-4 w-4 text-emerald-500" />
                   {tr('nav_profile')}
                 </Label>
@@ -655,14 +656,14 @@ export default function ProfilePage() {
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   required
-                  className="h-12 rounded-xl border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 focus-visible:ring-emerald-500 dark:text-slate-200"
+                  className="h-12 rounded-xl border-line bg-surface focus-visible:ring-emerald-500 dark:text-slate-200"
                 />
               </div>
 
               {/* Age + Sex */}
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-3">
-                  <Label htmlFor="age" className="text-slate-700 dark:text-slate-300 font-bold text-sm flex items-center gap-2">
+                  <Label htmlFor="age" className="text-ink-2 font-bold text-sm flex items-center gap-2">
                     <Calendar className="h-4 w-4 text-emerald-500" />
                     {tr('auth_age')}
                   </Label>
@@ -674,11 +675,11 @@ export default function ProfilePage() {
                     value={formData.age}
                     onChange={(e) => setFormData({ ...formData, age: Number(e.target.value) })}
                     required
-                    className="h-12 rounded-xl border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 focus-visible:ring-emerald-500 dark:text-slate-200"
+                    className="h-12 rounded-xl border-line bg-surface focus-visible:ring-emerald-500 dark:text-slate-200"
                   />
                 </div>
                 <div className="space-y-3">
-                  <Label htmlFor="sex" className="text-slate-700 dark:text-slate-300 font-bold text-sm flex items-center gap-2">
+                  <Label htmlFor="sex" className="text-ink-2 font-bold text-sm flex items-center gap-2">
                     <Activity className="h-4 w-4 text-emerald-500" />
                     {tr('auth_sex')}
                   </Label>
@@ -686,7 +687,7 @@ export default function ProfilePage() {
                     id="sex"
                     value={formData.sex}
                     onChange={(e) => setFormData({ ...formData, sex: e.target.value as 'male' | 'female' })}
-                    className="flex h-12 w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-slate-200"
+                    className="flex h-12 w-full rounded-xl border border-line bg-surface px-4 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-slate-200"
                     required
                   >
                     <option value="male" className="dark:bg-slate-900">♂️ {tr('auth_male')}</option>
@@ -698,7 +699,7 @@ export default function ProfilePage() {
               {/* Weight + Height */}
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-3">
-                  <Label htmlFor="weight" className="text-slate-700 dark:text-slate-300 font-bold text-sm flex items-center gap-2">
+                  <Label htmlFor="weight" className="text-ink-2 font-bold text-sm flex items-center gap-2">
                     <Scale className="h-4 w-4 text-emerald-500" />
                     {tr('auth_weight')}
                   </Label>
@@ -711,11 +712,11 @@ export default function ProfilePage() {
                     value={formData.weight}
                     onChange={(e) => setFormData({ ...formData, weight: Number(e.target.value) })}
                     required
-                    className="h-12 rounded-xl border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 focus-visible:ring-emerald-500 dark:text-slate-200"
+                    className="h-12 rounded-xl border-line bg-surface focus-visible:ring-emerald-500 dark:text-slate-200"
                   />
                 </div>
                 <div className="space-y-3">
-                  <Label htmlFor="height" className="text-slate-700 dark:text-slate-300 font-bold text-sm flex items-center gap-2">
+                  <Label htmlFor="height" className="text-ink-2 font-bold text-sm flex items-center gap-2">
                     <Ruler className="h-4 w-4 text-emerald-500" />
                     {tr('auth_height')}
                   </Label>
@@ -727,14 +728,14 @@ export default function ProfilePage() {
                     value={formData.height}
                     onChange={(e) => setFormData({ ...formData, height: Number(e.target.value) })}
                     required
-                    className="h-12 rounded-xl border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 focus-visible:ring-emerald-500 dark:text-slate-200"
+                    className="h-12 rounded-xl border-line bg-surface focus-visible:ring-emerald-500 dark:text-slate-200"
                   />
                 </div>
               </div>
 
               {/* Activity Level */}
               <div className="space-y-4">
-                <Label htmlFor="activityLevel" className="text-slate-700 dark:text-slate-300 font-bold text-sm">
+                <Label htmlFor="activityLevel" className="text-ink-2 font-bold text-sm">
                   {tr('profile_activity')}
                 </Label>
                 <div className="grid gap-3">
@@ -763,8 +764,8 @@ export default function ProfilePage() {
                         }`}
                       />
                       <div className="flex-1">
-                        <span className="text-sm font-bold text-slate-900 dark:text-slate-100">{level.label}</span>
-                        <span className="text-xs text-slate-400 dark:text-slate-500 ml-2">(×{level.multiplier})</span>
+                        <span className="text-sm font-bold text-ink">{level.label}</span>
+                        <span className="text-xs text-subtle ml-2">(×{level.multiplier})</span>
                       </div>
                     </label>
                   ))}
@@ -773,8 +774,8 @@ export default function ProfilePage() {
 
               {/* Goal */}
               <div className="space-y-4">
-                <Label htmlFor="goal" className="text-slate-700 dark:text-slate-300 font-bold text-sm">
-                  {tr('common_confirm')}
+                <Label htmlFor="goal" className="text-ink-2 font-bold text-sm">
+                  <T es="Editar perfil" en="Edit profile" />
                 </Label>
                 <div className="grid md:grid-cols-3 gap-4">
                   {GOALS.map((goal) => (
@@ -795,8 +796,8 @@ export default function ProfilePage() {
                         className="sr-only"
                       />
                       <span className="text-3xl filter drop-shadow-sm">{goal.icon}</span>
-                      <span className="text-sm font-bold text-slate-900 dark:text-slate-100 text-center">{goal.label}</span>
-                      <span className="text-xs text-slate-400 dark:text-slate-500 font-medium">
+                      <span className="text-sm font-bold text-ink text-center">{goal.label}</span>
+                      <span className="text-xs text-subtle font-medium">
                         {goal.adj > 0 ? '+' : ''}{goal.adj} kcal
                       </span>
                     </label>
@@ -805,24 +806,24 @@ export default function ProfilePage() {
               </div>
 
               {/* Calculated Preview */}
-              <Card className="bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 shadow-inner">
+              <Card className="bg-canvas border-line shadow-inner">
                 <CardContent className="pt-6">
-                  <h4 className="text-sm font-black text-slate-700 dark:text-slate-300 mb-6 flex items-center justify-center gap-2 uppercase tracking-widest opacity-70">
+                  <h4 className="text-sm font-semibold text-ink-2 mb-6 flex items-center justify-center gap-2 opacity-70">
                     <Target className="h-4 w-4 text-emerald-600" />
                     {tr('dash_action_analytics') || 'Vista Previa'}
                   </h4>
                   <div className="grid grid-cols-3 gap-6 text-center">
                     <div className="space-y-1">
-                      <div className="text-2xl font-black text-emerald-600 dark:text-emerald-500">{bmr}</div>
-                      <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest px-2">BMR (kcal)</div>
+                      <div className="text-2xl font-semibold text-emerald-600 dark:text-emerald-500">{bmr}</div>
+                      <div className="text-xs font-bold text-subtle px-2">BMR (kcal)</div>
                     </div>
-                    <div className="space-y-1 border-x border-slate-200 dark:border-slate-800">
-                      <div className="text-2xl font-black text-teal-600 dark:text-teal-500">{tdee}</div>
-                      <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest px-2">TDEE (kcal)</div>
+                    <div className="space-y-1 border-x border-line">
+                      <div className="text-2xl font-semibold text-teal-600 dark:text-teal-500">{tdee}</div>
+                      <div className="text-xs font-bold text-subtle px-2">TDEE (kcal)</div>
                     </div>
                     <div className="space-y-1">
-                      <div className="text-2xl font-black text-emerald-700 dark:text-emerald-400">{calorieGoal}</div>
-                      <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest px-2">{tr('common_confirm')} (kcal)</div>
+                      <div className="text-2xl font-semibold text-emerald-700 dark:text-emerald-400">{calorieGoal}</div>
+                      <div className="text-xs font-bold text-subtle px-2"><T es="Meta" en="Goal" /> (kcal)</div>
                     </div>
                   </div>
                 </CardContent>
@@ -843,7 +844,7 @@ export default function ProfilePage() {
               <Button
                 type="submit"
                 disabled={isLoading}
-                className="w-full h-14 text-base font-bold bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow-xl shadow-emerald-500/20 border-0 transition-all active:scale-[0.98]"
+                className="w-full h-14 text-base font-bold hover: hover: text-white shadow-sm border-0 transition-all bg-brand"
               >
                 {isLoading ? (
                   <>
@@ -853,7 +854,7 @@ export default function ProfilePage() {
                 ) : (
                   <>
                     <Save className="h-5 w-5 mr-2" />
-                    {tr('common_confirm')}
+                    <T es="Editar perfil" en="Edit profile" />
                   </>
                 )}
               </Button>
@@ -891,12 +892,12 @@ export default function ProfilePage() {
 
       {/* Banner Selector Dialog */}
       <Dialog open={showBannerSelector} onOpenChange={setShowBannerSelector}>
-        <DialogContent className="sm:max-w-lg rounded-3xl max-h-[90vh] overflow-y-auto dark:bg-slate-900 dark:border-slate-800">
+        <DialogContent className="sm:max-w-lg rounded-[var(--radius-panel)] max-h-[90vh] overflow-y-auto dark:bg-slate-900 dark:border-slate-800">
           <DialogHeader>
-            <DialogTitle className="text-slate-900 dark:text-slate-100">
+            <DialogTitle className="text-ink">
               Personalizar Banner
             </DialogTitle>
-            <DialogDescription className="text-slate-500 dark:text-slate-400">
+            <DialogDescription className="text-subtle">
               Elige un fondo o sube tu propia imagen
             </DialogDescription>
           </DialogHeader>

@@ -90,7 +90,7 @@ export async function POST(request: NextRequest) {
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'free', ?, ?, ?, ?, ?)
     `, [
       userId, userData.email, passwordHash, userData.name, userData.age, userData.weight, userData.height,
-      userData.sex, userData.activityLevel, userData.goal, userData.calorieTarget, userData.tdee, userData.bmr,
+      userData.sex, userData.activityLevel, userData.goal, Math.round(userData.calorieTarget), Math.round(userData.tdee), Math.round(userData.bmr),
       referralCode, referredBy
     ]);
 
@@ -125,7 +125,7 @@ export async function POST(request: NextRequest) {
     return response;
   } catch (error: any) {
     console.error('Register error:', error);
-    return NextResponse.json({ error: 'Error al registrar usuario: ' + error.message }, { status: 500 });
+    return NextResponse.json({ error: 'No se pudo crear la cuenta. Inténtalo de nuevo.' }, { status: 500 });
   }
 }
 

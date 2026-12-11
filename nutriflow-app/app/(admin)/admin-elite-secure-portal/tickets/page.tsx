@@ -40,7 +40,7 @@ export default function AdminTickets() {
     <div className="space-y-8">
       <header className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <h2 className="text-4xl font-black tracking-tighter text-white">Elite Support Center</h2>
+          <h2 className="text-4xl font-semibold tracking-tight text-white">Elite Support Center</h2>
           <p className="text-slate-400 font-medium">Manage and resolve user issues.</p>
         </div>
         <div className="flex items-center gap-4">
@@ -50,13 +50,13 @@ export default function AdminTickets() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by subject or email..." 
-              className="pl-11 rounded-2xl bg-slate-900 border-slate-800 w-64 h-12" 
+              className="pl-11 rounded-[var(--radius-card)] bg-slate-900 border-slate-800 w-64 h-12" 
             />
           </div>
           <select 
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
-            className="rounded-2xl bg-slate-900 border-slate-800 text-slate-300 text-sm h-12 px-4 focus:ring-2 ring-indigo-500 outline-none"
+            className="rounded-[var(--radius-card)] bg-slate-900 border-slate-800 text-slate-300 text-sm h-12 px-4 focus:ring-2 ring-indigo-500 outline-none"
           >
             <option value="all">All Tickets</option>
             <option value="open">Open Only</option>
@@ -77,9 +77,9 @@ export default function AdminTickets() {
             ))}
           </AnimatePresence>
           {filteredTickets.length === 0 && (
-            <div className="p-20 text-center bg-slate-900/30 rounded-[3rem] border border-dashed border-slate-800">
+            <div className="p-20 text-center bg-slate-900/30 rounded-[var(--radius-panel)] border border-dashed border-slate-800">
               <div className="w-20 h-20 rounded-full bg-slate-800/50 flex items-center justify-center mx-auto mb-6 text-3xl">📭</div>
-              <p className="text-slate-400 font-bold uppercase tracking-widest text-xs">No tickets found</p>
+              <p className="text-slate-400 font-bold text-xs">No tickets found</p>
             </div>
           )}
         </div>
@@ -117,7 +117,7 @@ function TicketCard({ ticket, onUpdate }: { ticket: any, onUpdate: () => void })
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.95 }}
-      className="bg-slate-900/50 border border-slate-800 rounded-[2.5rem] p-8 group hover:border-slate-700 transition-all"
+      className="bg-slate-900/50 border border-slate-800 rounded-[var(--radius-panel)] p-8 group hover:border-slate-700 transition-all"
     >
       <div className="flex flex-col md:flex-row gap-8">
         <div className="flex-1 space-y-6">
@@ -127,15 +127,15 @@ function TicketCard({ ticket, onUpdate }: { ticket: any, onUpdate: () => void })
              }`}>
                {ticket.status}
              </div>
-             <div className="flex items-center gap-2 text-slate-500 text-[10px] font-bold uppercase tracking-widest">
+             <div className="flex items-center gap-2 text-slate-500 text-xs font-bold">
                <Clock className="h-3 w-3" />
                {new Date(ticket.created_at).toLocaleString()}
              </div>
           </div>
           
           <div>
-            <h3 className="text-2xl font-black text-white tracking-tight mb-2">{ticket.subject}</h3>
-            <p className="text-slate-400 leading-relaxed bg-slate-950/50 p-6 rounded-2xl border border-slate-800/50">{ticket.message}</p>
+            <h3 className="text-2xl font-semibold text-white tracking-tight mb-2">{ticket.subject}</h3>
+            <p className="text-slate-400 leading-relaxed bg-slate-950/50 p-6 rounded-[var(--radius-card)] border border-slate-800/50">{ticket.message}</p>
           </div>
 
           <div className="flex flex-wrap gap-6 pt-4">
@@ -144,7 +144,7 @@ function TicketCard({ ticket, onUpdate }: { ticket: any, onUpdate: () => void })
                 <User className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">User</p>
+                <p className="text-xs font-semibold text-slate-500">User</p>
                 <p className="text-sm font-bold text-slate-200">{ticket.user_name}</p>
               </div>
             </div>
@@ -153,7 +153,7 @@ function TicketCard({ ticket, onUpdate }: { ticket: any, onUpdate: () => void })
                 <Mail className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Email</p>
+                <p className="text-xs font-semibold text-slate-500">Email</p>
                 <p className="text-sm font-bold text-slate-200">{ticket.user_email}</p>
               </div>
             </div>
@@ -162,14 +162,14 @@ function TicketCard({ ticket, onUpdate }: { ticket: any, onUpdate: () => void })
 
         <div className="md:w-64 flex flex-col gap-3 justify-center">
            <a href={`mailto:${ticket.user_email}?subject=Re: ${ticket.subject}&body=Hola ${ticket.user_name},%0D%0A%0D%0AEn respuesta a tu mensaje:%0D%0A> ${ticket.message}%0D%0A%0D%0A`} className="w-full">
-             <Button className="w-full h-14 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black uppercase tracking-widest text-[10px]">
+             <Button className="w-full h-14 rounded-[var(--radius-card)] bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs">
                Reply via Email <ArrowRight className="ml-2 h-3 w-3" />
              </Button>
            </a>
            {ticket.status !== 'closed' && (
              <Button 
                variant="outline" 
-               className="h-14 rounded-2xl border-slate-800 hover:bg-slate-800 text-slate-400 hover:text-white font-black uppercase tracking-widest text-[10px]"
+               className="h-14 rounded-[var(--radius-card)] border-slate-800 hover:bg-slate-800 text-slate-400 hover:text-white font-semibold text-xs"
                onClick={() => updateStatus('closed')}
                disabled={isUpdating}
              >
@@ -179,7 +179,7 @@ function TicketCard({ ticket, onUpdate }: { ticket: any, onUpdate: () => void })
            {ticket.status === 'closed' && (
              <Button 
                variant="outline" 
-               className="h-14 rounded-2xl border-slate-800 hover:bg-slate-800 text-slate-400 hover:text-white font-black uppercase tracking-widest text-[10px]"
+               className="h-14 rounded-[var(--radius-card)] border-slate-800 hover:bg-slate-800 text-slate-400 hover:text-white font-semibold text-xs"
                onClick={() => updateStatus('open')}
                disabled={isUpdating}
              >

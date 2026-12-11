@@ -279,22 +279,22 @@ export default function ChatPage() {
 
   return (
     <>
-          <div className="flex flex-col md:flex-row h-[calc(100vh-80px)] gap-4 transition-colors duration-300">
+          <div className="flex flex-col md:flex-row h-[calc(100dvh-11rem)] min-h-[520px] gap-4 transition-colors duration-300">
         {/* Sidebar - hidden on mobile by default */}
         {showSidebar && (
-          <Card className="w-full md:w-72 flex-shrink-0 flex flex-col border-slate-200 dark:border-slate-800 shadow-md dark:bg-slate-900 max-h-[40vh] md:max-h-full">
+          <Card className="w-full md:w-72 flex-shrink-0 flex flex-col border-line shadow-md dark:bg-slate-900 max-h-[40vh] md:max-h-full">
             <CardHeader className="pb-3 pt-4 px-3">
               <div className="flex items-center justify-between">
-                <CardTitle className="text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">{tr('chat_conversations') || (lang === 'en' ? 'History' : 'Historial')}</CardTitle>
+                <CardTitle className="text-xs font-semibold text-subtle">{tr('chat_conversations') || (lang === 'en' ? 'History' : 'Historial')}</CardTitle>
                 <div className="flex gap-1">
-                  <Button size="sm" variant="ghost" className="h-7 w-7 p-0 dark:text-slate-400 hover:bg-purple-50 dark:hover:bg-purple-900/30" onClick={startNewConversation}><Plus className="h-4 w-4" /></Button>
+                  <Button size="sm" variant="ghost" className="h-7 w-7 p-0 dark:text-slate-400 hover:bg-brand-soft" onClick={startNewConversation}><Plus className="h-4 w-4" /></Button>
                   <Button size="sm" variant="ghost" className="h-7 w-7 p-0 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800" onClick={() => setShowSidebar(false)}><PanelLeftClose className="h-4 w-4" /></Button>
                 </div>
               </div>
             </CardHeader>
             <CardContent className="flex-1 overflow-y-auto px-2 pb-3 custom-scrollbar">
               {conversations.length === 0 ? (
-                <p className="text-xs text-slate-400 dark:text-slate-500 text-center py-8">{tr('dash_no_weekly_data')}</p>
+                <p className="text-xs text-subtle text-center py-8">{tr('dash_no_weekly_data')}</p>
               ) : (
                 <div className="space-y-1">
                   {conversations
@@ -302,10 +302,10 @@ export default function ChatPage() {
                     .map((conv, i) => (
                     <div
                       key={`conv-${i}-${conv.id}`}
-                      className={`group flex items-start gap-2 p-3 rounded-xl cursor-pointer transition-all relative ${activeConversationId === conv.id ? 'bg-purple-100 dark:bg-purple-900/30 border border-purple-200 dark:border-purple-800' : 'hover:bg-slate-50 dark:hover:bg-slate-800/50 border border-transparent'}`}
+                      className={`group flex items-start gap-2 p-3 rounded-xl cursor-pointer transition-all relative ${activeConversationId === conv.id ? 'bg-brand-soft border border-line dark:border-brand' : 'hover:bg-slate-50 dark:hover:bg-slate-800/50 border border-transparent'}`}
                       onClick={() => loadConversation(conv.id)}
                     >
-                      <MessageCircle className={`h-4 w-4 mt-0.5 flex-shrink-0 ${activeConversationId === conv.id ? 'text-purple-600' : 'text-slate-400'}`} />
+                      <MessageCircle className={`h-4 w-4 mt-0.5 flex-shrink-0 ${activeConversationId === conv.id ? 'text-brand' : 'text-slate-400'}`} />
                       <div className="flex-1 min-w-0">
                         {editingConvId === conv.id ? (
                           <div onClick={(e) => e.stopPropagation()}>
@@ -315,24 +315,24 @@ export default function ChatPage() {
                               onKeyDown={(e) => { if (e.key === 'Enter') saveRename(); if (e.key === 'Escape') setEditingConvId(null); }}
                               onBlur={saveRename}
                               autoFocus
-                              className="w-full text-xs font-semibold bg-white dark:bg-slate-800 border border-purple-300 dark:border-purple-800 rounded px-1.5 py-0.5 focus:outline-none focus:ring-1 focus:ring-purple-500 dark:text-slate-100"
+                              className="w-full text-xs font-semibold bg-white dark:bg-slate-800 border border-line dark:border-brand rounded px-1.5 py-0.5 focus:outline-none focus:ring-1 focus:ring-brand dark:text-slate-100"
                             />
                           </div>
                         ) : (
                           <>
-                            <p className="text-xs font-semibold text-slate-700 dark:text-slate-200 truncate">{conv.title || conv.lastMessage || tr('common_confirm')}</p>
-                            <p className="text-[10px] text-slate-400 dark:text-slate-500 mt-0.5">{formatTimeAgo(conv.updatedAt)}{conv.messageCount ? ` · ${conv.messageCount} msgs` : ''}</p>
+                            <p className="text-xs font-semibold text-ink-2 truncate">{conv.title || conv.lastMessage || (lang === 'es' ? 'Conversación' : 'Conversation')}</p>
+                            <p className="text-xs text-subtle mt-0.5">{formatTimeAgo(conv.updatedAt)}{conv.messageCount ? ` · ${conv.messageCount} msgs` : ''}</p>
                           </>
                         )}
                       </div>
                       <div className="relative flex-shrink-0">
                         <button type="button" onClick={(e) => { e.stopPropagation(); e.preventDefault(); setMenuOpenId((menuOpenId === conv.id && conv.id) ? null : conv.id); }} className="opacity-0 group-hover:opacity-100 p-1 hover:bg-slate-200 dark:hover:bg-slate-700 rounded transition-all">
-                          <MoreHorizontal className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" />
+                          <MoreHorizontal className="h-3.5 w-3.5 text-subtle" />
                         </button>
                         {menuOpenId === conv.id && (
-                          <div data-menu="conv-menu" className="absolute right-0 top-7 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg py-1 w-36 z-50">
-                            <button onClick={(e) => { e.stopPropagation(); startRename(conv); }} className="w-full text-left px-3 py-1.5 text-xs hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-2 dark:text-slate-300">✏️ {tr('common_confirm')}</button>
-                            <button onClick={(e) => { e.stopPropagation(); deleteConversation(conv.id); }} className="w-full text-left px-3 py-1.5 text-xs hover:bg-red-50 dark:hover:bg-red-950/30 text-red-600 flex items-center gap-2">🗑️ {tr('common_delete')}</button>
+                          <div data-menu="conv-menu" className="absolute right-0 top-7 bg-white dark:bg-slate-800 border border-line rounded-lg shadow-sm py-1 w-36 z-50">
+                            <button onClick={(e) => { e.stopPropagation(); startRename(conv); }} className="w-full text-left px-3 py-1.5 text-xs hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-2 dark:text-slate-300">{lang === 'es' ? 'Renombrar' : 'Rename'}</button>
+                            <button onClick={(e) => { e.stopPropagation(); deleteConversation(conv.id); }} className="w-full text-left px-3 py-1.5 text-xs hover:bg-red-50 dark:hover:bg-red-950/30 text-red-600 flex items-center gap-2">{tr('common_delete')}</button>
                           </div>
                         )}
                       </div>
@@ -354,17 +354,15 @@ export default function ChatPage() {
           <div className="max-w-4xl mx-auto w-full space-y-4 pb-24">
             <div className="flex justify-between items-center">
               <div>
-                <h1 className="text-2xl sm:text-4xl md:text-6xl font-black text-slate-900 dark:text-slate-100 tracking-tighter leading-none flex items-center gap-2 sm:gap-4">
-                  <Sparkles className="h-6 w-6 sm:h-10 sm:w-10 text-purple-600 dark:text-purple-500 drop-shadow-[0_0_10px_rgba(147,51,234,0.3)]" /> NutriFlow IA
-                </h1>
-                <p className="text-sm sm:text-lg text-slate-500 dark:text-slate-400 font-medium mt-1">{tr('chat_welcome_subtitle')}</p>
+                <h1 className="text-3xl font-semibold tracking-tight">{tr('nav_chat')}</h1>
+                <p className="text-sm sm:text-lg text-subtle font-medium mt-1">{tr('chat_welcome_subtitle')}</p>
               </div>
               <div className="text-right flex-shrink-0">
                 {!isPremium && chatLimit && (
-                  <><div className="text-2xl md:text-4xl font-heading font-extrabold tracking-tight text-purple-600 dark:text-purple-500 leading-none">{chatLimit.remaining} <span className="text-xs md:text-lg text-purple-600/50 dark:text-purple-500/50 font-bold">/ {chatLimit.limit}</span></div><div className="text-[10px] md:text-xs text-slate-400 dark:text-slate-500 font-bold uppercase tracking-tighter">{tr('chat_limit_title')}</div></>
+                  <><div className="tabular text-2xl font-semibold leading-none">{chatLimit.remaining} <span className="text-xs md:text-lg text-subtle font-bold">/ {chatLimit.limit}</span></div><div className="text-xs md:text-xs text-subtle font-bold tracking-tight">{tr('chat_limit_title')}</div></>
                 )}
                 {isPremium && (
-                  <><div className="text-2xl md:text-4xl font-heading font-extrabold tracking-tight text-emerald-600 dark:text-emerald-500 leading-none">∞</div><div className="text-[10px] md:text-xs text-slate-400 dark:text-slate-500 font-bold uppercase tracking-tighter">{tr('chat_limit_unlimited')}</div></>
+                  <><div className="text-2xl font-semibold leading-none text-brand">∞</div><div className="text-xs md:text-xs text-subtle font-bold tracking-tight">{tr('chat_limit_unlimited')}</div></>
                 )}
               </div>
             </div>
@@ -390,9 +388,9 @@ export default function ChatPage() {
               </Card>
             )}
 
-            <Card className="card-nutriflow shadow-2xl border-purple-100/50 dark:border-purple-900/10 dark:bg-slate-900/80 backdrop-blur-3xl min-h-[500px] flex flex-col overflow-hidden">
-              <CardHeader className="border-b border-slate-100 dark:border-slate-800/50 bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm">
-                <CardTitle className="flex items-center gap-3 text-xl font-black text-slate-900 dark:text-slate-100"><Bot className="h-6 w-6 text-purple-600 dark:text-purple-500" />{activeConversationId ? (conversations.find(c => c.id === activeConversationId)?.title || tr('common_confirm')) : (tr('chat_asistant_name') || 'NutriFlow IA')}</CardTitle>
+            <Card className="card-nutriflow shadow-sm border-line dark:border-brand dark:bg-slate-900/80 min-h-[500px] flex flex-col overflow-hidden">
+              <CardHeader className="border-b border-line bg-surface">
+                <CardTitle className="flex items-center gap-3 text-xl font-semibold text-ink"><Bot className="h-6 w-6 text-brand" />{activeConversationId ? (conversations.find(c => c.id === activeConversationId)?.title || (lang === 'es' ? 'Conversación' : 'Conversation')) : (lang === 'es' ? 'Nueva conversación' : 'New conversation')}</CardTitle>
                 <CardDescription className="dark:text-slate-400 font-medium">{tr('chat_welcome_subtitle')}</CardDescription>
               </CardHeader>
               <CardContent className="flex-1 p-0">
@@ -400,15 +398,15 @@ export default function ChatPage() {
                   {messages.length === 0 ? (
                     <div className="flex flex-col items-center justify-center py-12 space-y-6">
                       <div className="text-center space-y-3">
-                        <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 shadow-lg shadow-purple-200 dark:shadow-purple-900/40"><Sparkles className="h-10 w-10 text-white" /></div>
-                        <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100">{tr('chat_welcome_title')} 🤖</h3>
-                        <p className="text-sm text-slate-500 dark:text-slate-400 max-w-md">{tr('chat_welcome_subtitle')}</p>
+                        
+                        <h3 className="text-xl font-bold text-ink">{tr('chat_welcome_title')}</h3>
+                        <p className="text-sm text-subtle max-w-md">{tr('chat_welcome_subtitle')}</p>
                       </div>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-2 w-full max-w-2xl px-4">
                         {SUGGESTED_QUESTIONS.map((sq) => (
-                          <button key={sq.question} onClick={() => sendMessage(sq.question)} disabled={isLoading} className="flex items-center gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 hover:bg-purple-50 dark:hover:bg-purple-900/20 hover:border-purple-200 dark:hover:border-purple-800 transition-all text-left disabled:opacity-50 disabled:cursor-not-allowed">
+                          <button key={sq.question} onClick={() => sendMessage(sq.question)} disabled={isLoading} className="flex items-center gap-3 p-3 rounded-xl border border-line bg-white dark:bg-slate-800 hover:bg-brand-soft hover:border-line dark:hover:border-brand transition-all text-left disabled:opacity-50 disabled:cursor-not-allowed">
                             <span className="text-xl">{sq.icon}</span>
-                            <span className="text-xs font-medium text-slate-700 dark:text-slate-300 leading-tight">{sq.question}</span>
+                            <span className="text-xs font-medium text-ink-2 leading-tight">{sq.question}</span>
                           </button>
                         ))}
                       </div>
@@ -416,10 +414,10 @@ export default function ChatPage() {
                   ) : (
                     messages.map((message) => (
                       <div key={message.id || `${message.role}-${message.timestamp.getTime()}`} className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                        <div className={`max-w-[85%] rounded-2xl px-4 py-3 ${message.role === 'user' ? 'bg-gradient-to-r from-purple-600 to-purple-700 text-white shadow-md' : 'bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-100 dark:border-slate-700'}`}>
+                        <div className={`max-w-[85%] rounded-2xl px-4 py-3 ${message.role === 'user' ? 'bg-brand text-white shadow-md' : 'bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-100 dark:border-slate-700'}`}>
                           <div className="flex items-start gap-2">
                             {message.role === 'assistant' && (
-                              <div className="flex-shrink-0 mt-0.5"><div className="w-6 h-6 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center"><Bot className="h-3 w-3 text-white" /></div></div>
+                              <div className="flex-shrink-0 mt-0.5"><div className="w-6 h-6 rounded-full flex items-center justify-center bg-sunk"><Bot className="h-3 w-3 text-white" /></div></div>
                             )}
                             <div className="flex-1 min-w-0">
                               {message.role === 'user' ? (
@@ -432,7 +430,7 @@ export default function ChatPage() {
                               <div className={`text-[9px] mt-1.5 ${message.role === 'user' ? 'text-purple-200' : 'text-slate-400 dark:text-slate-500'}`}>{message.timestamp.toLocaleTimeString(lang === 'en' ? 'en-US' : 'es-ES', { hour: '2-digit', minute: '2-digit' })}</div>
                             </div>
                             {message.role === 'user' && (
-                              <div className="flex-shrink-0 mt-0.5"><div className="w-6 h-6 rounded-full bg-purple-200 dark:bg-purple-900 flex items-center justify-center"><User className="h-3 w-3 text-purple-700 dark:text-purple-300" /></div></div>
+                              <div className="flex-shrink-0 mt-0.5"><div className="w-6 h-6 rounded-full bg-purple-200 flex items-center justify-center"><User className="h-3 w-3 text-brand" /></div></div>
                             )}
                           </div>
                         </div>
@@ -441,35 +439,35 @@ export default function ChatPage() {
                   )}
                   {isLoading && (
                     <div className="flex justify-start">
-                      <div className="bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-2xl px-4 py-3 flex items-center gap-2">
-                        <div className="w-6 h-6 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center"><Bot className="h-3 w-3 text-white" /></div>
-                        <div className="flex gap-1 ml-1"><div className="w-2 h-2 bg-slate-400 rounded-full animate-bounce" /><div className="w-2 h-2 bg-slate-400 rounded-full animate-bounce [animation-delay:0.15s]" /><div className="w-2 h-2 bg-slate-400 rounded-full animate-bounce [animation-delay:0.3s]" /></div>
+                      <div className="bg-sunk border border-line rounded-[var(--radius-card)] px-4 py-3 flex items-center gap-2">
+                        <div className="w-6 h-6 rounded-full flex items-center justify-center bg-sunk"><Bot className="h-3 w-3 text-white" /></div>
+                        <div className="flex gap-1 ml-1"><div className="w-2 h-2 bg-slate-400 rounded-full" /><div className="w-2 h-2 bg-slate-400 rounded-full [animation-delay:0.15s]" /><div className="w-2 h-2 bg-slate-400 rounded-full [animation-delay:0.3s]" /></div>
                       </div>
                     </div>
                   )}
                   <div ref={messagesEndRef} className="h-4" />
                 </div>
 
-                <div className="border-t border-slate-100 dark:border-slate-800/50 p-4 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl rounded-b-xl">
+                <div className="border-t border-line p-4 bg-surface rounded-b-xl">
                   <form onSubmit={(e) => { e.preventDefault(); sendMessage(); }} className="flex gap-3">
                     <Input 
                       value={input} 
                       onChange={(e) => setInput(e.target.value)} 
                       placeholder={!isPremium && chatLimit?.remaining === 0 ? tr('chat_limit_warning') : tr('chat_input_placeholder')} 
                       disabled={isLoading || (!isPremium && chatLimit?.remaining === 0)} 
-                      className="flex-1 h-14 text-base rounded-2xl border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-inner focus:ring-2 focus:ring-purple-500/50 hover:border-purple-200 dark:hover:border-purple-800 transition-all dark:text-slate-100 disabled:bg-slate-50 dark:disabled:bg-slate-900/50 disabled:text-slate-400" 
+                      className="flex-1 h-14 text-base rounded-[var(--radius-card)] border-line bg-white dark:bg-slate-800 shadow-inner focus:ring-2 focus:ring-brand/50 hover:border-line dark:hover:border-brand transition-all dark:text-slate-100 disabled:bg-slate-50 dark:disabled:bg-slate-900/50 disabled:text-slate-400" 
                     />
                     <Button 
                       type="submit" 
                       disabled={isLoading || !input.trim() || (!isPremium && chatLimit?.remaining === 0)} 
-                      className="h-14 w-14 p-0 bg-gradient-to-br from-purple-600 to-purple-800 hover:scale-105 active:scale-95 text-white rounded-2xl shadow-lg shadow-purple-500/20 disabled:from-slate-300 disabled:to-slate-400 disabled:shadow-none transition-all flex items-center justify-center"
+                      className="h-14 w-14 p-0 text-white rounded-[var(--radius-card)] shadow-sm disabled: disabled: disabled:shadow-none transition-all flex items-center justify-center bg-brand"
                     >
                       {isLoading ? <Loader2 className="h-6 w-6 animate-spin" /> : <Send className="h-6 w-6" />}
                     </Button>
                   </form>
                   <div className="flex items-center justify-between mt-3 px-1">
-                    <p className="text-[10px] font-black uppercase tracking-tighter text-slate-400 dark:text-slate-500 flex items-center gap-1.5 opacity-70"><Lightbulb className="h-3 w-3" /> {tr('chat_asistant_name') || 'NutriFlow AI'} {tr('common_error')}.</p>
-                    {chatLimit && chatLimit.limit < 9999 && (<div className="flex items-center gap-1 text-[10px] font-black uppercase tracking-tighter text-slate-400 dark:text-slate-500"><Clock className="h-3 w-3" />{chatLimit.remaining} {tr('chat_limit_title')}</div>)}
+                    <p className="text-xs font-semibold tracking-tight text-subtle flex items-center gap-1.5 opacity-70">{lang === 'es' ? 'El coach puede equivocarse; no sustituye a un profesional de salud.' : 'The coach can make mistakes and is not a substitute for a health professional.'}</p>
+                    {chatLimit && chatLimit.limit < 9999 && (<div className="flex items-center gap-1 text-xs font-semibold tracking-tight text-subtle"><Clock className="h-3 w-3" />{chatLimit.remaining} {tr('chat_limit_title')}</div>)}
                   </div>
                 </div>
               </CardContent>

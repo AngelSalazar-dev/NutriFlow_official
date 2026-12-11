@@ -51,7 +51,7 @@ export async function POST(request: NextRequest) {
       await query(
         `UPDATE subscriptions SET tier = ?, status = 'active', 
          current_period_start = NOW(), current_period_end = ?,
-         stripe_subscription_id = ?, cancel_at_period_end = 0, updated_at = NOW()
+         stripe_subscription_id = ?, cancel_at_period_end = FALSE, updated_at = NOW()
          WHERE user_id = ?`,
         [planId, subscriptionEnd, orderId, user._id]
       );

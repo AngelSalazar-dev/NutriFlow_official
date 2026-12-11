@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   // Security & Performance
   poweredByHeader: false,
   compress: true,
+  output: 'standalone', // Needed for the Docker container build
   reactStrictMode: false, // Disabled: breaks PayPal SDK injection via double-mount in dev
 
   // Turbopack configuration

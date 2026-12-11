@@ -1,4 +1,6 @@
 'use client';
+import { AuthShell } from '../AuthShell';
+import { T } from '@/components/ui/T';
 
 import * as React from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -94,18 +96,18 @@ function ResetPasswordForm() {
 
   if (success) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-emerald-50 via-stone-50 to-teal-50 px-4 py-8">
-        <Card className="w-full max-w-md shadow-2xl border-emerald-200/50">
+      <AuthShell>
+        <Card className="w-full border-0 bg-transparent p-0 shadow-none">
           <CardHeader className="space-y-3">
             <div className="flex justify-center mb-2">
-              <div className="p-3 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600">
+              <div className="p-3 rounded-full bg-sunk">
                 <CheckCircle className="h-10 w-10 text-white" />
               </div>
             </div>
-            <CardTitle className="text-2xl text-center bg-gradient-to-r from-emerald-800 to-emerald-600 bg-clip-text text-transparent">
+            <CardTitle className="text-2xl text-center">
               ¡Contraseña restablecida!
             </CardTitle>
-            <CardDescription className="text-center text-stone-600">
+            <CardDescription className="text-subtle">
               Tu contraseña ha sido actualizada exitosamente
             </CardDescription>
           </CardHeader>
@@ -121,25 +123,25 @@ function ResetPasswordForm() {
           <CardFooter>
             <Button 
               onClick={() => router.push('/login')}
-              className="w-full bg-gradient-to-r from-emerald-700 to-emerald-600 hover:from-emerald-800 hover:to-emerald-700 transition-all"
+              className="w-full hover:from-emerald-800 hover:to-emerald-700 transition-all"
             >
               Ir al login
             </Button>
           </CardFooter>
         </Card>
-      </div>
+        </AuthShell>
     );
   }
 
   if (!token) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-emerald-50 via-stone-50 to-teal-50 px-4 py-8">
-        <Card className="w-full max-w-md shadow-2xl border-emerald-200/50">
+      <AuthShell>
+        <Card className="w-full border-0 bg-transparent p-0 shadow-none">
           <CardHeader className="space-y-3">
-            <CardTitle className="text-2xl text-center text-red-600">
+            <CardTitle className="text-2xl text-red-600">
               Token inválido
             </CardTitle>
-            <CardDescription className="text-center text-stone-600">
+            <CardDescription className="text-subtle">
               El enlace de restablecimiento no es válido o ha expirado
             </CardDescription>
           </CardHeader>
@@ -147,29 +149,29 @@ function ResetPasswordForm() {
           <CardFooter>
             <Button 
               onClick={() => router.push('/forgot-password')}
-              className="w-full bg-gradient-to-r from-emerald-700 to-emerald-600 hover:from-emerald-800 hover:to-emerald-700 transition-all"
+              className="w-full hover:from-emerald-800 hover:to-emerald-700 transition-all"
             >
               Solicitar nuevo enlace
             </Button>
           </CardFooter>
         </Card>
-      </div>
+        </AuthShell>
     );
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-emerald-50 via-stone-50 to-teal-50 px-4 py-8">
-      <Card className="w-full max-w-md shadow-2xl border-emerald-200/50">
+    <AuthShell>
+      <Card className="w-full border-0 bg-transparent p-0 shadow-none">
         <CardHeader className="space-y-3">
           <div className="flex justify-center mb-2">
-            <div className="p-3 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600">
+            <div className="p-3 rounded-full bg-sunk">
               <Lock className="h-10 w-10 text-white" />
             </div>
           </div>
-          <CardTitle className="text-2xl text-center bg-gradient-to-r from-emerald-800 to-emerald-600 bg-clip-text text-transparent">
+          <CardTitle className="text-2xl text-center">
             Nueva contraseña
           </CardTitle>
-          <CardDescription className="text-center text-stone-600">
+          <CardDescription className="text-subtle">
             Ingresa tu nueva contraseña
           </CardDescription>
         </CardHeader>
@@ -183,7 +185,7 @@ function ResetPasswordForm() {
             )}
             
             <div className="space-y-2">
-              <Label htmlFor="password">Contraseña</Label>
+              <Label htmlFor="password"><T es="Contraseña" en="Password" /></Label>
               <div className="relative">
                 <Input
                   id="password"
@@ -199,7 +201,7 @@ function ResetPasswordForm() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-emerald-600 transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-subtle hover:text-emerald-600 transition-colors"
                   disabled={isLoading}
                   tabIndex={-1}
                 >
@@ -221,7 +223,7 @@ function ResetPasswordForm() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="confirmPassword">Confirmar contraseña</Label>
+              <Label htmlFor="confirmPassword"><T es="Confirmar contraseña" en="Confirm password" /></Label>
               <div className="relative">
                 <Input
                   id="confirmPassword"
@@ -237,7 +239,7 @@ function ResetPasswordForm() {
                 <button
                   type="button"
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-emerald-600 transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-subtle hover:text-emerald-600 transition-colors"
                   disabled={isLoading}
                   tabIndex={-1}
                 >
@@ -245,7 +247,7 @@ function ResetPasswordForm() {
                 </button>
               </div>
               {confirmPassword && password !== confirmPassword && (
-                <p className="text-xs text-red-600">⚠️ Las contraseñas no coinciden</p>
+                <p className="text-xs text-red-600"><T es="⚠️ Las contraseñas no coinciden" en="Passwords don't match" /></p>
               )}
               {confirmPassword && password === confirmPassword && (
                 <p className="text-xs text-emerald-600 flex items-center gap-1">
@@ -258,7 +260,7 @@ function ResetPasswordForm() {
           <CardFooter>
             <Button 
               type="submit" 
-              className="w-full bg-gradient-to-r from-emerald-700 to-emerald-600 hover:from-emerald-800 hover:to-emerald-700 transition-all" 
+              className="w-full hover:from-emerald-800 hover:to-emerald-700 transition-all" 
               disabled={isLoading || validationErrors.length > 0 || password !== confirmPassword}
             >
               {isLoading ? (
@@ -273,14 +275,14 @@ function ResetPasswordForm() {
           </CardFooter>
         </form>
       </Card>
-    </div>
+      </AuthShell>
   );
 }
 
 export default function ResetPasswordPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-emerald-50 via-stone-50 to-teal-50 px-4">
+      <div className="min-h-screen flex items-center justify-center bg-canvas px-4">
         <div className="w-full max-w-md text-center">
           <Loader2 className="h-8 w-8 animate-spin mx-auto" />
         </div>

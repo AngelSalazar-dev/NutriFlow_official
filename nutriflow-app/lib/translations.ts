@@ -177,6 +177,64 @@ type Translations = {
   sub_upgrade_premium: string;
   sub_get_pro: string;
   sub_feature_chat_limit: string;
+  lp_nav_product: string;
+  lp_nav_coach: string;
+  lp_nav_pricing: string;
+  lp_sign_in: string;
+  lp_sign_up: string;
+  lp_open_app: string;
+  lp_hero_title: string;
+  lp_hero_lead: string;
+  lp_cta_start: string;
+  lp_cta_how: string;
+  lp_card_today: string;
+  lp_card_goal: string;
+  lp_card_coach: string;
+  lp_card_example: string;
+  lp_f1_title: string;
+  lp_f1_body: string;
+  lp_f2_title: string;
+  lp_f2_body: string;
+  lp_f3_title: string;
+  lp_f3_body: string;
+  lp_f4_title: string;
+  lp_f4_body: string;
+  lp_how_kicker: string;
+  lp_how_title: string;
+  lp_how_1_t: string;
+  lp_how_1_b: string;
+  lp_how_2_t: string;
+  lp_how_2_b: string;
+  lp_how_3_t: string;
+  lp_how_3_b: string;
+  lp_pricing_title: string;
+  lp_final_title: string;
+  lp_footer_rights: string;
+  lp_menu: string;
+  lp_per_month: string;
+  shell_account: string;
+  quota_plan_basic: string;
+  quota_plan_pro: string;
+  quota_plan_max: string;
+  quota_coach_messages: string;
+  quota_resets_in: string;
+  quota_unlimited: string;
+  quota_upgrade: string;
+  tab_today: string;
+  tab_meals: string;
+  tab_coach: string;
+  tab_progress: string;
+  tab_account: string;
+  shell_open_menu: string;
+  shell_close_menu: string;
+  shell_account_menu: string;
+  sub_feature_food_tracking: string;
+  sub_feature_exercise_tracking: string;
+  sub_feature_progress_history: string;
+  sub_feature_photo_logging: string;
+  sub_feature_streaks: string;
+  sub_most_popular: string;
+  sub_billing_note: string;
   sub_feature_chat_unlimited: string;
   sub_feature_expert_articles: string;
   sub_feature_all_premium: string;
@@ -415,14 +473,73 @@ type Translations = {
 
 const t: Record<LangCode, Translations | Partial<Translations>> = {
   en: {
-    nav_dashboard: 'Dashboard', nav_food: 'Foods', nav_exercise: 'Exercise',
-    nav_history: 'History', nav_articles: 'Articles', nav_chat: 'AI Chat',
+    profile_edit_subtitle: 'Edit your personal details',
+    lp_nav_product: 'Product',
+    lp_nav_coach: 'AI Coach',
+    lp_nav_pricing: 'Pricing',
+    lp_sign_in: 'Sign in',
+    lp_sign_up: 'Sign up',
+    lp_open_app: 'Open app',
+    lp_hero_title: 'Eat with intention.',
+    lp_hero_lead: 'Calories, macros and workouts in one place, with an AI coach that tells you what to adjust today.',
+    lp_cta_start: 'Get started',
+    lp_cta_how: 'See how it works',
+    lp_card_today: 'Today',
+    lp_card_goal: 'Goal 2,100 kcal',
+    lp_card_coach: 'You are 44 g short on protein. A 150 g chicken breast at dinner gets you there.',
+    lp_card_example: 'Example day',
+    lp_f1_title: 'Food log',
+    lp_f1_body: 'Food database with Mexican dishes and real portions.',
+    lp_f2_title: 'Exercise',
+    lp_f2_body: 'Calories burned adjust your daily target.',
+    lp_f3_title: 'AI Coach',
+    lp_f3_body: 'Answers grounded in your day and your goals.',
+    lp_f4_title: 'History',
+    lp_f4_body: 'Weekly trends for weight, calories and macros.',
+    lp_how_kicker: 'How it works',
+    lp_how_title: 'Three steps, every day.',
+    lp_how_1_t: 'Set your goal',
+    lp_how_1_b: 'Onboarding calculates your calorie and macro targets from your body and activity level.',
+    lp_how_2_t: 'Log meals and workouts',
+    lp_how_2_b: 'Search the food database or add from a photo. Workouts update what you have left.',
+    lp_how_3_t: 'Ask the coach',
+    lp_how_3_b: 'The coach reads today\'s numbers before it answers, so the advice fits your day.',
+    lp_pricing_title: 'Simple pricing',
+    lp_final_title: 'Start with Basic. Upgrade when you need more.',
+    lp_footer_rights: '© 2026 NutriFlow',
+    lp_menu: 'Menu',
+    lp_per_month: '/mo',
+    shell_account: 'Account',
+    quota_plan_basic: 'Basic plan',
+    quota_plan_pro: 'Pro plan',
+    quota_plan_max: 'Max plan',
+    quota_coach_messages: 'Coach messages',
+    quota_resets_in: 'Resets in {h} h',
+    quota_unlimited: 'Unlimited coach messages',
+    quota_upgrade: 'Upgrade to Pro',
+    tab_today: 'Today',
+    tab_meals: 'Meals',
+    tab_coach: 'Coach',
+    tab_progress: 'Progress',
+    tab_account: 'Account',
+    shell_open_menu: 'Open menu',
+    shell_close_menu: 'Close menu',
+    shell_account_menu: 'Account menu',
+    sub_feature_food_tracking: 'Food and calorie tracking',
+    sub_feature_exercise_tracking: 'Exercise tracking',
+    sub_feature_progress_history: 'Progress history',
+    sub_feature_photo_logging: 'Photo food logging',
+    sub_feature_streaks: 'Streaks and workouts',
+    sub_most_popular: 'Most popular',
+    sub_billing_note: 'Billed through PayPal. Change or cancel anytime.',
+    nav_dashboard: 'Overview', nav_food: 'Meals', nav_exercise: 'Exercise',
+    nav_history: 'History', nav_articles: 'Articles', nav_chat: 'AI Coach',
     nav_profile: 'Profile', nav_subscription: 'Subscription', nav_settings: 'Settings',
     nav_logout: 'Log out',
     auth_login: 'Log in', auth_register: 'Sign up', auth_free_start: 'Start free',
     auth_email: 'Email', auth_password: 'Password', auth_remember: 'Keep me logged in',
     auth_forgot: 'Forgot your password?', auth_no_account: "Don't have an account?",
-    auth_create_account: 'Create a free account', auth_already_account: 'Already have an account?',
+    auth_create_account: 'Create an account', auth_already_account: 'Already have an account?',
     auth_db_error: 'Connection Problem', auth_db_error_desc: 'Database connection check failed. Please check environment variables.',
     auth_too_many_attempts: 'Too many attempts. Try again later.', auth_unlocked_at: 'Unlocked at:',
     auth_welcome_back: 'Welcome back', auth_login_subtitle: 'Log in to continue your progress.',
@@ -480,17 +597,17 @@ const t: Record<LangCode, Translations | Partial<Translations>> = {
     chat_welcome_subtitle: 'Ask me anything about nutrition, exercise, and healthy living',
     chat_input_placeholder: 'Ask me about nutrition, exercise, or healthy habits...',
     all_items: 'All items',
-    sub_title: 'Choose your plan', sub_free: 'Free', sub_premium: 'Elite',
-    sub_pro: 'Maximum', sub_month: '/month', sub_year: '/year',
-    sub_get_premium: 'Get Elite', sub_current: 'Current plan', sub_upgrade: 'Upgrade',
-    sub_plan_free_name: 'Essential',
-    sub_plan_premium_name: 'Elite',
-    sub_plan_pro_name: 'Maximum',
-    sub_plan_free_desc: 'Ideal for starting your journey',
-    sub_plan_premium_desc: 'For users committed to results',
-    sub_plan_pro_desc: 'Complete power for high-performance athletes',
-    sub_upgrade_premium: 'Join Elite',
-    sub_get_pro: 'Get Maximum',
+    sub_title: 'Choose your plan', sub_free: 'Basic', sub_premium: 'Pro',
+    sub_pro: 'Max', sub_month: '/month', sub_year: '/year',
+    sub_get_premium: 'Get Pro', sub_current: 'Current plan', sub_upgrade: 'Upgrade',
+    sub_plan_free_name: 'Basic',
+    sub_plan_premium_name: 'Pro',
+    sub_plan_pro_name: 'Max',
+    sub_plan_free_desc: 'Everything you need to start',
+    sub_plan_premium_desc: 'For people committed to their goals',
+    sub_plan_pro_desc: 'For athletes',
+    sub_upgrade_premium: 'Upgrade to Pro',
+    sub_get_pro: 'Get Max',
     sub_status_active: 'Active',
     sub_status_canceled: 'Canceled',
     sub_period_end: 'Ends on',
@@ -553,13 +670,13 @@ const t: Record<LangCode, Translations | Partial<Translations>> = {
     sub_verify_payment: 'Verifying your payment...',
     sub_verify_error: 'We could not verify your payment. Please contact support.',
     sub_verify_back: 'Back to subscriptions',
-    sub_feature_chat_limit: '10 AI messages per day',
-    sub_feature_chat_unlimited: 'Unlimited AI Chat',
-    sub_feature_expert_articles: 'Expert Health Articles',
-    sub_feature_all_premium: 'All Elite features included',
-    sub_feature_detailed_nutrition: 'Detailed Macro Analysis',
-    sub_feature_wearables: 'Wearable Integration',
-    sub_feature_no_ads: 'Ad-free experience',
+    sub_feature_chat_limit: '15 coach messages every 5 h',
+    sub_feature_chat_unlimited: 'Unlimited AI Coach',
+    sub_feature_expert_articles: 'Expert articles',
+    sub_feature_all_premium: 'Everything in Pro',
+    sub_feature_detailed_nutrition: 'Detailed nutrition',
+    sub_feature_wearables: 'Wearable integration',
+    sub_feature_no_ads: 'No ads',
     sub_status_free: 'Free Plan',
     sub_current_plan: 'Current Plan',
     // Checkout Modal
@@ -569,7 +686,7 @@ const t: Record<LangCode, Translations | Partial<Translations>> = {
     checkout_upgrade_desc: 'Your transformation starts here. Secure payment handled by PayPal.',
     checkout_verifying: 'Verifying transaction...',
     checkout_verifying_desc: 'We are confirming your subscription with the secure gateway. Do not close this window.',
-    checkout_welcome_elite: 'Welcome to Elite!',
+    checkout_welcome_elite: 'Welcome to your new plan!',
     checkout_success_desc: 'Your payment has been processed successfully. Here is your digital receipt.',
     checkout_receipt_id: 'Receipt ID',
     checkout_date: 'Date',
@@ -583,8 +700,8 @@ const t: Record<LangCode, Translations | Partial<Translations>> = {
     sub_free_options_title: 'Free Options',
     sub_free_refferal: 'Referral',
     sub_free_student: 'Student',
-    sub_feature_unlimited_history: 'Unlimited History',
-    sub_feature_priority_support: 'Priority Support',
+    sub_feature_unlimited_history: 'Unlimited history',
+    sub_feature_priority_support: 'Priority support',
     profile_activity: 'Activity Level',
     profile_activity_active: 'Active',
     profile_activity_light: 'Light',
@@ -697,19 +814,77 @@ const t: Record<LangCode, Translations | Partial<Translations>> = {
     landing_testimonial_1: 'NutriFlow completely changed my relationship with food. I managed to lose 15kg without going hungry, just by learning to balance my macros.',
     landing_testimonial_2: 'As an athlete, precision is key. The AI integration to calculate calories in my routines has given me that competitive edge I was looking for.',
     landing_testimonial_3: 'I have recommended NutriFlow to my patients. It is a scientific and easy-to-use tool that really helps maintain commitment.',
-    sub_feature_ai_training: 'AI Powered Training',
+    sub_feature_ai_training: 'AI training plans',
     landing_footer_made_with: 'Made with',
     landing_footer_for_wellness: 'for your wellness',
   },
   es: {
-    nav_dashboard: 'Dashboard', nav_food: 'Alimentos', nav_exercise: 'Ejercicio',
-    nav_history: 'Historial', nav_articles: 'Artículos', nav_chat: 'Chat IA',
+    lp_nav_product: 'Producto',
+    lp_nav_coach: 'Coach IA',
+    lp_nav_pricing: 'Precios',
+    lp_sign_in: 'Iniciar sesión',
+    lp_sign_up: 'Crear cuenta',
+    lp_open_app: 'Abrir app',
+    lp_hero_title: 'Come con intención.',
+    lp_hero_lead: 'Calorías, macros y ejercicio en un solo lugar, con un coach de IA que te dice qué ajustar hoy.',
+    lp_cta_start: 'Empezar',
+    lp_cta_how: 'Ver cómo funciona',
+    lp_card_today: 'Hoy',
+    lp_card_goal: 'Meta 2,100 kcal',
+    lp_card_coach: 'Te faltan 44 g de proteína. Una pechuga de 150 g en la cena te deja en meta.',
+    lp_card_example: 'Día de ejemplo',
+    lp_f1_title: 'Registro de comidas',
+    lp_f1_body: 'Base de alimentos con platillos mexicanos y porciones reales.',
+    lp_f2_title: 'Ejercicio',
+    lp_f2_body: 'Las calorías quemadas ajustan tu meta del día.',
+    lp_f3_title: 'Coach IA',
+    lp_f3_body: 'Respuestas con el contexto de tu día y tus metas.',
+    lp_f4_title: 'Historial',
+    lp_f4_body: 'Tendencias semanales de peso, calorías y macros.',
+    lp_how_kicker: 'Cómo funciona',
+    lp_how_title: 'Tres pasos, cada día.',
+    lp_how_1_t: 'Define tu meta',
+    lp_how_1_b: 'El onboarding calcula tus metas de calorías y macros según tu cuerpo y tu actividad.',
+    lp_how_2_t: 'Registra comidas y entrenamientos',
+    lp_how_2_b: 'Busca en la base de alimentos o agrega con foto. El ejercicio actualiza lo que te queda.',
+    lp_how_3_t: 'Pregúntale al coach',
+    lp_how_3_b: 'El coach lee los números de hoy antes de responder, así el consejo encaja con tu día.',
+    lp_pricing_title: 'Precios simples',
+    lp_final_title: 'Empieza con Basic. Mejora cuando necesites más.',
+    lp_footer_rights: '© 2026 NutriFlow',
+    lp_menu: 'Menú',
+    lp_per_month: '/mes',
+    shell_account: 'Cuenta',
+    quota_plan_basic: 'Plan Basic',
+    quota_plan_pro: 'Plan Pro',
+    quota_plan_max: 'Plan Max',
+    quota_coach_messages: 'Mensajes al coach',
+    quota_resets_in: 'Se renueva en {h} h',
+    quota_unlimited: 'Mensajes al coach ilimitados',
+    quota_upgrade: 'Mejorar a Pro',
+    tab_today: 'Hoy',
+    tab_meals: 'Comidas',
+    tab_coach: 'Coach',
+    tab_progress: 'Progreso',
+    tab_account: 'Cuenta',
+    shell_open_menu: 'Abrir menú',
+    shell_close_menu: 'Cerrar menú',
+    shell_account_menu: 'Menú de cuenta',
+    sub_feature_food_tracking: 'Registro de comidas y calorías',
+    sub_feature_exercise_tracking: 'Registro de ejercicio',
+    sub_feature_progress_history: 'Historial de progreso',
+    sub_feature_photo_logging: 'Registro de comidas con foto',
+    sub_feature_streaks: 'Rachas y entrenamientos',
+    sub_most_popular: 'Más elegido',
+    sub_billing_note: 'Pago con PayPal. Cambia o cancela cuando quieras.',
+    nav_dashboard: 'Resumen', nav_food: 'Comidas', nav_exercise: 'Ejercicio',
+    nav_history: 'Historial', nav_articles: 'Artículos', nav_chat: 'Coach IA',
     nav_profile: 'Perfil', nav_subscription: 'Suscripción', nav_settings: 'Ajustes',
     nav_logout: 'Cerrar sesión',
     auth_login: 'Iniciar sesión', auth_register: 'Registrarse', auth_free_start: 'Comenzar gratis',
     auth_email: 'Email', auth_password: 'Contraseña', auth_remember: 'Mantenme conectado',
     auth_forgot: '¿Olvidaste tu contraseña?', auth_no_account: '¿No tienes cuenta?',
-    auth_create_account: 'Crea una cuenta gratis', auth_already_account: '¿Ya tienes cuenta?',
+    auth_create_account: 'Crea una cuenta', auth_already_account: '¿Ya tienes cuenta?',
     auth_db_error: 'Problema de conexión', auth_db_error_desc: 'No se completó el chequeo a la BD. Revisa variables de entorno.',
     auth_too_many_attempts: 'Demasiados intentos. Inténtalo más tarde.', auth_unlocked_at: 'Desbloqueado en:',
     auth_welcome_back: 'Bienvenido de nuevo', auth_login_subtitle: 'Inicia sesión para continuar tu progreso.',
@@ -764,9 +939,9 @@ const t: Record<LangCode, Translations | Partial<Translations>> = {
     chat_welcome_subtitle: 'Pregúntame sobre nutrición, ejercicio y vida saludable',
     chat_input_placeholder: 'Pregúntame sobre nutrición, ejercicio o hábitos saludables...',
     all_items: 'Ver todo',
-    sub_title: 'Elige tu plan', sub_free: 'Gratis', sub_premium: 'Elite',
-    sub_pro: 'Máximo', sub_month: '/mes', sub_year: '/año',
-    sub_get_premium: 'Obtener Elite',
+    sub_title: 'Elige tu plan', sub_free: 'Basic', sub_premium: 'Pro',
+    sub_pro: 'Max', sub_month: '/mes', sub_year: '/año',
+    sub_get_premium: 'Obtener Pro',
     sub_current: 'Plan actual',
     sub_upgrade: 'Mejorar plan',
     sub_status_active: 'Activa',
@@ -834,21 +1009,21 @@ const t: Record<LangCode, Translations | Partial<Translations>> = {
     sub_verify_payment: 'Verificando tu pago...',
     sub_verify_error: 'No pudimos verificar tu pago. Por favor contacta a soporte.',
     sub_verify_back: 'Volver a suscripciones',
-    sub_plan_free_name: 'Esencial',
-    sub_plan_premium_name: 'Elite',
-    sub_plan_pro_name: 'Máximo',
-    sub_plan_free_desc: 'Ideal para comenzar tu camino',
-    sub_plan_premium_desc: 'Para usuarios comprometidos con resultados',
-    sub_plan_pro_desc: 'Potencia total para atletas de alto rendimiento',
-    sub_upgrade_premium: 'Unirse a Elite',
-    sub_get_pro: 'Obtener Máximo',
-    sub_feature_chat_limit: '10 mensajes IA por día',
-    sub_feature_chat_unlimited: 'Chat IA Ilimitado',
-    sub_feature_expert_articles: 'Artículos de Expertos',
-    sub_feature_all_premium: 'Todo lo incluido en Elite',
-    sub_feature_detailed_nutrition: 'Análisis Detallado de Macros',
-    sub_feature_wearables: 'Integración con Wearables',
-    sub_feature_no_ads: 'Experiencia sin anuncios',
+    sub_plan_free_name: 'Basic',
+    sub_plan_premium_name: 'Pro',
+    sub_plan_pro_name: 'Max',
+    sub_plan_free_desc: 'Todo lo que necesitas para empezar',
+    sub_plan_premium_desc: 'Para quienes van en serio con sus metas',
+    sub_plan_pro_desc: 'Para atletas',
+    sub_upgrade_premium: 'Mejorar a Pro',
+    sub_get_pro: 'Obtener Max',
+    sub_feature_chat_limit: '15 mensajes al coach cada 5 h',
+    sub_feature_chat_unlimited: 'Coach IA ilimitado',
+    sub_feature_expert_articles: 'Artículos de expertos',
+    sub_feature_all_premium: 'Todo lo de Pro',
+    sub_feature_detailed_nutrition: 'Nutrición detallada',
+    sub_feature_wearables: 'Integración con wearables',
+    sub_feature_no_ads: 'Sin anuncios',
     sub_status_free: 'Plan Gratis',
     sub_current_plan: 'Plan Actual',
     sub_free_desc: 'Comienza tu camino al bienestar',
@@ -856,8 +1031,8 @@ const t: Record<LangCode, Translations | Partial<Translations>> = {
     sub_free_options_title: 'Opciones Gratuitas',
     sub_free_refferal: 'Referido',
     sub_free_student: 'Estudiante',
-    sub_feature_unlimited_history: 'Historial Ilimitado',
-    sub_feature_priority_support: 'Soporte Prioritario',
+    sub_feature_unlimited_history: 'Historial ilimitado',
+    sub_feature_priority_support: 'Soporte prioritario',
     // Checkout Modal
     checkout_selected_plan: 'Plan Seleccionado',
     checkout_secure_checkout: 'Pago Seguro',
@@ -865,7 +1040,7 @@ const t: Record<LangCode, Translations | Partial<Translations>> = {
     checkout_upgrade_desc: 'Tu transformación comienza aquí. Pago seguro manejado por PayPal.',
     checkout_verifying: 'Verificando transacción...',
     checkout_verifying_desc: 'Estamos confirmando tu suscripción con la pasarela segura. No cierres esta ventana.',
-    checkout_welcome_elite: '¡Bienvenido a Elite!',
+    checkout_welcome_elite: '¡Bienvenido a tu nuevo plan!',
     checkout_success_desc: 'Tu pago ha sido procesado con éxito. Aquí tienes tu comprobante digital.',
     checkout_receipt_id: 'ID de Recibo',
     checkout_date: 'Fecha',
@@ -949,7 +1124,7 @@ const t: Record<LangCode, Translations | Partial<Translations>> = {
     landing_testimonial_1: 'NutriFlow cambió por completo mi relación con la comida. Logré bajar 15kg sin pasar hambre, solo aprendiendo a equilibrar mis macros.',
     landing_testimonial_2: 'Como atleta, la precisión es clave. La integración de IA para calcular calorías en mis rutinas me ha dado esa ventaja competitiva que buscaba.',
     landing_testimonial_3: 'He recomendado NutriFlow a mis pacientes. Es una herramienta científica y fácil de usar que realmente ayuda a mantener el compromiso.',
-    sub_feature_ai_training: 'Entrenamiento con IA',
+    sub_feature_ai_training: 'Planes de entrenamiento con IA',
     landing_footer_made_with: 'Hecho con',
     landing_footer_for_wellness: 'para tu bienestar',
   },
