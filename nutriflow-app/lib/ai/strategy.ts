@@ -42,10 +42,11 @@ export class GeminiService implements AIService {
 
 export class GroqService implements AIService {
   private apiKey: string;
-  private model: string = 'openai/gpt-oss-120b';
+  private model: string;
 
-  constructor(apiKey: string) {
+  constructor(apiKey: string, model: string = 'openai/gpt-oss-120b') {
     this.apiKey = apiKey;
+    this.model = model;
   }
 
   async generateResponse(prompt: string): Promise<AIResponse> {
@@ -79,7 +80,7 @@ export class OpenRouterService implements AIService {
   private apiKey: string;
   private model: string;
 
-  constructor(apiKey: string, model: string = 'openrouter/free') {
+  constructor(apiKey: string, model: string = 'meta/muse-ember-1.1:free') {
     this.apiKey = apiKey;
     this.model = model;
   }
@@ -124,10 +125,13 @@ export class AIManager {
     
     const groqKey = process.env.GROQ_API_KEY || "";
     const orKey = process.env.OPENROUTER_API_KEY || "";
-    const orModel = process.env.OPENROUTER_MODEL || "openrouter/free";
+    // Picked with scripts/ai/compare-models.mjs (2026-12-11). openrouter/free picks a random model, so quality varied.
+    const orModel = process.env.OPENROUTER_MODEL || 'meta/muse-ember-1.1:free';
 
     if (groqKey) {
-      this.services.set('groq', new GroqService(groqKey));
+      this.services.set('groq', new GroqService(groqKey, process.env.GROQ_MODEL || 'openai/gpt-oss-120b'));
+      // Same key, smaller model: covers rate limits on the big one before leaving Groq.
+      this.services.set('groq-fast', new GroqService(groqKey, 'openai/gpt-oss-20b'));
     }
     if (orKey) {
       this.services.set('openrouter', new OpenRouterService(orKey, orModel));
@@ -146,7 +150,7 @@ export class AIManager {
     }
 
     // Fallback logic: Groq (fastest free) -> OpenRouter (free router) -> Gemini
-    const priority = ['groq', 'openrouter', 'gemini'];
+    const priority = ['groq', 'groq-fast', 'openrouter', 'gemini'];
     let lastError: any;
 
     for (const key of priority) {
