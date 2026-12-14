@@ -31,7 +31,7 @@
   - Add a healthcheck `pg_isready -U postgres`.
   - Put it under `profiles: [dev]`.
 - App env: `DATABASE_URL: ${DATABASE_URL:-postgres://postgres:${POSTGRES_PASSWORD}@db:5432/nutriflow}`.
-- Remove every `MYSQL_*`, `STRIPE_*` (PayPal replaced Stripe) and `GEMINI_API_KEY` line. Add `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET` and `PAYPAL_MODE`.
+- Remove every `MYSQL_*`, `STRIPE_*` (PayPal replaced Stripe) and `GEMINI_API_KEY` line. Add `PAYPAL_CLIENT_ID`, `NEXT_PUBLIC_PAYPAL_CLIENT_ID`, `PAYPAL_SECRET` and `PAYPAL_MODE`.
 - Make `JWT_SECRET` and `ENCRYPTION_KEY` `${VAR:?}`.
 - **Check:** `docker compose --profile dev config` fails with "missing JWT_SECRET" when it is unset, and passes when it is set.
 - **Check:** `lib/mysql.ts` connects with TLS only when the URL is not on `db`/localhost (Review focus 4). If it doesn't, add `ssl: false` for those hosts.
